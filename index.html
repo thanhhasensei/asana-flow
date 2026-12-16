@@ -125,10 +125,10 @@ P('runner','Chùng chân chạm sàn','Utthan Pristhasana (chuẩn bị)','LU',1
 P('lowl','Chùng chân thấp','Anjaneyasana','LU',1,2,1,[.12,.65],'Hạ gối sau, chìm hông xuống, kéo hai tay và ngực lên.',{y:38,t:[92,99,99],aN:[90,94],lN:['@',38,5,0],lF:[-124,-180,-180]},{s:1});
 P('lowls','Chùng thấp nghiêng sườn','Anjaneyasana (biến thể)','LU',1,2,0,[.18,.65],'Tay bên chân trước vòng qua bụng, ôm eo bên kia. Tay còn lại vươn lên cao, rồi nghiêng qua đầu về phía chân trước.',{y:38,t:[84,64,58],aN:[-88,-191,-206,1,.84],aF:[84,48,44],lN:['@',38,5,0],lF:[-124,-180,-180],w:1},{s:1});
 P('quad','Chùng thấp kéo đùi trước','Anjaneyasana kéo tứ đầu','LU',2,3,2,[.35,.72],'Nắm bàn chân sau, kéo nhẹ về mông, lót khăn dưới gối.',{y:38,t:[88,96,96],aF:['@',-34,44,-170],aN:[-62,-40],lN:['@',38,5,0],lF:[-124,-262,-200]},{s:1,av:'k'});
-P('hil','Trăng lưỡi liềm','Ashta Chandrasana','LU',1,3,1,[.2,.65],'Gối trước trên mắt cá, gót sau nhấc, hai tay vươn cao.',{y:49,t:[90,94,94],aN:[88,90],lN:FR,lF:BK},{s:1});
+P('hil','Trăng lưỡi liềm','Ashta Chandrasana','LU',1,3,1,[.2,.65],'Bước dài, gối trước trên mắt cá. Đứng trên mũi chân sau, nhấc cao gót, hai tay vươn cao.',{y:45,t:[90,93,93],aN:[88,90],lN:['@',44,5,0],lF:['@',-71,17,-76]},{s:1});
 P('hiltw','Trăng lưỡi liềm vặn mình','Parivrtta Ashta Chandrasana','LU',2,4,0,[.3,.68],'Nghiêng thân tới trước, xoay ngực về phía chân trước, mở hai tay.',{y:49,t:[42,38,44],aN:[-88,-90],aF:[90,90],lN:FR,lF:BK,w:.7,hip:-48},{s:1});
 P('lungetw','Chùng chân mở tay','Parivrtta Anjaneyasana','LU',1,2,0,[.18,.65],'Một tay giữ sàn, tay còn lại mở lên trời, mắt nhìn theo.',{y:40,t:[26,20,22],aN:['@',51,3,0],aF:[90,90],lN:['@',38,5,0],lF:['@',-74,15,-70],w:.7,hip:-64},{s:1});
-P('w1','Chiến binh I','Virabhadrasana I','LU',1,3,1,[.2,.65],'Ấn gót sau xuống sàn, xoay hông về trước, nâng ngực.',{y:52,t:[90,97,102],aN:[84,86],lN:['@',42,5,0],lF:['@',-60,5,-12]},{s:1});
+P('w1','Chiến binh I','Virabhadrasana I','LU',1,3,1,[.2,.65],'Bước ngắn hơn, bàn chân sau xoay chếch ra ngoài, ấn gót xuống sàn. Xoay hông về trước, nâng ngực, mắt nhìn theo tay.',{y:57,t:[92,106,128],aN:[72,80],lN:['@',37,5,0],lF:['@',-57,5,-4],fb:1},{s:1});
 P('humble','Chiến binh khiêm nhường','Baddha Virabhadrasana','LU',2,3,-2,[.3,.68],'Đan tay sau lưng, cúi thân vào phía trong gối trước.',{y:52,t:[12,-38,-55],aN:[138,128],lN:['@',42,5,0],lF:['@',-60,5,-12]},{s:1});
 P('pyr','Kim tự tháp','Parsvottanasana','LU',2,3,-2,[.3,.7],'Hai chân thẳng, gập từ hông trên chân trước, lưng dài.',{y:75,t:[-22,-62,-72],aN:['@',36,3],lN:['@',32,5,0],lF:['@',-33,5,-5]},{s:1});
 P('halfsp','Xoạc nửa','Ardha Hanumanasana','LU',1,2,-2,[.25,.75],'Đẩy hông ra sau trên gối, duỗi chân trước, gập nhẹ.',{y:45,t:[52,24,8],aN:[-60,-52],lN:['@',66,6,80],lF:[-94,-180,-180]},{s:1});
@@ -309,23 +309,23 @@ function solve(f){
   const ml=s=>s[0]==='@'?['@',-s[1],s[2],mir(s[3]??0),-(s[4]??1)]:m(s);
   const hx=7*w*cs(f.hip||0),hy=7*w*sn(f.hip||0),aF=f.aF||(front?m(f.aN):f.aN),lF=f.lF||(front?ml(f.lN):f.lN);
   return[a,b,n,ts,...limb(f.aN,sx+o[0],sy+o[1],L.ua,L.fa,1,-1),...limb(aF,sx-o[0],sy-o[1],L.ua,L.fa,1,-1),
-    ...limb(f.lN,hx,f.y+hy,L.t,L.s,0,1),...(x=>front&&!f.lF?leg0(x):x)(limb(lF,-hx,f.y-hy,L.t,L.s,0,front&&!f.lF?-1:1)),w,f.top?1:0,f.bk||0,f.bow||0,f.hid||0,f.turn||0,f.hip||0,f.ft||0]; // hip: góc trục hông; kèm cờ bàn chân hướng về người xem
+    ...limb(f.lN,hx,f.y+hy,L.t,L.s,0,1),...(x=>front&&!f.lF?leg0(x):x)(limb(lF,-hx,f.y-hy,L.t,L.s,0,front&&!f.lF?-1:1)),w,f.top?1:0,f.bk||0,f.bow||0,f.hid||0,f.turn||0,f.hip||0,f.ft||0,f.fb||0]; // fb: riêng bàn chân sau xoay chếch; hip: góc trục hông; kèm cờ bàn chân hướng về người xem
 }
 const cache={};
 function vec(id,side){
   const k=id+(side==='L'?'L':'');if(cache[k])return cache[k];
   const p=POSES[id],v=solve(p.f);if(side!=='L')return cache[k]=v;
   const aN=v.slice(4,9),aF=v.slice(9,14),lN=v.slice(14,19),lF=v.slice(19,24),w=v[24];
-  if(v[25]){const m=x=>[-x[0],-x[1],-x[2],x[3],x[4]];return cache[k]=[...v.slice(0,4),...m(aF),...m(aN),...m(lF),...m(lN),w,1,0,v[27],0,-v[29],0,0]}
-  return cache[k]=[...v.slice(0,4),...aF,...aN,...lF,...lN,-w,0,v[26],v[27],-v[28],v[29],v[30],v[31]];
+  if(v[25]){const m=x=>[-x[0],-x[1],-x[2],x[3],x[4]];return cache[k]=[...v.slice(0,4),...m(aF),...m(aN),...m(lF),...m(lN),w,1,0,v[27],0,-v[29],0,0,0]}
+  return cache[k]=[...v.slice(0,4),...aF,...aN,...lF,...lN,-w,0,v[26],v[27],-v[28],v[29],v[30],v[31],-v[32]];
 }
 // Hướng người: 1 = quay phải, -1 = quay trái. Bên phải quay phải, bên trái quay trái.
 // Nằm ngửa thì không xoay cả người, chỉ đổi chân.
 const leg0=x=>{if(x[0]>120&&x[0]<200){x[0]-=360;if(x[1]-x[0]>300)x[1]-=360}return x};
-const mirV=v=>{const m=x=>[mir(x[0]),mir(x[1]),mir(x[2]),x[3],x[4]];return[180-v[0],180-v[1],180-v[2],v[3],...m(v.slice(9,14)),...m(v.slice(4,9)),...leg0(m(v.slice(19,24))),...leg0(m(v.slice(14,19))),v[24],v[25],-v[26],v[27],-v[28],-v[29],-v[30],v[31]]};
+const mirV=v=>{const m=x=>[mir(x[0]),mir(x[1]),mir(x[2]),x[3],x[4]];return[180-v[0],180-v[1],180-v[2],v[3],...m(v.slice(9,14)),...m(v.slice(4,9)),...leg0(m(v.slice(19,24))),...leg0(m(v.slice(14,19))),v[24],v[25],-v[26],v[27],-v[28],-v[29],-v[30],v[31],-v[32]]};
 // Thế chống tay, quỳ bốn điểm, bồ câu, nằm ngửa: đổi bên thì giữ nguyên hướng, chỉ đổi tay chân.
 const keeps=id=>['SU','AR'].includes(POSES[id].base)||['birdd','pigeon','pigeonz','pigeonk','camelh'].includes(id);
-const swapV=v=>[...v.slice(0,4),...v.slice(9,14),...v.slice(4,9),...v.slice(19,24),...v.slice(14,19),-v[24],v[25],-v[26],v[27],-v[28],v[29],v[30],v[31]]; // cùng một hình, đổi tên tay chân
+const swapV=v=>[...v.slice(0,4),...v.slice(9,14),...v.slice(4,9),...v.slice(19,24),...v.slice(14,19),-v[24],v[25],-v[26],v[27],-v[28],v[29],v[30],v[31],-v[32]]; // cùng một hình, đổi tên tay chân
 const turns=s=>s.side&&!keeps(s.id)?(s.side==='L'?-1:1):0;
 function faces(seq){
   // thế giữ hướng mà nối liền sang một thế phải quay (cùng bên) thì quay sẵn từ trước
@@ -438,14 +438,15 @@ function move(a,b,t){
 }
 const SHORT=new Set([2,4,5,6,9,10,11,16,21]);
 const mix=(a,b,t)=>a.map((x,i)=>x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
+const turnFoot=v=>[Math.max(v[31]||0,-(v[32]||0)),Math.max(v[31]||0,v[32]||0)]; // bàn chân xoay khỏi mặt bên: chân gần, chân xa
 function joints(v){
   const[a,b,n,ts]=v,w=v[24],J={};
   J.m=[ts*L.l*cs(a),ts*L.l*sn(a)];J.s=[J.m[0]+ts*L.th*cs(b),J.m[1]+ts*L.th*sn(b)];const nk=L.nk*(v[27]<0?1-v[27]:Math.cos(Math.PI*v[27]));J.hd=[J.s[0]+nk*cs(n),J.s[1]+nk*sn(n)];
   const o=[11*w*cs(b-90),11*w*sn(b-90)];
   const ch=(r,x,l1,l2,l3)=>{const p=[r[0]+l1*x[3]*cs(x[0]),r[1]+l1*x[3]*sn(x[0])],q=[p[0]+l2*x[4]*cs(x[1]),p[1]+l2*x[4]*sn(x[1])];return[r,p,q,[q[0]+l3*cs(x[2]),q[1]+l3*sn(x[2])]]};
   J.aN=ch([J.s[0]+o[0],J.s[1]+o[1]],v.slice(4,9),L.ua,L.fa,L.h);J.aF=ch([J.s[0]-o[0],J.s[1]-o[1]],v.slice(9,14),L.ua,L.fa,L.h);
-  const tp=v[25],hh=v[30]||0,fs=1-.3*(v[31]||0),hp=[7*w*cs(hh)*(1-tp)+tp*7*cs(a-90),7*w*sn(hh)*(1-tp)+tp*7*sn(a-90)];
-  J.lN=ch([hp[0],hp[1]],v.slice(14,19),L.t,L.s,L.f*fs);J.lF=ch([-hp[0],-hp[1]],v.slice(19,24),L.t,L.s,L.f*fs);
+  const tp=v[25],hh=v[30]||0,fk=turnFoot(v),hp=[7*w*cs(hh)*(1-tp)+tp*7*cs(a-90),7*w*sn(hh)*(1-tp)+tp*7*sn(a-90)];
+  J.lN=ch([hp[0],hp[1]],v.slice(14,19),L.t,L.s,L.f*(1-.3*fk[0]));J.lF=ch([-hp[0],-hp[1]],v.slice(19,24),L.t,L.s,L.f*(1-.3*fk[1]));
   const pts=[[0,0,9],[...J.s,5],[...J.hd,10.5]];
   for(const k of['aN','aF'])pts.push([...J[k][1],4],[...J[k][2],3],[...J[k][3],2.6]);
   for(const k of['lN','lF'])pts.push([...J[k][1],4.8],[...J[k][2],4.4],[...J[k][3],3-2.2*(v[31]||0)]);
@@ -508,7 +509,7 @@ function figure(v,px,H){
   const dotS=(q,rr,c)=>{const z=S(q);return`<circle class="${c}" cx="${n1(z[0])}" cy="${n1(Math.min(z[1],.4-rr))}" r="${rr}"/>`},tight=x=>smooth(70,115,Math.abs(near(x[0],x[1])-x[1]));
   const FT=[[-4.2,-.4],[-4,-3.3],[-1.4,-4.4],[2.6,-3.8],[6.4,-3.4],[10.4,-4.3],[14.2,-4.1],[15.7,-2.9],[14.9,-1.5],[11,-.1],[6.6,1.9],[3,3.6],[-2.7,3.2]];
   const FF=[[-2.7,1.5],[-2.9,-2],[-3.6,-6],[-4,-8.4],[-2.2,-9.8],[1,-10.1],[4.4,-9.9],[6.6,-9],[6.7,-7.4],[5.3,-5],[3.8,-2],[2.8,.6],[2.5,2.4]];
-  const leg=(a,x,c,k,o)=>{const e=x[2],s=x[1],fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*(v[31]||0)),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
+  const leg=(a,x,c,k,o,tf)=>{const e=x[2],s=x[1],fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*tf),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
     const z=FF.map(([X,Y])=>S([a[2][0]+o*X*BODY.foot,a[2][1]+Y*ky])),P=q.map((p,i)=>[p[0]+(z[i][0]-p[0])*ff,p[1]+(z[i][1]-p[1])*ff]);
     // quỳ nhìn thẳng: cẳng chân hướng ra sau lưng, chỉ thấy đầu gối tì sàn và bàn chân ló ra phía sau
     if(front&&x[4]<.3&&sn(x[0])<-.88&&cs(x[1])*cs(x[1])>.6){
@@ -516,7 +517,7 @@ function figure(v,px,H){
       const ft=FT.map(p=>[p[0]*.72-1,p[1]*.8]),an=[a[2][0],a[2][1]+1];
       return G(path(k,loc(an,e,ft,fl)))+ln('dt',loc(an,e,[[8,-1.1],[8.8,-1.7],[9.8,-1.8]],fl))+G(path(c,q1.d))+path('sh',q1.s)+ln('cr',[[K[0]-2.6,K[1]+3.6],[K[0],K[1]+4.9],[K[0]+2.6,K[1]+3.6]].map(S))+ln('cr',[[K[0]-2.2,K[1]-2.4],[K[0],K[1]-3.4],[K[0]+2.2,K[1]-2.4]].map(S))}
     const sp=spine(a[0],a[1],a[2]),mF=avg('lF',o>0?'lO':'lI',w),mB=avg('lB',o>0?'lI':'lO',w),skin=strip(sp,1.6,2,mF,mB,6,0,2),q1=strip(sp,0,1.86,u=>mF(u)+.25,u=>mB(u)+.25,24,6);
-    const toes=ff>.6?[-1.6,.6,2.6,4.5].map(X=>ln('dt',[[X,-8.3],[X+.15,-9],[X+.1,-9.6]].map(([m,n])=>S([a[2][0]+o*m*BODY.foot,a[2][1]+n*ky])))).join(''):ff<.3?(v[31]>.1?'':ln('dt',loc(a[2],e,[[12.2,-1.5],[13,-2.1],[14.6,-2.2]],fl)))+ln('dt',loc(a[2],e,[[-1.2,-.4],[.2,-1.2],[1.2,-.2]],fl)):'';
+    const toes=ff>.6?[-1.6,.6,2.6,4.5].map(X=>ln('dt',[[X,-8.3],[X+.15,-9],[X+.1,-9.6]].map(([m,n])=>S([a[2][0]+o*m*BODY.foot,a[2][1]+n*ky])))).join(''):ff<.3?(tf>.1?'':ln('dt',loc(a[2],e,[[12.2,-1.5],[13,-2.1],[14.6,-2.2]],fl)))+ln('dt',loc(a[2],e,[[-1.2,-.4],[.2,-1.2],[1.2,-.2]],fl)):'';
     // nếp vải ở gối khi gập
     const bend=Math.abs(near(x[0],x[1])-x[1]),sgn=near(x[0],x[1])-x[1]>0?-1:1;let cr='';
     if(bend>35&&x[3]>.6&&x[4]>.6){const{p,t}=sp(1),N=[-t[1]*sgn,t[0]*sgn],m=bend>35?Math.min(1,(bend-35)/40):0;
@@ -588,7 +589,7 @@ function figure(v,px,H){
   const cross=(x,s)=>{const a=near(s>0?x[0]-tq:180-x[0]+tq,0);return cs(a)<-.35||a<-140};
   const ov=Math.abs(bk)>.15&&Math.abs(bk)<.5?Math.sign(bk):0,bF=!front||bk>.5,bN=bk<-.5;
   const fa=arm(J.aF,xF,hd>0||ob<-.15&&ob>-.5?'skU':front?'skN':'skF',thF,front&&!bent&&!REAR&&!(hd>0)&&!bF&&ov>=0&&!(ov&&cross(xF,-sw))),na=arm(J.aN,xN,hd<0||ob>.15&&ob<.5?'skU':'skN',thN,front&&!bent&&!REAR&&!(hd<0)&&!bN&&ov<=0&&!(ov&&cross(xN,sw)));
-  const fl=leg(J.lF,v.slice(19,24),front&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front?'skN':'skF',front?-sw:1),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN',front?sw:1);
+  const fl=leg(J.lF,v.slice(19,24),front&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front?'skN':'skF',front?-sw:1,turnFoot(v)[1]),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN',front?sw:1,turnFoot(v)[0]);
   if(hd){const L=hd>0?nl+fl:fl+nl;const yF=delt(J.aF,xF,-sw,hd>0),yN=delt(J.aN,xN,sw,hd<0);return{g,svg:REAR?L+body+head+(hd>0?fa+na:na+fa):fa+na+body+yF+yN+trim+head+L}}
   if(ov)return{g,svg:body+head+(ov>0?fl+nl+delt(J.aN,xN,sw,1)+na+(cross(xF,-sw)?fa:fa+delt(J.aF,xF,-sw)):nl+fl+delt(J.aF,xF,-sw,1)+fa+(cross(xN,sw)?na:na+delt(J.aN,xN,sw)))};
   const mat=tp>.02?`<rect class="plan" x="-92" y="${n1(-g.h/2-36-up)}" width="184" height="72" rx="5" opacity="${n1(tp)}"/>`:'';
