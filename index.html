@@ -227,7 +227,7 @@ P('wheel','Bánh xe','Urdhva Dhanurasana','SU',3,5,3,[.55,.82],'Đẩy đều ta
 P('sstand','Đứng vai','Salamba Sarvangasana','SU',2,3,-1,[.65,.9],'Trọng lượng ở vai và khuỷu, tuyệt đối không xoay cổ.',{y:60,t:[264,276,180],aN:[0,128,115],lN:[90,90,90]},{av:'nb',need:['bridge'],pre:['legsup','plow'],nxt:['plow','apan','supine']});
 P('plow','Cái cày','Halasana','SU',2,3,-3,[.67,.9],'Đưa chân qua đầu, đỡ lưng nếu chân chưa chạm sàn.',{y:58,t:[258,276,180],aN:ALO,lN:[220,222,250]},{av:'nb',need:['bridge'],pre:['sstand'],nxt:['supine','sstand']});
 P('fish','Con cá','Matsyasana','SU',2,2,2,[.6,.92],'Tựa trên cẳng tay, nâng ngực, đầu chỉ chạm nhẹ.',{y:10,t:[146,206,232],aN:[-34,6],lN:[0,0,65]},{av:'n',nxt:['supine','savas','supreach']});
-P('suptb','Nằm con bướm','Supta Baddha Konasana','SU',1,1,0,[.05,1],'Áp hai bàn chân, gối mở sang bên, một tay đặt bụng.',{...SUP,w:1,top:1,aN:[42,22],aF:[-42,-22],lN:[44,-40,-30],lF:[-44,40,30]});
+P('suptb','Nằm con bướm','Supta Baddha Konasana','SU',1,1,0,[.05,1],'Hai lòng bàn chân áp vào nhau, gối mở sang bên, một tay đặt lên bụng.',{...SUP,w:1,top:1,aN:['@',-27,10,-48,1],aF:[-42,-22],lN:[50,-61.5,0],lF:[-50,61.5,0]});
 P('savas','Xác chết (nghỉ sâu)','Savasana','SU',1,1,0,[.9,1],'Buông hết nỗ lực, để sàn đỡ toàn bộ cơ thể.',{...SUP,aN:ALO,lN:[0,0,55]});
 // ---- Đảo ngược
 P('head','Trồng chuối bằng đầu','Sirsasana','IN',3,5,0,[.55,.8],'Hai cẳng tay ép sàn, bàn tay đan ôm sau đầu, đỉnh đầu chạm nhẹ. Đẩy vai xa tai, lực ở cẳng tay chứ không dồn vào cổ. Nên tập cạnh tường.',{y:75,t:[-90,-90,-72],bow:.18,aN:[-120,0,45,1,.98],lN:[-270,-270,-270]},{av:'nb',pre:['dolph'],nxt:['child','childb']});
@@ -341,7 +341,7 @@ const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount
 const pxOf=id=>PXI[id]??PX[POSES[id].base]??0;
 function view(id,side,f){
   const p=POSES[id],own=turns({id,side});f=own&&(f===undefined||(p.f.w||0)>=.5&&!['WD','LU'].includes(p.base))?own:f??1;
-  if(p.base==='SU')return{base:'SU',px:0,v:vec(id,p.s&&(side==='L')!==(f<0)?'L':''),f};
+  if(p.base==='SU')return{base:'SU',id,px:0,v:vec(id,p.s&&(side==='L')!==(f<0)?'L':''),f};
   if(keeps(id)&&p.s)return{base:p.base,via:VIA[id],id,px:pxOf(id),v:vec(id,(side==='L')!==(f<0)?'L':''),f};
   return{base:p.base,via:VIA[id],id,px:pxOf(id),v:vec(id,side&&(side==='L')!==(f<0)?'L':''),f,fr:(p.f.w||0)>=(p.base==='SI'?.5:.7),seat:p.base==='SI'&&p.f.w>=.5&&id!=='marich'};
 }
@@ -370,6 +370,9 @@ function between(a,b,k){ // a → b, k từ 0 đến 1; thế nhìn thẳng thì
   if(k>=1)return drawn(b.v,b.f,b.px);
   if(a.via&&a.id===b.id)return k<.5?between(a,view(a.via,'',a.f),k*2):between(view(a.via,'',b.f),b,k*2-1); // đổi bên: đặt tay chân xuống trước
   if(a.id==='gate'&&b.id==='gate'&&a.f!==b.f){const m=f=>({base:'KN',px:0,v:KNEEL,f,fr:true});return k<.5?between(a,m(a.f),k*2):between(m(b.f),b,k*2-1)}
+  // xuống hay rời thế nằm nhìn từ trên: qua nằm ngửa dựng gối trước, lưng luôn bám sàn
+  const tv=x=>x.id==='suptb'||x.id==='fig4',far=x=>x.id&&!tv(x)&&(x.base!=='SU'||x.id==='supreach');
+  if(tv(b)&&far(a)||tv(a)&&far(b)){const m=view('supine','',tv(b)?b.f:a.f);return k<.5?between(a,m,k*2):between(m,b,k*2-1)}
   const sq=x=>x.base==='SQ'&&x.fr,sit=!(sq(a)||sq(b)); // ngồi xổm ↔ khoanh chân: cùng nhìn thẳng
   if(sit&&b.seat&&!a.seat)return between(b,a,Math.min(.9999,1-k));
   if(sit&&a.seat&&!b.seat){const m={v:SEAT,f:b.f,px:0};if(k>=.4)return between(m,b,Math.min(.9999,(k-.4)/.6));
@@ -551,10 +554,11 @@ function figure(v,px,H){
         +(bw>.2?'':HL('dt',[[-.6,-4.4],[0,-4.9],[.6,-4.4]])+HP('lip',[[-1.75,-7],[-.6,-6.55],[0,-6.75],[.6,-6.55],[1.75,-7],[.75,-7.8],[-.75,-7.8]])+HL('dl',[[-1.5,-7.05],[0,-7.25],[1.5,-7.05]])))}}
   // Cầu vai: một đường liền từ cổ, qua vai, vào mép trên cánh tay; và từ mép dưới cánh tay vòng qua nách xuống sườn
   const open=P=>{let d='M'+f2(P[0]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=.18;d+='C'+f2([b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k])+' '+f2([c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k])+' '+f2(c)}return d};
+  const tq=tp>.5?v[1]-90:0; // nằm nhìn từ trên: đo góc tay theo trục thân
   const delt=(a,x,s,behind)=>{const q=a[0];
     if(!front){const d=x[0];return dotS([q[0]-cs(d)*.9,q[1]-sn(d)*.9],n1(4.1*AR),'skN')}
     if(bent)return'';const cr=cross(x,s);
-    const th=near(s>0?x[0]:180-x[0],0),[X,Y]=tsp(1).t,U=[X,Y],O=[Y*s,-X*s],sp=spine(a[0],a[1],a[2]),wd=avg('aF','aB',w/2),
+    const th=near(s>0?x[0]-tq:180-x[0]+tq,0),[X,Y]=tsp(1).t,U=[X,Y],O=[Y*s,-X*s],sp=spine(a[0],a[1],a[2]),wd=avg('aF','aB',w/2),
       ed=(u,m)=>{const{p,t}=sp(u),k=(wd(u)+.3)*m*s;return[p[0]-t[1]*k,p[1]+t[0]*k]},at2=(o,u,b=q)=>[b[0]+O[0]*o+U[0]*u,b[1]+O[1]*o+U[1]*u];
     const up=cr?0:smooth(20,80,th),dn=cr?1:smooth(15,75,-th),n0=nsp(.42),nk0=[n0.p[0]+n0.t[1]*s*nw(.42),n0.p[1]-n0.t[0]*s*nw(.42)],n9=nsp(.34),nk1=[n9.p[0]+n9.t[1]*s*(nw(.34)+.25),n9.p[1]-n9.t[0]*s*(nw(.34)+.25)];
     const R=3.9*AR,top=[nk0,nk1,at2(-3.9+up*.4,R+.75+up*1.3),...(up>.6?[]:[at2(-.9,R+.15)]),...(dn>.5?[at2(R*.72,R*.66)]:[]),...(cr?[at2(R*1.02,-R*.15)]:[]),ed(.24+up*.12,1),ed(.4+up*.1,1)].map(S);
@@ -570,7 +574,7 @@ function figure(v,px,H){
   // xếp lớp như bộ cũ
   const ob=v[26],hd=Math.abs(v[28])>.5?Math.sign(v[28]):0,xF=v.slice(9,14),xN=v.slice(4,9),joined=q=>front&&Math.abs((q[0]-E[0])*tsp(1).t[1]-(q[1]-E[1])*tsp(1).t[0])<4.5?.1:1, // chắp tay: ngón cái quay về phía người xem
     thN=front?sw*sn(xN[2])*joined(J.aN[2]):1,thF=front?-sw*sn(xF[2])*joined(J.aF[2]):1;
-  const cross=(x,s)=>{const a=near(s>0?x[0]:180-x[0],0);return cs(a)<-.35||a<-140};
+  const cross=(x,s)=>{const a=near(s>0?x[0]-tq:180-x[0]+tq,0);return cs(a)<-.35||a<-140};
   const ov=Math.abs(bk)>.15&&Math.abs(bk)<.5?Math.sign(bk):0,bF=!front||bk>.5,bN=bk<-.5;
   const fa=arm(J.aF,xF,hd>0||ob<-.15&&ob>-.5?'skU':front?'skN':'skF',thF,front&&!bent&&!REAR&&!(hd>0)&&!bF&&ov>=0&&!(ov&&cross(xF,-sw))),na=arm(J.aN,xN,hd<0||ob>.15&&ob<.5?'skU':'skN',thN,front&&!bent&&!REAR&&!(hd<0)&&!bN&&ov<=0&&!(ov&&cross(xN,sw)));
   const fl=leg(J.lF,v.slice(19,24),front&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front?'skN':'skF',front?-sw:1),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN',front?sw:1);
