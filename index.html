@@ -350,6 +350,7 @@ function view(id,side,f){
 }
 const drawn=(v,sx,px,H)=>sx===1?figure(v,px,H).svg:`<g transform="scale(${sx.toFixed(3)} 1)">${figure(v,px,H).svg}</g>`;
 // Ngồi khoanh chân nhìn ngang: chặng giữa khi đổi từ nhìn thẳng sang nhìn ngang
+const PROF=solve({y:83,t:[90,90,90],aN:[-92,-84],lN:ST}); // đứng thẳng nhìn ngang
 const SEAT=solve({y:12,t:[90,90,90],aN:[-64,-30],lN:[8,-168,-170,.9,.8]});
 // Quỳ thẳng nhìn từ trước, hai cẳng chân hướng ra sau: chặng giữa khi Cánh cổng đổi bên
 const KNEEL=solve({y:45,t:[90,90,90],aN:[-62,-80],lN:[-88,-6,-8,1,.2],w:1});
@@ -380,6 +381,10 @@ function between(a,b,k){ // a → b, k từ 0 đến 1; thế nhìn thẳng thì
   if(a.id==='wfoldt'&&b.id&&!b.id.startsWith('wfold')){const m=view('wfold','',a.f),n=view('wfold','',b.f);return k<.45?between(a,m,k/.45):between(n,b,(k-.45)/.55)} // về giữa rồi mới đi tiếp
   if(a.id==='wfold'&&b.id==='wfoldt')a={...a,id:'',f:b.f,v:b.v[24]<0?swapV(WF2):WF2};
   else if(b.id==='wfold'&&a.id==='wfoldt')b={...b,id:'',f:a.f,v:a.v[24]<0?swapV(WF2):WF2};
+  // đang đứng nhìn thẳng mà sắp gập người: xoay ngang trước rồi gập từ hông; đứng dậy thì ngược lại
+  const up=x=>x.base==='ST'&&x.fr&&['mount','prayer'].includes(x.id),low=x=>x.id&&!x.fr&&['ST','LU'].includes(x.base)&&sn(x.v[1])<.7;
+  if(up(a)&&low(b)){const m={base:'ST',v:PROF,f:b.f,px:0};return k<.3?between(a,m,k/.3):between(m,b,(k-.3)/.7)}
+  if(low(a)&&up(b)){const m={base:'ST',v:PROF,f:a.f,px:0};return k<.7?between(a,m,k/.7):between(m,b,(k-.7)/.3)}
   const sq=x=>x.base==='SQ'&&x.fr,sit=!(sq(a)||sq(b)); // ngồi xổm ↔ khoanh chân: cùng nhìn thẳng
   if(sit&&b.seat&&!a.seat)return between(b,a,Math.min(.9999,1-k));
   if(sit&&a.seat&&!b.seat){const m={v:SEAT,f:b.f,px:0};if(k>=.4)return between(m,b,Math.min(.9999,(k-.4)/.6));
@@ -438,8 +443,10 @@ function move(a,b,t){
   const m=f=>({base:a.base,v:UP2[k],f,fr:true,seat:k==='sukhas',px:0});
   return u<=1?between(a,m(a.f),u):between(m(b.f),b,u-1);
 }
-const SHORT=new Set([2,4,5,6,9,10,11,16,21]);
-const mix=(a,b,t)=>a.map((x,i)=>x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
+const SHORT=new Set([4,5,6,9,10,11,16,21]);
+const rel=v=>near(v[2]-v[1],0); // góc cổ so với lưng trên
+// Cổ luôn đi theo lưng: nội suy góc gập cổ chứ không nội suy hướng đầu, nếu không đầu có thể quay ngược ra sau
+const mix=(a,b,t)=>a.map((x,i)=>i===2?x+(b[1]-a[1]+rel(b)-rel(a))*t:x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
 const turnFoot=v=>[Math.max(v[31]||0,-(v[32]||0)),Math.max(v[31]||0,v[32]||0)]; // bàn chân xoay khỏi mặt bên: chân gần, chân xa
 function joints(v){
   const[a,b,n,ts]=v,w=v[24],J={};
