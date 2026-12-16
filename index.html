@@ -38,7 +38,7 @@ section{padding-block:clamp(32px,5vw,60px)}
 .ph{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px;padding-block:20px;border-top:1px solid var(--line)}.ph>div:first-child span{color:var(--soft);font-size:14px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
 .card{background:var(--card);border-radius:10px;padding:9px 10px 11px;text-align:left;font-size:14px;line-height:1.3;display:flex;flex-direction:column;gap:4px;height:100%;width:100%;justify-content:flex-start}.card:hover{box-shadow:inset 0 0 0 2px var(--hot)}
-.card b{font-weight:600}.card small{overflow-wrap:anywhere;font-size:13px;color:var(--soft)}.card .r{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.card .r span{color:var(--hot)}
+.card em{font-style:normal;font-size:13px;font-weight:600;color:var(--hot);margin-top:auto}#mem{font-size:14px;color:var(--soft)}#mem button{min-height:44px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px}.card b{font-weight:600}.card small{overflow-wrap:anywhere;font-size:13px;color:var(--soft)}.card .r{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.card .r span{color:var(--hot)}
 #flows{--mat:light-dark(#b98a9c,#a8718a);background:var(--field);color:var(--fink)}.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .fl>div{background:var(--bg);color:var(--ink);border-radius:16px;display:flex;align-items:center}.fl button.o{flex:1;text-align:left;padding:14px 16px;border-radius:16px}.fl button.o:hover b{color:var(--hot)}.fl b{display:block;font:600 24px/1.2 'Cormorant Garamond',Georgia,serif}.fl .o span{font-size:14px;color:var(--soft)}.strip{display:flex;margin-top:8px}.strip svg{width:20%!important}
 #flows h3{margin:26px 0 12px}
@@ -77,6 +77,7 @@ footer{font-size:14px;color:var(--soft);padding-bottom:36px}
   <div><label class="lab" for="cnt"><b id="cl"></b><span id="av"></span></label><input type="range" id="cnt"></div>
   <div><div class="lab">Mức độ</div><div class="chips" id="lv"></div></div>
   <div><div class="lab">Tránh dồn lực lên</div><div class="chips" id="ax"></div></div>
+  <div id="mem" hidden><span id="memt"></span> <button type="button" id="forget">Quên hết</button></div>
   <button class="go" id="gen">Tạo flow</button></div>
  </form></div></section>
 <section id="flow" style="padding-top:0"><div class="w"><div class="head"><div><h2 id="ft"></h2><p class="sub" id="fs"></p></div><div class="acts"><button class="go" id="start">Bắt đầu tập</button><button class="line" id="quick">Xem nhanh</button><button class="line" id="again">Tạo chuỗi khác</button><button class="line" id="save">Lưu flow</button></div></div>
@@ -624,7 +625,12 @@ function dists(pool,ends){ // số bước tối thiểu từ mỗi thế đến
   while(ch){ch=false;for(const a of pool)for(const b of pool)if(D[b]!==undefined&&E[a+'>'+b]<Infinity){const d=D[b]+wt(b);if(D[a]===undefined||d<D[a]){D[a]=d;ch=true}}}
   return D;
 }
-function build({start,end,n,lvl,avoid=''}){
+// Trí nhớ: log = [{t: lúc tập, ids: [...]}]. Thế tập càng gần đây điểm càng cao, quá 7 ngày thì coi như quên
+const dayNo=t=>{const d=new Date(t);return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+function recent(log,now=Date.now()){const m={};for(const x of log){const a=dayNo(now)-dayNo(x.t);if(a>=0&&a<7)for(const i of new Set(x.ids))m[i]=Math.min(1.8,(m[i]||0)+1-a/8)}return m}
+// Thế mới hôm nay: tối đa 2 thế trong flow mà 7 ngày qua chưa tập
+const freshIn=(seq,mem)=>Object.keys(mem).length?[...new Set(seq.slice(1,-1).map(s=>s.id))].filter(i=>!mem[i]).sort((a,b)=>!!POSES[a].c-!!POSES[b].c||POSES[b].int-POSES[a].int).slice(0,2):[];
+function build({start,end,n,lvl,avoid='',seen={}}){
   const okP=id=>POSES[id].lvl<=lvl&&![...avoid].some(c=>POSES[id].av.includes(c));
   const pool=ids.filter(i=>okP(i)||i===start||i===end),ends=end?[end]:CLOSE.filter(i=>pool.includes(i)),D=dists(pool,ends);
   if(D[start]===undefined)return null;
@@ -636,7 +642,7 @@ function build({start,end,n,lvl,avoid=''}){
     let k=0,last=-9;for(let j=seq.length-1;j>=0;j--)if(seq[j].id===id&&seq[j].side!=='L'){k++;if(last<0)last=j}
     if(k){c+=p.c?.5*k:3.5*k;const gap=i-last;if(gap<5)c+=(5-gap)*(p.c?.7:2)}
     let run=0;for(let j=seq.length-1;j>=0&&POSES[seq[j].id].base===p.base;j--)run++;
-    c+=.25*Math.max(0,run-(p.base==='SI'||p.base==='ST'?3:5));if(!p.c)c+=bias[id];
+    c+=.25*Math.max(0,run-(p.base==='SI'||p.base==='ST'?3:5));c+=bias[id]*(p.c?.6:1);if(!k)c+=(seen[id]||0)*(p.c?1:1.7);
     if((p.base==='LU'||p.base==='WD')&&t>.15&&t<.68)c-=1.1;
     return c+Math.random()*.9};
   const bias={};for(const i of pool)bias[i]=Math.random()*1.6;
@@ -648,7 +654,7 @@ function build({start,end,n,lvl,avoid=''}){
     if(m===n&&!end)c+=CLOSE.indexOf(last)*1.5;
     layers[m].push({seq,c:st.c+c})};
   const gear=end&&POSES[end].need;
-  const pick=a=>a[Math.random()*a.length|0];
+  const wt=i=>1/(1+2*(seen[i]||0)),pick=a=>{let r=Math.random()*a.reduce((q,x)=>q+wt(x),0);for(const x of a)if((r-=wt(x))<=0)return x;return a[a.length-1]};
   for(let m=1;m<n;m++){
     const per={};let beam=layers[m].sort((a,b)=>a.c-b.c).filter(s=>{const k=s.seq[m-1].id+(gear&&s.seq.some(x=>gear.includes(x.id)));return(per[k]=(per[k]||0)+1)<=3}).filter(s=>!validateTail(s.seq)).slice(0,70);
     for(const st of beam){const cur=st.seq[m-1].id;
@@ -699,7 +705,11 @@ const LEG={war3:'trụ chân #',war3a:'trụ chân #',ssplit:'trụ chân #',hal
  sd=s=>s.side?(LEG[s.id]||(['LU','WD'].includes(POSES[s.id].base)?'chân # trước':'bên #')).replace('#',s.side==='R'?'phải':'trái'):'',nm=s=>POSES[s.id].vi;
 let o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:'',...store('form')||{}};
 if(!POSES[o.start])o.start='mount';if(o.end&&!POSES[o.end])o.end=null;
-let seq=[],T=[],F=[],title='',lf='',note='';
+let seq=[],T=[],F=[],title='',lf='',note='',fresh=[];
+// Trí nhớ các buổi đã tập (chỉ lưu trên máy này)
+let log=(store('log')||[]).filter(x=>x&&x.t&&Array.isArray(x.ids)&&Date.now()-x.t<30*864e5);
+const remember=id=>{let x=log.find(x=>x.t===P.sid);if(!x)log.push(x={t:P.sid,ids:[]});if(!x.ids.includes(id)){x.ids.push(id);store('log',log)}};
+const memo=()=>{const c=log.filter(x=>x.ids.length>2&&dayNo(Date.now())-dayNo(x.t)<7).length;$('mem').hidden=!c;$('memt').textContent=`App nhớ ${c} buổi tập trong 7 ngày qua và ưu tiên thế lâu chưa tập.`};
 const bounds=()=>{const t=o.min*60;return[Math.max(5,Math.ceil(t/33)),Math.min(120,Math.floor(t/15))]};
 const chips=(el,list,on,fn)=>{el.innerHTML=list.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);form()}}};
 function form(){
@@ -711,13 +721,14 @@ function form(){
   $('cnt').min=lo;$('cnt').max=hi;$('cnt').value=o.n;$('cl').textContent=o.n+' tư thế';$('av').textContent='khoảng '+Math.round(o.min*60/o.n)+' giây mỗi thế';
 }
 $('cnt').oninput=e=>{o.n=+e.target.value;form()};
-function setFlow(s,total,t,nt=''){seq=s;T=timing(s,total);title=t;note=nt;draw()}
+function setFlow(s,total,t,nt='',fr=[]){seq=s;fresh=fr;T=timing(s,total);title=t;note=nt;draw()}
 function make(){
-  const r=generate(o);let nt='';
+  const mem=recent(log),seen={...mem};if(!title)for(const s of seq)seen[s.id]=(seen[s.id]||0)+.4; // khác cả flow đang hiện
+  const r=generate({...o,seen});let nt='';
   if(!r){note='Chưa tìm được chuỗi an toàn nối hai tư thế này với lựa chọn hiện tại. Hãy bỏ bớt vùng cần tránh, tăng mức độ, hoặc đổi thế đầu hay thế cuối. Flow cũ được giữ nguyên.';draw();return false}
   let tot=o.min*60;if(r.n){nt=`Cần ${r.n} tư thế thay vì ${o.n} để đi từ thế đầu đến thế cuối mà cơ thể kịp chuẩn bị.`;if(r.n*12>tot){tot=r.n*15;nt+=` Thời gian được nới thành ${Math.ceil(tot/60)} phút.`}}
   const z=POSES[r.seq.at(-1).id];if(z.int>=3)nt+=` Flow kết thúc ở một thế mạnh. Sau khi xong, hãy nằm nghỉ Savasana vài phút.`;
-  setFlow(r.seq,tot,'',nt.trim());return true;
+  setFlow(r.seq,tot,'',nt.trim(),freshIn(r.seq,mem));return true;
 }
 function draw(){
   F=faces(seq);
@@ -729,7 +740,7 @@ function draw(){
   const cut=n<8?[['Cả chuỗi','',0,n]]:[['Khởi động','Làm ấm khớp',0,.2],['Dựng sức','Chân, hông, trục thân',.2,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]].map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
   $('phs').innerHTML=cut.map(([a,b,x,y])=>`<div class="ph"><div><h3>${title&&n>=8?'Thế '+(x+1)+' đến '+y:a}</h3><span>${title||!b?'':b+'<br>'}${mmss(T.slice(x,y).reduce((p,q)=>p+q,0))}</span></div><div class="cards">${seq.slice(x,y).map((s,k)=>card(s.id,s.side,x+k)).join('')}</div></div>`).join('');
 }
-const card=(id,side,i)=>{const p=POSES[id];return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${mmss(T[i])}</span></span>`}${thumb(id,side,i===undefined?1:F[i])}<b>${esc(p.vi)}</b><small>${i===undefined?esc(p.sk):side?sd({id,side}):esc(p.sk)}</small></button>`};
+const card=(id,side,i)=>{const p=POSES[id];return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${mmss(T[i])}</span></span>`}${thumb(id,side,i===undefined?1:F[i])}<b>${esc(p.vi)}</b><small>${i===undefined?esc(p.sk):side?sd({id,side}):esc(p.sk)}</small>${i!==undefined&&fresh.includes(id)?'<em>Mới hôm nay</em>':''}</button>`};
 const clickI=e=>{const b=e.target.closest('[data-i]');if(b)detail(seq[+b.dataset.i].id,+b.dataset.i)};$('phs').onclick=clickI;$('arc').onclick=clickI;
 // ---- Hộp thoại
 const D=$('dlg'),open=(h,b)=>{$('dh').textContent=h;$('db').innerHTML=b;if(!D.open)D.showModal();D.scrollTop=0};$('dx').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};
@@ -751,7 +762,7 @@ $('bs').onclick=()=>picker('start');$('be').onclick=()=>picker('end');D.addEvent
 const setP=(w,id)=>{o[w]=id;if(id&&POSES[id].lvl>o.lvl)o.lvl=POSES[id].lvl;form();D.close()};
 $('db').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.none)setP('end',null);else if(d.as){setP(d.as,d.id);$('make').scrollIntoView()}else if(d.sw){const g=group(+d.at);seq=seq.map((s,j)=>g.includes(j)?{...s,id:d.sw}:s);T=timing(seq,T.reduce((a,b)=>a+b,0));draw();D.close()}else if(pk&&d.id)setP(pk,d.id)};
-$('form').onsubmit=e=>{e.preventDefault();make();$('flow').scrollIntoView({behavior:calm?'auto':'smooth'})};$('again').onclick=()=>make();
+$('form').onsubmit=e=>{e.preventDefault();make();$('flow').scrollIntoView({behavior:calm?'auto':'smooth'})};$('again').onclick=()=>make();$('forget').onclick=()=>{log=[];store('log',log);fresh=[];memo();draw()};
 // ---- Flow có sẵn và đã lưu
 const parse=t=>t.split(' ').map(x=>{const[id,side]=x.split('.');return side?{id,side}:{id}}),ser=s=>s.map(x=>x.id+(x.side?'.'+x.side:'')).join(' ');
 const fcard=(f,i,k)=>{const s=parse(f[3]),m=[0,.25,.5,.72,1].map(t=>s[Math.round(t*(s.length-1))]);return`<div><button class="o" data-k="${k}" data-f="${i}"><b>${esc(f[0])}</b><span>${esc(f[1])}. ${Math.round(timing(s,f[2]*60).reduce((a,b)=>a+b,0)/60)} phút, ${s.length} tư thế</span><span class="strip">${m.map(x=>thumb(x.id,x.side)).join('')}</span></button>${k?`<button data-del="${i}" aria-label="Xoá ${esc(f[0])}">Xoá</button>`:''}</div>`};
@@ -781,10 +792,10 @@ $('snd').onclick=()=>{voice=!voice;store('voice',voice);if(!voice)window.speechS
 function play(fast){
   try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
   try{navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{})}catch{}
-  const d=fast?seq.map(()=>8):T.slice();P={fast,mv:fast?3:MOVE,d,i:-1,t:0,run:true,ph:''};// i=-1: chuẩn bị
+  const d=fast?seq.map(()=>8):T.slice();P={fast,sid:Date.now(),mv:fast?3:MOVE,d,i:-1,t:0,run:true,ph:''};// i=-1: chuẩn bị
   $('seg').style.gap=d.length>40?'1px':'';$('seg').innerHTML=d.map(x=>`<i style="flex:${x}"></i>`).join('');$('play').hidden=false;document.body.style.overflow='hidden';sndL();$('cp').textContent='Tạm dừng';$('cp').focus();show();tick(0);
 }
-function quit(){P=null;$('play').hidden=true;document.body.style.overflow='';window.speechSynthesis?.cancel();try{wl?.release()}catch{}wl=null;$('start').focus()}
+function quit(){P=null;memo();$('play').hidden=true;document.body.style.overflow='';window.speechSynthesis?.cancel();try{wl?.release()}catch{}wl=null;$('start').focus()}
 const label=s=>nm(s)+(s.side?', '+sd(s):'');
 function show(){const i=P.i,n=seq.length,s=seq[Math.max(0,Math.min(i,n-1))],x=seq[i+1];P.ph='';
   if(i>=n){$('lens').setAttribute('visibility','hidden');$('pt').textContent='Hoàn thành';$('pq').textContent='Nằm yên thêm vài hơi thở trước khi đứng dậy.';$('pn').textContent=`Đã xong ${n} tư thế`;$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML='';$('cp').textContent='Tập lại';P.run=false;bell(396,.22);say('Hoàn thành. Cảm ơn bạn đã tập.');$('pg').innerHTML=between(0,V(n-1),1);return}
@@ -798,7 +809,7 @@ function tick(dt){
   const i=P.i,t=P.t,D=i<0?5:P.d[i],left=D-t,s=seq[Math.max(0,i)],up=i>0&&upKey(V(i-1),V(i)),ls=lessons(i),mv=i>0?(ls?Math.min(ls.length*3.2,D-8):up&&!P.fast?7:P.mv):0;
   const k=mv&&!calm?Math.min(1,t/mv):1,ts=ls&&k<1?teach(V(i-1),ls,k):null,ph=i<0?'Vào vị trí':t<mv?(ts?ls[ts.i].t:up?(k<.6?'Vươn cao, kéo dài hai sườn':UP2[s.id]?'Nghiêng sang bên':'Vào thế'):'Vào thế'):left<=5?'Giữ yên':'';
   const br=(t-mv)%8,tx=ph||(br<4?'Hít vào':'Thở ra');
-  if(tx!==P.ph){P.ph=tx;$('ps').textContent=tx;if(ts)say((ts.i?'':label(s)+'. ')+tx);if(tx==='Giữ yên'){bell(660,.08);if(!P.fast)say('Giữ')}}
+  if(tx!==P.ph){P.ph=tx;$('ps').textContent=tx;if(ts)say((ts.i?'':label(s)+'. ')+tx);if(tx==='Giữ yên'){if(!P.fast)remember(s.id);bell(660,.08);if(!P.fast)say('Giữ')}}
   $('pc').textContent=i<0||left<=5?Math.ceil(left):mmss(left);
   const sv=ts?ts.svg:k<1?move(V(i-1),V(i),k):between(0,V(Math.max(0,i)),1),ln=!!STEPS[s.id]&&i>=0&&(ts?ls[ts.i].lens:k>=1);
   $('pg').innerHTML=sv;$('lens').setAttribute('visibility',ln?'visible':'hidden');
@@ -812,6 +823,6 @@ $('start').onclick=()=>play(false);$('quick').onclick=()=>play(true);$('px').onc
 addEventListener('keydown',e=>{if(!P)return;if(e.key==='Escape')quit();else if(e.key==='ArrowRight')jump(1);else if(e.key==='ArrowLeft')jump(-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(e.key==='Tab'){const f=[...$('play').querySelectorAll('button')],a=f.indexOf(document.activeElement);e.preventDefault();f[(a+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 let last=performance.now();
 const loop=t=>{const dt=Math.min(1,(t-last)/1000);last=t;if(P)tick(dt);requestAnimationFrame(loop)};
-form();list();libr();if(!make()){o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:''};note='';form();make()}requestAnimationFrame(loop);
+memo();form();list();libr();if(!make()){o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:''};note='';form();make()}requestAnimationFrame(loop);
 }
 </script></body></html>
