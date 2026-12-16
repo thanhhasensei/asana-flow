@@ -180,12 +180,12 @@ P('hero','Kim cương','Vajrasana','KN',1,1,0,[0,.85],'Ngồi trên gót, lưng 
 P('herou','Kim cương vươn tay','Vajrasana (biến thể)','KN',1,1,1,[0,.8],'Đan tay đẩy lòng bàn tay lên trần, sườn kéo dài.',{y:21,t:[90,92,92],aN:[88,90],lN:HEEL},{av:'k'});
 P('herotw','Kim cương vặn mình','Bharadvajasana (biến thể)','KN',1,1,0,[.05,.85],'Một tay đặt lên đùi bên kia, tay còn lại vòng ra sau lưng. Hít vào kéo dài lưng, thở ra xoay từ bụng lên ngực.',{y:21,t:[92,92,92],aN:['@',27,28,-25,-1],aF:[-122,-24,-10],lN:HEEL,lF:[-16,-180,-180],w:.8,bk:.6},{s:1,av:'k'});
 P('gate','Cánh cổng','Parighasana','KN',1,2,0,[.15,.75],'Một gối quỳ làm trụ, cẳng chân hướng thẳng ra sau, hông ngay trên gối. Chân kia duỗi sang bên, tay dưới đặt lên cẳng chân, tay trên vươn qua đầu.',{y:45,t:[58,28,30],aN:['@',51,22,-32,-1],aF:[52,34,28],lF:[-91,-174,-172,1,.2],lN:['@',73,2.5,8],w:1},{s:1,av:'k'});
-P('camelh','Lạc đà một tay','Ardha Ustrasana','KN',2,3,2,[.35,.76],'Một tay chống gót, tay kia vươn lên, đẩy hông ra trước.',{y:45,t:[102,134,140],aN:[104,112],aF:['@',-34,16,-120,1],lN:[-84,-180,-180]},{s:1,av:'kb',need:['cobra','lowl','sphinx','hil','puppy','locust','w1','updog','bridge']});
-P('camel','Lạc đà','Ustrasana','KN',2,4,3,[.45,.78],'Nâng ngực trước rồi mới chạm gót, hông đẩy về trước.',{y:44,t:[116,176,200],aN:[-92,-90,-120],lN:[-82,-180,-180]},{av:'kbn',need:['cobra','lowl','sphinx','camelh','locust','hil','updog','bridge'],pre:['hero','herou','camelh'],nxt:['hero']});
+P('camelh','Lạc đà một tay','Ardha Ustrasana','KN',2,3,2,[.35,.76],'Nâng ngực lên rồi ngửa ra sau, một tay nắm gót chân, tay kia vươn qua đầu. Đẩy hông ra trước, đùi thẳng đứng.',{y:44,t:[120,186,188],aF:[108,118],aN:['@',-35,13.5,-118,1],lN:[-86,-180,-180]},{s:1,av:'kb',need:['cobra','lowl','sphinx','hil','puppy','locust','w1','updog','bridge']});
+P('camel','Lạc đà','Ustrasana','KN',2,4,3,[.45,.78],'Nâng ngực trước rồi mới chạm gót, hông đẩy về trước.',{y:44,t:[121,188,208],aN:['@',-35,13.5,-118,1],lN:[-85,-180,-180]},{av:'kbn',need:['cobra','lowl','sphinx','camelh','locust','hil','updog','bridge'],pre:['hero','herou','camelh'],nxt:['hero']});
 const PF=[-8,176,170,.95,.75];
-P('pigeon','Bồ câu','Eka Pada Rajakapotasana (chuẩn bị)','KN',2,2,1,[.5,.85],'Cẳng chân trước gập, kê gối dưới hông nếu hông còn cao.',{y:15,t:[84,94,94],aN:[-64,-40],lN:PF,lF:LAY},{s:1,av:'k',dc:0,pre:['dog','dog3','table','pigeonz'],nxt:['dog','table','child','pigeonz','pigeonk']});
+P('pigeon','Bồ câu','Eka Pada Rajakapotasana (chuẩn bị)','KN',2,2,1,[.5,.85],'Cẳng chân trước gập, hai tay đặt lên đầu gối trước, vươn dài lưng. Kê gối dưới hông nếu hông còn cao.',{y:15,t:[75,80,90],aN:['@',31,20.5,-28],lN:PF,lF:LAY},{s:1,av:'k',dc:0,pre:['dog','dog3','table','pigeonz'],nxt:['dog','table','child','pigeonz','pigeonk']});
 P('pigeonz','Bồ câu ngủ','Eka Pada Rajakapotasana (gập)','KN',2,1,-1,[.55,.88],'Đổ thân trên chân trước, thả trán, thở vào hông ngoài.',{y:15,t:[22,-8,-14],aN:[-10,-3],lN:PF,lF:LAY},{s:1,av:'k',dc:0,pre:['pigeon','dog','dog3','table'],nxt:['dog','table','child','pigeon']});
-P('pigeonk','Bồ câu chúa','Eka Pada Rajakapotasana','KN',3,5,3,[.58,.8],'Chỉ vào khi hông và lưng đã ấm, nâng ngực trước khi ngửa.',{y:15,t:[96,122,140],aN:[112,212,240],lN:PF,lF:[-180,-278,-300]},{s:1,av:'kbn',dc:0,pre:['pigeon'],nxt:['dog','table','pigeon']});
+P('pigeonk','Bồ câu chúa','Eka Pada Rajakapotasana','KN',3,5,3,[.58,.8],'Chỉ vào khi hông và lưng đã ấm. Nâng ngực trước rồi ngửa, hai tay vòng qua đầu nắm bàn chân sau, chạm gót.',{y:15,t:[98,124,142],aN:[117,224,256],lN:PF,lF:[-180,-256,-276]},{s:1,av:'kbn',dc:0,pre:['pigeon'],nxt:['dog','table','pigeon']});
 // ---- Ngồi
 const CR=[-2,-176,-170,.9,.95];
 P('sukha','Ngồi dễ chịu','Sukhasana','SI',1,1,0,[0,1],'Ngồi khoanh chân, kê hông cao nếu lưng bị tròn.',{y:12,t:[90,90,90],aN:[-58,-46],lN:CR,w:1},{c:1});
@@ -323,7 +323,7 @@ function vec(id,side){
 const leg0=x=>{if(x[0]>120&&x[0]<200){x[0]-=360;if(x[1]-x[0]>300)x[1]-=360}return x};
 const mirV=v=>{const m=x=>[mir(x[0]),mir(x[1]),mir(x[2]),x[3],x[4]];return[180-v[0],180-v[1],180-v[2],v[3],...m(v.slice(9,14)),...m(v.slice(4,9)),...leg0(m(v.slice(19,24))),...leg0(m(v.slice(14,19))),v[24],v[25],-v[26],v[27],-v[28]]};
 // Thế chống tay, quỳ bốn điểm, bồ câu, nằm ngửa: đổi bên thì giữ nguyên hướng, chỉ đổi tay chân.
-const keeps=id=>['SU','AR'].includes(POSES[id].base)||['birdd','thread','pigeon','pigeonz','pigeonk'].includes(id);
+const keeps=id=>['SU','AR'].includes(POSES[id].base)||['birdd','thread','pigeon','pigeonz','pigeonk','camelh'].includes(id);
 const swapV=v=>[...v.slice(0,4),...v.slice(9,14),...v.slice(4,9),...v.slice(19,24),...v.slice(14,19),-v[24],v[25],-v[26],v[27],-v[28]]; // cùng một hình, đổi tên tay chân
 const turns=s=>s.side&&!keeps(s.id)?(s.side==='L'?-1:1):0;
 function faces(seq){
@@ -337,7 +337,7 @@ function faces(seq){
   return seq.map((s,i)=>want(i)||(s.side?0:want(i+1))||1)}
 // Chỗ đặt hông để tay, gối hoặc bàn chân đang chạm sàn gần như không trượt giữa các thế nối nhau
 const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={crow:14,knees8:40,plank:32,plankl:32,dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,goddess:0,wfold:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
-const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala',sidep:'plank',sidepk:'table'}; // đổi bên phải đi qua thế này
+const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala',sidep:'plank',sidepk:'table',camelh:'hero'}; // đổi bên phải đi qua thế này
 const pxOf=id=>PXI[id]??PX[POSES[id].base]??0;
 function view(id,side,f){
   const p=POSES[id],own=turns({id,side});f=own&&(f===undefined||(p.f.w||0)>=.5&&!['WD','LU'].includes(p.base))?own:f??1;
