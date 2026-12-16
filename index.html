@@ -128,7 +128,8 @@ P('quad','Chùng thấp kéo đùi trước','Anjaneyasana kéo tứ đầu','LU
 P('hil','Trăng lưỡi liềm','Ashta Chandrasana','LU',1,3,1,[.2,.65],'Bước dài, gối trước trên mắt cá. Đứng trên mũi chân sau, nhấc cao gót, hai tay vươn cao.',{y:45,t:[90,93,93],aN:[88,90],lN:['@',44,5,0],lF:['@',-71,17,-76]},{s:1});
 P('hiltw','Trăng lưỡi liềm vặn mình','Parivrtta Ashta Chandrasana','LU',2,4,0,[.3,.68],'Nghiêng thân tới trước, xoay ngực về phía chân trước, mở hai tay.',{y:49,t:[42,38,44],aN:[-88,-90],aF:[90,90],lN:FR,lF:BK,w:.7,hip:-48},{s:1});
 P('lungetw','Chùng chân mở tay','Parivrtta Anjaneyasana','LU',1,2,0,[.18,.65],'Một tay giữ sàn, tay còn lại mở lên trời, mắt nhìn theo.',{y:40,t:[26,20,22],aN:['@',51,3,0],aF:[90,90],lN:['@',38,5,0],lF:['@',-74,15,-70],w:.7,hip:-64},{s:1});
-P('w1','Chiến binh I','Virabhadrasana I','LU',1,3,1,[.2,.65],'Bước ngắn hơn, bàn chân sau xoay chếch ra ngoài, ấn gót xuống sàn. Xoay hông về trước, nâng ngực, mắt nhìn theo tay.',{y:57,t:[92,106,128],aN:[72,80],lN:['@',37,5,0],lF:['@',-57,5,-4],fb:1},{s:1});
+P('w1','Chiến binh I','Virabhadrasana I','LU',1,3,1,[.2,.65],'Bước ngắn hơn, bàn chân sau xoay chếch ra ngoài, ấn gót xuống sàn. Xoay hông về trước, lưng thẳng đứng, hai tay giơ cao áp sát mang tai.',{y:57,t:[90,90,90],aN:[92,91],lN:['@',37,5,0],lF:['@',-57,5,-4],fb:1},{s:1});
+P('w1b','Chiến binh I ngửa lưng','Virabhadrasana I (biến thể)','LU',2,3,2,[.3,.68],'Từ Chiến binh I, siết bụng và mông, kéo dài lưng lên cao rồi mới ngửa ngực ra sau. Gót sau vẫn ấn sàn, không gập gãy cổ.',{y:57,t:[100,128,150],aN:[110,120],lN:['@',37,5,0],lF:['@',-57,5,-4],fb:1},{s:1,av:'b',pre:['w1'],nxt:['w1','hil','w2','runner','dog']});
 P('humble','Chiến binh khiêm nhường','Baddha Virabhadrasana','LU',2,3,-2,[.3,.68],'Đan tay sau lưng, cúi thân vào phía trong gối trước.',{y:52,t:[12,-38,-55],aN:[138,128],lN:['@',42,5,0],lF:['@',-60,5,-12]},{s:1});
 P('pyr','Kim tự tháp','Parsvottanasana','LU',2,3,-2,[.3,.7],'Hai chân thẳng, gập từ hông trên chân trước, lưng dài.',{y:75,t:[-22,-62,-72],aN:['@',36,3],lN:['@',32,5,0],lF:['@',-33,5,-5]},{s:1});
 P('halfsp','Xoạc nửa','Ardha Hanumanasana','LU',1,2,-2,[.25,.75],'Đẩy hông ra sau trên gối, duỗi chân trước, gập nhẹ.',{y:45,t:[52,24,8],aN:[-60,-52],lN:['@',66,6,80],lF:[-94,-180,-180]},{s:1});
@@ -241,8 +242,8 @@ const G=[
 ['ST','WD','mount prayer raise','star goddess w2 tri wfold sidea',1.2],
 ['ST','AR','fold half ragdoll','plank dog chatu',.8],
 ['ST','SQ','fold mount chair ragdoll half prayer','mala',1],
-['LU','WD','hil w1 pyr humble','w2 tri sidea revtri revw',.8],
-['LU','AR','runner lowl hil hiltw lungetw w1 pyr halfsp lizard splits humble lowls quad','plank dog',.8],
+['LU','WD','hil w1 w1b pyr humble','w2 tri sidea revtri revw',.8],
+['LU','AR','runner lowl hil hiltw lungetw w1 w1b pyr halfsp lizard splits humble lowls quad','plank dog',.8],
 ['LU','ST','hil w1 runner pyr hiltw humble','war3 ssplit fold mount half war3a',1],
 ['LU','KN','lowl halfsp lizard splits lowls quad','table child',1],
 ['WD','LU','w2 revw sidea tri revtri','w1 hil runner pyr humble',.8],
@@ -679,7 +680,7 @@ function build({start,end,n,lvl,avoid='',seen={}}){
     if(m===n&&!end)c+=CLOSE.indexOf(last)*1.5;
     layers[m].push({seq,c:st.c+c})};
   const gear=end&&POSES[end].need;
-  const wt=i=>1/(1+2*(seen[i]||0)),pick=a=>{let r=Math.random()*a.reduce((q,x)=>q+wt(x),0);for(const x of a)if((r-=wt(x))<=0)return x;return a[a.length-1]};
+  const wt=i=>(POSES[i].pre?5:1)/(1+2*(seen[i]||0)),pick=a=>{let r=Math.random()*a.reduce((q,x)=>q+wt(x),0);for(const x of a)if((r-=wt(x))<=0)return x;return a[a.length-1]};
   for(let m=1;m<n;m++){
     const per={};let beam=layers[m].sort((a,b)=>a.c-b.c).filter(s=>{const k=s.seq[m-1].id+(gear&&s.seq.some(x=>gear.includes(x.id)));return(per[k]=(per[k]||0)+1)<=3}).filter(s=>!validateTail(s.seq)).slice(0,70);
     for(const st of beam){const cur=st.seq[m-1].id;
