@@ -151,10 +151,10 @@ P('skan','Chùng chân sang bên','Skandasana','WD',2,3,-1,[.3,.7],'Ngồi về 
 const TOE=['@',-76,17,-76];
 P('dog','Chó úp mặt','Adho Mukha Svanasana','AR',1,2,-1,[.1,.72],'Đẩy sàn ra xa, nâng hông, chùng gối để lưng được dài.',{y:71,t:[-39,-41,-56],aN:['@',72,3],lN:['@',-42,6,-12]},{c:1,av:'w'});
 P('dog3','Chó úp mặt một chân','Eka Pada Adho Mukha Svanasana','AR',1,3,-1,[.18,.68],'Nâng một chân ra sau, co mũi chân, đẩy gót ra xa, giữ hai vai ngang nhau.',{y:71,t:[-39,-41,-56],aN:['@',72,3],lF:['@',-42,6,-12],lN:[-217,-217,-130]},{s:1,av:'w',pre:['dog']});
-P('plank','Tấm ván','Phalakasana','AR',1,3,0,[.15,.68],'Vai trên cổ tay, siết bụng, thân thành một đường thẳng.',{y:36,t:[15,15,12],aN:['@',48,3],lN:TOE},{c:1,av:'w'});
-P('plankl','Tấm ván nhấc chân','Eka Pada Phalakasana','AR',2,4,0,[.28,.68],'Nhấc một chân ngang hông, không để lưng võng.',{y:36,t:[15,15,12],aN:['@',48,3],lF:TOE,lN:[-186,-186,-110]},{s:1,av:'w',pre:['plank']});
+P('plank','Tấm ván','Phalakasana','AR',1,3,0,[.15,.68],'Duỗi thẳng tay, đẩy vai hơi vượt qua cổ tay, siết bụng, thân thành một đường thẳng.',{y:36,t:[16,17,12],aN:['@',40,3],lN:TOE},{c:1,av:'w'});
+P('plankl','Tấm ván nhấc chân','Eka Pada Phalakasana','AR',2,4,0,[.28,.68],'Nhấc một chân ngang hông, không để lưng võng.',{y:36,t:[16,17,12],aN:['@',40,3],lF:TOE,lN:[-186,-186,-110]},{s:1,av:'w',pre:['plank']});
 P('chatu','Chống đẩy thấp','Chaturanga Dandasana','AR',2,4,0,[.2,.68],'Khuỷu tay ép sát sườn, hạ thân đến khi vai ngang khuỷu.',{y:24,t:[3,2,6],aN:[-174,-92,0],lN:TOE},{c:1,av:'w',pre:['plank','half'],nxt:['updog','cobra','prone']});
-P('knees8','Tám điểm chạm sàn','Ashtanga Namaskara','AR',1,2,1,[.15,.65],'Gối, ngực và cằm chạm sàn, hông vẫn cao.',{y:32,t:[-22,-30,-12],aN:['@',32,3],lN:[-128,-176,-110]},{av:'wn',pre:['plank','table'],nxt:['cobra','sphinx','prone']});
+P('knees8','Tám điểm chạm sàn','Ashtanga Namaskara','AR',1,2,1,[.15,.65],'Hai bàn tay cạnh ngực, khuỷu ép sát sườn. Hạ gối, ngực và cằm chạm sàn, hông vẫn cao.',{y:38,t:[-52,-33,18],aN:[-229,-101,0,1,.9],lN:[-127,-197,-75]},{av:'wn',pre:['plank','table'],nxt:['cobra','sphinx','prone']});
 P('updog','Chó ngửa mặt','Urdhva Mukha Svanasana','AR',2,3,2,[.2,.7],'Đẩy thẳng tay, nhấc đùi khỏi sàn, vai hạ xa tai.',{y:15,t:[32,66,84],aN:['@',36,3],lN:[-177,-186,-180]},{c:1,av:'wb',pre:['chatu','plank','cobra'],nxt:['dog','child']});
 P('fplank','Tấm ván cẳng tay','Phalakasana II','AR',2,4,0,[.28,.68],'Khuỷu dưới vai, đẩy gót ra sau, bụng siết chắc.',{y:25,t:[4,4,4],aN:[-90,0],lN:TOE});
 P('dolph','Cá heo','Ardha Pincha Mayurasana','AR',2,3,-1,[.3,.7],'Cẳng tay song song, đẩy vai khỏi tai, nâng hông.',{y:66,t:[-48,-50,-62],aN:[-88,0],lN:['@',-46,6,-12]});
@@ -336,7 +336,7 @@ function faces(seq){
     for(let j=i;seq[j]&&seq[j].side===s.side;j++){const t=turns(seq[j]);if(t)return t}return 0};
   return seq.map((s,i)=>want(i)||(s.side?0:want(i+1))||1)}
 // Chỗ đặt hông để tay, gối hoặc bàn chân đang chạm sàn gần như không trượt giữa các thế nối nhau
-const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={crow:14,dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,goddess:0,wfold:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
+const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={crow:14,knees8:40,plank:32,plankl:32,dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,goddess:0,wfold:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
 const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala'}; // đổi bên phải đi qua thế này
 const pxOf=id=>PXI[id]??PX[POSES[id].base]??0;
 function view(id,side,f){
@@ -432,7 +432,7 @@ function joints(v){
   J.aN=ch([J.s[0]+o[0],J.s[1]+o[1]],v.slice(4,9),L.ua,L.fa,L.h);J.aF=ch([J.s[0]-o[0],J.s[1]-o[1]],v.slice(9,14),L.ua,L.fa,L.h);
   const tp=v[25],hp=[7*w*(1-tp)+tp*7*cs(a-90),tp*7*sn(a-90)];
   J.lN=ch([hp[0],hp[1]],v.slice(14,19),L.t,L.s,L.f);J.lF=ch([-hp[0],-hp[1]],v.slice(19,24),L.t,L.s,L.f);
-  const pts=[[0,0,9],[...J.s,7],[...J.hd,10.5]];
+  const pts=[[0,0,9],[...J.s,5],[...J.hd,10.5]];
   for(const k of['aN','aF'])pts.push([...J[k][1],4],[...J[k][2],3],[...J[k][3],2.6]);
   for(const k of['lN','lF'])pts.push([...J[k][1],6],[...J[k][2],4.4],[...J[k][3],3]);
   const lo=Math.min(...pts.map(p=>p[1]-p[2])),bun=pts.push([J.hd[0]+14.5*cs(n),J.hd[1]+14.5*sn(n),5]),x0=Math.min(...pts.map(p=>p[0]-p[2])),x1=Math.max(...pts.map(p=>p[0]+p[2])),hi=Math.max(...pts.map(p=>p[1]+p[2]));
