@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Asana Flow</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a18);--ink:light-dark(#33102a,#f8e9e6);--soft:light-dark(#76596d,#c7a6b6);--line:light-dark(#e6d5dd,#4a2840);--card:light-dark(#f7ecef,#34162c);--field:#3a1230;--fink:#fbeee6;--sun:light-dark(#d9a2a6,#8d4463);--hot:light-dark(#8f2d52,#f0c9a4);--hotink:light-dark(#fff,#33102a);--mat:light-dark(#b98a9c,#a8718a);--gold:#e9c9a0;
+--skn:#d9a17d;--skf:#bd8262;--lgn:light-dark(#8f2d52,#c65a7c);--lgf:light-dark(#651c3b,#8e3656);--top:light-dark(#df939a,#f3dcc8);--hair:light-dark(#2b1220,#5e2c36);--out:light-dark(#4a1530,#240a1c)}
+#flows,#play,#hero{--lgn:#f3e2cd;--lgf:#cdae9c;--top:#e08c98;--hair:#1f0a18;--out:#4a1530;--mat:#a8718a;--card:#5a2348}
+#flows .fl{--lgn:light-dark(#8f2d52,#c65a7c);--lgf:light-dark(#651c3b,#8e3656);--hair:light-dark(#2b1220,#5e2c36)}
+#hero{--lgn:#541a3d;--lgf:#3d102c;--top:#fdf0dd;--out:#2f0b22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;font-variant-numeric:lining-nums;margin:0;text-wrap:balance}h1{font-size:clamp(64px,10.5vw,148px);font-weight:500;line-height:.88;letter-spacing:-.02em}h2{font-size:clamp(34px,4.4vw,50px)}h3{font-size:25px}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;padding:8px 16px;border-radius:99px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}[hidden]{display:none!important}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+.go{background:var(--hot);color:var(--hotink);font-weight:600}.line{box-shadow:inset 0 0 0 1.5px var(--line)}.go:hover{filter:brightness(1.08)}.line:hover{box-shadow:inset 0 0 0 1.5px var(--hot)}
+.skN{fill:var(--skn)}.skF{fill:var(--skf)}.skU{fill:color-mix(in srgb,var(--skf) 72%,var(--out))}.lgN{fill:var(--lgn)}.lgF{fill:var(--lgf)}.top{fill:var(--top)}.hair{fill:var(--hair)}.mat{fill:var(--mat)}.plan{fill:color-mix(in srgb,var(--mat) 45%,transparent)}.ol *{stroke:var(--out);stroke-width:1.3;stroke-linejoin:round}.ln{fill:none;stroke:var(--out);stroke-width:.85;stroke-linecap:round}
+svg.fig{display:block;width:100%;height:auto}
+#hero{background:var(--field);color:var(--fink);overflow:hidden}
+#hero .w{min-height:min(100svh,860px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:4vw}
+#hero nav{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px 34px;padding-block:20px}#hero nav a{color:inherit;text-decoration:none;font-size:15px;padding:10px 0;border-bottom:1px solid transparent}#hero nav a:hover{border-color:var(--gold)}
+.ti{align-self:center;padding-bottom:7vh}.ti p{font-size:18px;max-width:32ch;margin:30px 0 34px;color:#e6cdd0}.cta{display:inline-flex;align-items:center;min-height:56px;padding:0 34px;background:var(--gold);color:#33102a;font-weight:600;text-decoration:none;border-radius:99px}.cta:hover{background:#f6dfc0}
+#arch{align-self:end;justify-self:center;display:block;height:min(82svh,720px);max-width:100%}
+#form{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px clamp(24px,5vw,72px);align-items:start;margin-top:26px}#form .col{display:grid;gap:20px}#form .go{justify-self:start;padding-inline:44px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lab{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}.lab span{font-weight:400;color:var(--soft)}
+.slot{width:100%;background:var(--card);border-radius:14px;padding:8px 10px 10px;text-align:center;font-weight:500;font-size:14px;line-height:1.3;min-height:138px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}.slot svg{width:124px!important}.slot i{font:500 52px/124px 'Cormorant Garamond',Georgia,serif;color:var(--hot)}.slot:hover{box-shadow:inset 0 0 0 2px var(--hot)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{background:var(--card);padding:8px 13px;font-size:14px;font-weight:500}.chips button[aria-pressed=true]{background:var(--hot);color:var(--hotink)}
+input[type=range]{width:100%;height:32px;accent-color:var(--hot);margin:0}#form .go{font-size:18px;min-height:54px}
+.sun{fill:var(--sun)}.floor{fill:var(--mat)}.lb{fill:color-mix(in srgb,var(--sun) 70%,var(--fink))}#lt{fill:var(--fink);font-size:9px;font-weight:500}.lr{fill:none;stroke:var(--gold);stroke-width:1.6}.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:0;padding:0;list-style:none}.st li{background:var(--card);border-radius:10px;padding:8px;font-size:14px;line-height:1.35}.st svg{width:100%;display:block}
+section{padding-block:clamp(32px,5vw,60px)}
+.head{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:end;margin-bottom:20px}.acts{display:flex;flex-wrap:wrap;gap:8px}.sub{color:var(--soft);max-width:66ch;margin-top:8px}
+#note{background:var(--card);border-radius:12px;padding:11px 15px;margin-bottom:18px}
+#arc{display:flex;align-items:end;gap:2px;height:112px}#arc button{min-height:0;padding:0;border-radius:5px 5px 0 0;background:var(--sun);flex-basis:0}#arc button:hover,#arc button.on{background:var(--hot)}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);border-top:3px solid var(--mat);padding-top:5px;margin-bottom:24px}
+.ph{display:grid;grid-template-columns:150px minmax(0,1fr);gap:8px 22px;padding-block:20px;border-top:1px solid var(--line)}.ph>div:first-child span{color:var(--soft);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.card{background:var(--card);border-radius:10px;padding:9px 10px 11px;text-align:left;font-size:14px;line-height:1.3;display:flex;flex-direction:column;gap:4px;height:100%;width:100%;justify-content:flex-start}.card:hover{box-shadow:inset 0 0 0 2px var(--hot)}
+.card b{font-weight:600}.card small{overflow-wrap:anywhere;font-size:13px;color:var(--soft)}.card .r{display:flex;justify-content:space-between;font-size:13px;font-weight:600}.card .r span{color:var(--hot)}
+#flows{--mat:light-dark(#b98a9c,#a8718a);background:var(--field);color:var(--fink)}.fl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.fl>div{background:var(--bg);color:var(--ink);border-radius:16px;display:flex;align-items:center}.fl button.o{flex:1;text-align:left;padding:14px 16px;border-radius:16px}.fl button.o:hover b{color:var(--hot)}.fl b{display:block;font:600 24px/1.2 'Cormorant Garamond',Georgia,serif}.fl .o span{font-size:14px;color:var(--soft)}.strip{display:flex;margin-top:8px}.strip svg{width:20%!important}
+#flows h3{margin:26px 0 12px}
+.tools{display:grid;gap:10px;margin-bottom:18px}.tools input{width:100%;max-width:420px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 14px}
+dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:22px;width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#1b0715bb}
+.dt{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.de{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}.de>svg{background:var(--card);border-radius:16px}.de p{margin-top:10px}.de .acts{margin-top:16px}
+#play{--sun:#7a3357;position:fixed;inset:0;z-index:9;background:var(--field);color:var(--fink);display:flex;flex-direction:column;padding:14px max(16px,3vw) 18px;gap:8px}
+#seg{display:flex;gap:3px;height:7px}#seg i{background:color-mix(in srgb,var(--fink) 20%,transparent);border-radius:4px;overflow:hidden}#seg i::before{content:'';display:block;height:100%;width:var(--p,0%);background:var(--hot)}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px}.pm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);gap:20px}#pfig{width:100%;height:100%;min-height:0;overflow:visible}
+.pi{display:flex;flex-direction:column;justify-content:center;gap:10px}.pi h2{font-size:clamp(34px,4.4vw,54px)}#pc{font:400 clamp(58px,8.4vw,104px)/1 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums}#ps{font-weight:600;font-size:18px}#pq{max-width:34ch}
+.nx{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:15px}.nx svg{width:68px!important;background:color-mix(in srgb,var(--bg) 45%,transparent);border-radius:12px}
+.ctl{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.ctl button{min-width:92px;min-height:52px;background:var(--bg);color:var(--ink);font-weight:600}.ctl .go{background:var(--hot);color:var(--hotink);min-width:140px}
+footer{font-size:14px;color:var(--soft);padding-bottom:36px}
+@media(max-width:820px){#pfig .floor{height:5px}#hero .w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}#hero nav{justify-content:center;gap:4px 24px;padding-block:10px}#arch{height:min(56svh,480px)}.ti{order:3;text-align:center;padding-block:26px 34px}.ti p{margin:18px auto 24px}#form{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr)}.pm{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}.pi{gap:4px;text-align:center;align-items:center}#pc{font-size:58px}.de{grid-template-columns:minmax(0,1fr)}.de>svg{max-width:220px;margin:auto}}
+@media(max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#form .go{width:100%}#arc{gap:1px}.ctl button{min-width:74px;padding-inline:10px}.ctl .go{min-width:116px}.nx svg{width:52px!important}}
+@media(max-height:560px){#pc{font-size:44px}.pi{gap:4px}#pq{display:none}}
+</style><meta name="robots" content="noindex"><meta name="theme-color" content="#3a1230"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asana Flow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</head><body>
+<main>
+<div id="hero"><div class="w"><nav><a href="#make">Tạo flow</a><a href="#flows">Flow có sẵn</a><a href="#lib">Thư viện</a></nav>
+ <div class="ti"><h1>Asana Flow</h1><p>Chọn thời gian và tư thế, rồi tập theo một chuỗi yoga liền mạch.</p><a class="cta" href="#make">Tạo flow của bạn</a></div>
+ <svg id="arch" viewBox="0 0 440 620" role="img" aria-label="Người tập đứng thế cái cây giữa hồ sen lúc hoàng hôn"><defs><clipPath id="ac"><path d="M14 620V214C14 96 106 14 220 14S426 96 426 214V620Z"/></clipPath>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#8c3a62"/><stop offset=".45" stop-color="#d9828a"/><stop offset=".78" stop-color="#f6cfae"/></linearGradient><linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d88c92"/><stop offset="1" stop-color="#6b2a50"/></linearGradient></defs>
+<g clip-path="url(#ac)"><path fill="url(#sk)" d="M0 0H440V480H0Z"/><circle cx="220" cy="236" r="150" fill="#fbe3c8" opacity=".35"/><circle cx="220" cy="236" r="122" fill="#fdeeda"/>
+<path d="M0 396C50 352 92 344 134 372C176 340 214 360 250 378C300 338 352 340 440 392V480H0Z" fill="#c8758a"/><path d="M0 430C70 392 130 404 186 426C262 396 350 398 440 428V480H0Z" fill="#a3506f"/>
+<path fill="url(#wa)" d="M0 452H440V620H0Z"/><g fill="#fbe3c8" opacity=".5"><rect x="130" y="466" width="180" height="2.5" rx="1"/><rect x="156" y="478" width="128" height="2.5" rx="1"/><rect x="104" y="492" width="90" height="2" rx="1"/><rect x="262" y="496" width="84" height="2" rx="1"/></g>
+<ellipse cx="220" cy="546" rx="118" ry="20" fill="#3d102c"/><ellipse cx="220" cy="540" rx="118" ry="19" fill="#7d3558"/><ellipse cx="220" cy="538" rx="106" ry="14" fill="#95466a"/><g id="hg" transform="translate(220 541) scale(1.95)"></g>
+<ellipse cx="62" cy="574" rx="66" ry="13" fill="#5d2549"/><ellipse cx="388" cy="566" rx="60" ry="12" fill="#5d2549"/><ellipse cx="330" cy="606" rx="74" ry="14" fill="#5d2549"/><ellipse cx="128" cy="612" rx="60" ry="11" fill="#5d2549"/><g transform="translate(58 574) scale(0.9)" opacity="1"><path d="M0 0C-30-4-44-18-48-30C-30-30-12-20 0 0C12-20 30-30 48-30C44-18 30-4 0 0Z" fill="#c9667f"/><path d="M0 0C-24-12-30-30-27-46C-12-36-3-20 0 0C3-20 12-36 27-46C30-30 24-12 0 0Z" fill="#e79aa0"/><path d="M0 0C-13-18-12-40 0-58C12-40 13-18 0 0Z" fill="#f9d3c6"/></g><g transform="translate(392 564) scale(0.72)" opacity="1"><path d="M0 0C-30-4-44-18-48-30C-30-30-12-20 0 0C12-20 30-30 48-30C44-18 30-4 0 0Z" fill="#c9667f"/><path d="M0 0C-24-12-30-30-27-46C-12-36-3-20 0 0C3-20 12-36 27-46C30-30 24-12 0 0Z" fill="#e79aa0"/><path d="M0 0C-13-18-12-40 0-58C12-40 13-18 0 0Z" fill="#f9d3c6"/></g><g transform="translate(328 606) scale(1.1)" opacity="1"><path d="M0 0C-30-4-44-18-48-30C-30-30-12-20 0 0C12-20 30-30 48-30C44-18 30-4 0 0Z" fill="#c9667f"/><path d="M0 0C-24-12-30-30-27-46C-12-36-3-20 0 0C3-20 12-36 27-46C30-30 24-12 0 0Z" fill="#e79aa0"/><path d="M0 0C-13-18-12-40 0-58C12-40 13-18 0 0Z" fill="#f9d3c6"/></g></g>
+<path d="M4 620V214C4 90 100 4 220 4S436 90 436 214V620" fill="none" stroke="#e9c9a0" stroke-width="1.5"/></svg></div></div>
+<section id="make"><div class="w"><h2>Tạo flow</h2>
+ <form id="form" aria-label="Tạo flow">
+  <div class="two"><div><div class="lab">Tư thế đầu</div><button type="button" class="slot" id="bs"></button></div><div><div class="lab">Tư thế cuối</div><button type="button" class="slot" id="be"></button></div></div>
+  <div class="col"><div><div class="lab">Thời gian <span id="tl"></span></div><div class="chips" id="mins"></div></div>
+  <div><label class="lab" for="cnt"><b id="cl"></b><span id="av"></span></label><input type="range" id="cnt"></div>
+  <div><div class="lab">Mức độ</div><div class="chips" id="lv"></div></div>
+  <div><div class="lab">Tránh dồn lực lên</div><div class="chips" id="ax"></div></div>
+  <button class="go" id="gen">Tạo flow</button></div>
+ </form></div></section>
+<section id="flow" style="padding-top:0"><div class="w"><div class="head"><div><h2 id="ft"></h2><p class="sub" id="fs"></p></div><div class="acts"><button class="go" id="start">Bắt đầu tập</button><button class="line" id="quick">Xem nhanh</button><button class="line" id="again">Tạo chuỗi khác</button><button class="line" id="save">Lưu flow</button></div></div>
+ <p id="note" role="status" hidden></p><div id="arc"></div><div class="ax"><span>Bắt đầu</span><span>Cột cao là thế nặng, cột rộng là giữ lâu</span><span id="te"></span></div><div id="phs"></div></div></section>
+<section id="flows"><div class="w"><h2>Flow có sẵn</h2><div class="fl" id="fl" style="margin-top:20px"></div><div id="sv" hidden><h3>Flow đã lưu trên máy này</h3><div class="fl" id="sl"></div></div></div></section>
+<section id="lib"><div class="w"><h2 id="lh"></h2><p class="sub">Bấm vào một tư thế để xem cách vào thế và những điều cần lưu ý.</p><div class="tools" style="margin-top:18px"><input id="q" type="search" placeholder="Tìm tên Việt hoặc Sanskrit" aria-label="Tìm tư thế"><div class="chips" id="lf"></div></div><div class="cards" id="lg"></div></div></section>
+</main>
+<footer><div class="w">App gợi ý thứ tự tập, không thay giáo viên hay bác sĩ. Dừng ngay khi đau nhói, chóng mặt hoặc tê. Nếu đang mang thai, mới phẫu thuật, có bệnh cột sống, tim mạch, tăng nhãn áp hoặc huyết áp cao, hãy hỏi bác sĩ trước khi tập.</div></footer>
+<dialog id="dlg" aria-labelledby="dh"><div class="dt"><h2 id="dh"></h2><button class="line" id="dx">Đóng</button></div><div id="db"></div></dialog>
+<div id="play" role="dialog" aria-modal="true" aria-label="Màn hình tập" hidden><div id="seg"></div><div class="pt"><span id="pn"></span><span class="acts"><button id="snd"></button><button id="px">Thoát</button></span></div>
+ <div class="pm"><svg id="pfig" viewBox="-135 -208 270 225" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle class="sun" id="psun" cy="-88" r="100"/><rect class="floor" x="-900" y="0" width="1800" height="60"/><g id="pg"></g><clipPath id="lc"><circle r="50"/></clipPath><g id="lens" transform="translate(84 -150)" visibility="hidden"><circle r="50" class="lb"/><g clip-path="url(#lc)"><g id="lg2"></g></g><circle r="50" class="lr"/><text id="lt" y="62" text-anchor="middle"></text></g></svg>
+ <div class="pi"><h2 id="pt"></h2><p id="pq"></p><div id="pc"></div><div id="ps" role="status"></div><div class="nx" id="pnx"></div></div></div>
+ <div class="ctl"><button id="cb">Thế trước</button><button class="go" id="cp">Tạm dừng</button><button id="cn">Thế sau</button></div></div>
+<script>// P(id, tên, sanskrit, nhóm, cấp, cường độ 1-5, cột sống -3 gập..+3 ngửa, [khoảng hợp lý trong buổi], lời nhắc, hình, tùy chọn)
+// Hình: góc tuyệt đối (0 = phải, 90 = lên). ['@',x,y,bàn,gập] = đặt bàn tay/cổ chân tại toạ độ, so với hông.
+// Tùy chọn: s = có hai bên, av = vùng cần tránh (w cổ tay, k gối, b lưng, n cổ), c = thế nối được lặp
+const POSES={},P=(id,vi,sk,base,lvl,int,ext,win,cue,f,o={})=>{POSES[id]={id,vi,sk,base,lvl,int,ext,win,cue,f,av:'',...o}};
+const ST=[-90,-90,0],UP=[90,90],FL=[-90,-180,-180],HEEL=[-18,-180,-180],LAY=[-180,-180,-180],SITL=[0,0,85];
+// ---- Đứng
+P('mount','Trái núi','Tadasana','ST',1,1,0,[0,.6],'Đứng hai chân song song, kéo đỉnh đầu lên cao, thả lỏng vai.',{y:83,t:[90,90,90],aN:[-78,-84],lN:[-89,-90,-30],w:.8},{c:1});
+P('prayer','Trái núi chắp tay','Pranamasana','ST',1,1,0,[0,.6],'Chắp hai tay trước ngực, hít thở đều và lắng lại.',{y:83,t:[90,90,90],aN:[-62,145,120],lN:[-89,-90,-30],w:.8},{c:1});
+P('raise','Vươn tay lên trời','Urdhva Hastasana','ST',1,2,1,[.05,.6],'Hít vào, đưa hai tay qua đầu, kéo dài hai bên sườn.',{y:83,t:[91,93,93],aN:[86,88],lN:ST},{c:1});
+P('backb','Đứng ngửa nhẹ','Anuvittasana','ST',2,3,2,[.2,.6],'Siết mông, nâng ngực lên rồi mới ngửa nhẹ ra sau.',{y:83,t:[96,118,130],aN:[118,124],lN:[-94,-88,0]},{av:'b'});
+P('sideb','Trăng khuyết đứng','Parsva Urdhva Hastasana','ST',1,2,0,[.08,.6],'Vươn hai tay lên cao, kéo dài hai bên sườn, rồi mới nghiêng sang bên.',{y:83,t:[82,58,52],aN:[52,46],aF:[60,50],lN:[-89,-90,-30],w:1},{s:1});
+P('fold','Đứng gập người','Uttanasana','ST',1,2,-2,[.1,.65],'Thở ra, gập từ hông, chùng gối nếu gân kheo căng.',{y:81,t:[-28,-80,-95],aN:['@',26,3],lN:[-92,-88,0]},{c:1});
+P('ragdoll','Búp bê thả lỏng','Uttanasana (biến thể)','ST',1,1,-2,[.08,.65],'Ôm hai khuỷu tay, chùng gối, để đầu và cổ rơi nặng.',{y:76,t:[-20,-78,-92],aN:[-85,-10,0,1,.5],lN:[-74,-108,0]});
+P('half','Gập nửa người','Ardha Uttanasana','ST',1,2,0,[.1,.65],'Hít vào, kéo dài lưng song song sàn, mắt nhìn chếch xuống.',{y:82,t:[0,-12,-5],aN:[-122,-126],lN:[-91,-89,0]},{c:1});
+P('chair','Cái ghế','Utkatasana','ST',1,3,0,[.2,.65],'Ngồi hông ra sau, dồn lực vào gót, gối không vượt mũi chân.',{y:59,t:[62,66,68],aN:[68,68],lN:[-28,-114,0]});
+P('chairtw','Ghế vặn mình','Parivrtta Utkatasana','ST',2,3,0,[.3,.65],'Giữ hai gối ngang nhau, xoay từ lồng ngực, mở một tay lên trời.',{y:57,t:[40,36,40],aN:[88,88],aF:[-90,-90],lN:[-26,-114,0]},{s:1});
+P('kneeup','Đứng ôm gối','Eka Pada Tadasana','ST',1,2,0,[.12,.65],'Trụ vững chân dưới, kéo gối còn lại về phía ngực.',{y:83,t:[90,90,90],aN:['@',25,95,170,1],aF:['@',17,93,10,-1],lF:[-88,-90,-140],lN:[50,-94,-80,.6,.95],w:1},{s:1});
+P('tree','Cái cây','Vrksasana','ST',1,3,0,[.25,.65],'Đặt bàn chân lên đùi trong, tránh khớp gối, mắt nhìn một điểm.',{y:83,t:[90,90,90],aN:[58,112],aF:[122,68],lF:[-90,-90,-140],lN:[-36,-160,-110,1,.82],w:.9},{s:1});
+P('treeo','Cái cây tay mở','Vrksasana (biến thể)','ST',2,3,0,[.3,.65],'Giữ thế cái cây, mở rộng hai tay như tán lá.',{y:83,t:[90,90,90],aN:[40,50],lF:[-90,-90,-140],lN:[-36,-160,-110,1,.82],w:.9},{s:1});
+P('eagle','Đại bàng','Garudasana','ST',2,3,0,[.3,.68],'Khuỷu tay này đè lên khuỷu tay kia, chắp lòng bàn tay, nâng khuỷu ngang vai, hạ hông.',{y:74,t:[90,90,90],bk:.3,aN:[181,83,88,.66,1],aF:[12,97,92,.68,.92],lF:[-76,-98,-130,.92,.95],lN:[-132,-68,-95,.85,.8],w:1},{s:1,av:'k'});
+P('war3','Chiến binh III','Virabhadrasana III','ST',2,4,0,[.35,.7],'Kéo dài từ gót sau đến ngón tay, giữ hai hông ngang nhau.',{y:83,t:[2,2,8],aN:[4,4],lN:ST,lF:[-181,-181,-95]},{s:1});
+P('war3a','Chiến binh III máy bay','Virabhadrasana III (biến thể)','ST',2,4,0,[.35,.7],'Đưa hai tay dọc thân ra sau như cánh máy bay.',{y:83,t:[4,6,14],aN:[-172,-172],lN:ST,lF:[-181,-181,-95]},{s:1});
+P('dancer','Vũ công','Natarajasana','ST',3,4,2,[.45,.72],'Nắm cổ chân sau, đá chân ra sau để mở ngực, gối không xoay ngoài.',{y:83,t:[52,68,72],aN:[-186,-186],aF:[28,28],lF:ST,lN:[-200,-284,-300]},{s:1,av:'b',need:['lowl','hil','tree','cobra','quad']});
+P('ssplit','Đứng xoạc chân','Urdhva Prasarita Eka Padasana','ST',3,4,-2,[.45,.7],'Dồn trọng tâm vào chân trụ, nâng chân sau, giữ hông cân.',{y:81,t:[-45,-82,-95],aN:['@',22,3],lN:ST,lF:[-250,-250,-250]},{s:1,pre:['fold','half','war3','pyr','runner'],nxt:['fold','half','runner']});
+// ---- Ngồi xổm, thăng bằng tay
+P('mala','Vòng hoa','Malasana','SQ',1,2,-1,[.2,.75],'Ngồi xổm, khuỷu tay đẩy nhẹ hai gối mở ra, lưng kéo dài.',{y:23,t:[90,90,90],aN:[-52,154,110],lN:[25,-107,-25,.85,.88],w:1},{av:'k'});
+P('malatw','Vòng hoa vặn mình','Parivrtta Malasana','SQ',2,2,0,[.3,.75],'Một tay chạm sàn, tay kia vươn lên, xoay ngực mở ra.',{y:23,t:[106,116,110],aN:[84,86],aF:['@',-38,5,-120,-1],lN:[25,-107,-25,.85,.88],w:1},{s:1,av:'k'});
+P('crow','Con quạ','Bakasana','SQ',3,5,-1,[.5,.74],'Gối tựa bắp tay, nhìn tới trước, nhấc từng chân một.',{y:44,t:[14,-6,20],aN:['@',52,3],lN:[-24,-192,-180]},{av:'w',pre:['mala'],nxt:['mala','plank']});
+// ---- Chân trước chân sau
+const FR=['@',40,5,0],BK=['@',-68,12,-60];
+P('runner','Chùng chân chạm sàn','Utthan Pristhasana (chuẩn bị)','LU',1,2,0,[.15,.65],'Hai tay chống hai bên bàn chân trước, đẩy gót sau ra xa.',{y:40,t:[16,6,14],aN:['@',46,3],lN:['@',38,5,0],lF:['@',-74,15,-70]},{s:1});
+P('lowl','Chùng chân thấp','Anjaneyasana','LU',1,2,1,[.12,.65],'Hạ gối sau, chìm hông xuống, kéo hai tay và ngực lên.',{y:38,t:[92,99,99],aN:[90,94],lN:['@',38,5,0],lF:[-124,-180,-180]},{s:1});
+P('lowls','Chùng thấp nghiêng sườn','Anjaneyasana (biến thể)','LU',1,2,0,[.18,.65],'Một tay chống hông, tay kia vươn qua đầu kéo dài sườn.',{y:38,t:[84,68,62],aN:[-60,-100,-100],aF:[66,52],lN:['@',38,5,0],lF:[-124,-180,-180]},{s:1});
+P('quad','Chùng thấp kéo đùi trước','Anjaneyasana kéo tứ đầu','LU',2,3,2,[.35,.72],'Nắm bàn chân sau, kéo nhẹ về mông, lót khăn dưới gối.',{y:38,t:[88,96,96],aF:['@',-34,44,-170],aN:[-62,-40],lN:['@',38,5,0],lF:[-124,-262,-200]},{s:1,av:'k'});
+P('hil','Trăng lưỡi liềm','Ashta Chandrasana','LU',1,3,1,[.2,.65],'Gối trước trên mắt cá, gót sau nhấc, hai tay vươn cao.',{y:49,t:[90,94,94],aN:[88,90],lN:FR,lF:BK},{s:1});
+P('hiltw','Trăng lưỡi liềm vặn mình','Parivrtta Ashta Chandrasana','LU',2,4,0,[.3,.68],'Nghiêng thân tới trước, xoay ngực về phía chân trước, mở hai tay.',{y:49,t:[42,38,42],aN:[92,92],aF:[-86,-86],lN:FR,lF:BK},{s:1});
+P('lungetw','Chùng chân mở tay','Parivrtta Anjaneyasana','LU',1,2,0,[.18,.65],'Một tay giữ sàn, tay còn lại mở lên trời, mắt nhìn theo.',{y:40,t:[16,8,14],aN:[90,90],aF:['@',46,3],lN:['@',38,5,0],lF:['@',-74,15,-70]},{s:1});
+P('w1','Chiến binh I','Virabhadrasana I','LU',1,3,1,[.2,.65],'Ấn gót sau xuống sàn, xoay hông về trước, nâng ngực.',{y:52,t:[90,97,102],aN:[84,86],lN:['@',42,5,0],lF:['@',-60,5,-12]},{s:1});
+P('humble','Chiến binh khiêm nhường','Baddha Virabhadrasana','LU',2,3,-2,[.3,.68],'Đan tay sau lưng, cúi thân vào phía trong gối trước.',{y:52,t:[12,-38,-55],aN:[138,128],lN:['@',42,5,0],lF:['@',-60,5,-12]},{s:1});
+P('pyr','Kim tự tháp','Parsvottanasana','LU',2,3,-2,[.3,.7],'Hai chân thẳng, gập từ hông trên chân trước, lưng dài.',{y:75,t:[-22,-62,-72],aN:['@',36,3],lN:['@',32,5,0],lF:['@',-33,5,-5]},{s:1});
+P('halfsp','Xoạc nửa','Ardha Hanumanasana','LU',1,2,-2,[.25,.75],'Đẩy hông ra sau trên gối, duỗi chân trước, gập nhẹ.',{y:45,t:[52,24,8],aN:[-60,-52],lN:['@',66,6,80],lF:[-94,-180,-180]},{s:1});
+P('lizard','Thằn lằn','Utthan Pristhasana','LU',2,3,-1,[.35,.75],'Hạ hai cẳng tay bên trong chân trước, để hông chìm xuống.',{y:34,t:[6,-12,0],aN:[-86,0],lN:['@',36,5,0],lF:['@',-74,15,-70]},{s:1});
+P('splits','Xoạc dọc','Hanumanasana','LU',3,4,1,[.55,.82],'Trượt chậm, kê gạch dưới hông, dừng ngay khi đau nhói.',{y:12,t:[88,94,94],aN:[86,88],lN:[0,0,70],lF:LAY},{s:1,pre:['halfsp'],nxt:['halfsp','dog','table','child']});
+// ---- Chân mở rộng
+const WF=['@',50,5,0],WB=['@',-70,5,-140],TR=['@',44,5,0],TL=['@',-44,5,-150];
+P('w2','Chiến binh II','Virabhadrasana II','WD',1,3,0,[.2,.65],'Gối trước thẳng hướng ngón chân, thân ở giữa, tay dang ngang.',{y:51,t:[90,90,90],aN:[0,0],aF:[180,180],lN:WF,lF:WB,w:1},{s:1});
+P('revw','Chiến binh ngửa','Viparita Virabhadrasana','WD',1,3,0,[.25,.65],'Giữ gối trước gập, vươn tay trước lên và ngả ra sau.',{y:51,t:[104,122,128],aN:[104,118],aF:[-118,-128],lN:WF,lF:WB,w:1},{s:1});
+P('sidea','Góc nghiêng mở rộng','Utthita Parsvakonasana','WD',1,3,0,[.25,.65],'Cẳng tay tựa đùi, tay trên vươn dài thành một đường chéo.',{y:51,t:[42,36,36],aN:[-72,-168,-168],aF:[40,40],lN:WF,lF:WB,w:1},{s:1});
+P('tri','Tam giác','Utthita Trikonasana','WD',1,3,0,[.25,.68],'Kéo thân sang ngang trước khi hạ tay, chạm cẳng chân hoặc gạch.',{y:73,t:[12,-6,0],aN:[-100,-98],aF:[86,88],lN:TR,lF:TL,w:1},{s:1});
+P('revtri','Tam giác vặn','Parivrtta Trikonasana','WD',3,4,-1,[.4,.7],'Giữ hông cân, xoay từ lưng trên, dùng gạch nếu chưa tới sàn.',{y:73,t:[-6,-20,-15],aN:[88,88],aF:[-94,-92],lN:TR,lF:TL,w:.5},{s:1,av:'b'});
+P('halfm','Bán nguyệt','Ardha Chandrasana','WD',2,4,0,[.38,.7],'Trụ một chân, chồng hai hông lên nhau, mở ngực.',{y:83,t:[-10,-20,-15],aN:['@',54,12,0],aF:[84,84],lN:[-90,-90,0],lF:[-182,-182,-95],w:.8},{s:1,pre:['tri','sidea','w2'],nxt:['tri','w2','sidea','star','half']});
+P('star','Ngôi sao','Utthita Tadasana','WD',1,2,0,[.12,.65],'Dang rộng tay chân, vươn ra đủ năm hướng.',{y:73,t:[90,90,90],aN:[14,14],lN:TR,w:1},{c:1});
+P('goddess','Nữ thần','Utkata Konasana','WD',1,3,0,[.2,.65],'Gối mở theo hướng ngón chân, hạ hông, giữ thân thẳng.',{y:48,t:[90,90,90],aN:[2,88],lN:['@',46,5,-20],w:1});
+P('godside','Nữ thần nghiêng','Utkata Konasana (biến thể)','WD',2,3,0,[.25,.65],'Từ thế nữ thần, cẳng tay tựa đùi và vươn tay kia qua đầu.',{y:48,t:[70,48,44],aN:[-74,-140,-140],aF:[60,42],lN:['@',46,5,-20],lF:['@',-46,5,-160,-1],w:1},{s:1,pre:['goddess'],nxt:['goddess']});
+P('wfold','Gập người chân rộng','Prasarita Padottanasana','WD',1,2,-2,[.25,.7],'Gập từ hông, đặt tay dưới vai, thả đỉnh đầu về phía sàn.',{y:72,t:[90,90,90],ts:-.74,bow:1,aN:['@',24,3,-60,1],lN:['@',46,5,-20],w:1});
+P('skan','Chùng chân sang bên','Skandasana','WD',2,3,-1,[.3,.7],'Ngồi về một chân, chân kia duỗi, gót chân trụ bám sàn nếu được.',{y:22,t:[80,88,90],aN:[-52,140,120],aF:[-128,40,60],lN:['@',34,5,0],lF:['@',-84,6,100],w:1},{s:1,av:'k'});
+// ---- Chống tay và chân
+const TOE=['@',-76,17,-76];
+P('dog','Chó úp mặt','Adho Mukha Svanasana','AR',1,2,-1,[.1,.72],'Đẩy sàn ra xa, nâng hông, chùng gối để lưng được dài.',{y:71,t:[-39,-41,-56],aN:['@',72,3],lN:['@',-42,6,-12]},{c:1,av:'w'});
+P('dog3','Chó úp mặt một chân','Eka Pada Adho Mukha Svanasana','AR',1,3,-1,[.18,.68],'Nâng một chân ra sau, giữ hai vai ngang nhau.',{y:71,t:[-39,-41,-56],aN:['@',72,3],lF:['@',-42,6,-12],lN:[-217,-217,-217]},{s:1,av:'w',pre:['dog']});
+P('plank','Tấm ván','Phalakasana','AR',1,3,0,[.15,.68],'Vai trên cổ tay, siết bụng, thân thành một đường thẳng.',{y:36,t:[15,15,12],aN:['@',48,3],lN:TOE},{c:1,av:'w'});
+P('plankl','Tấm ván nhấc chân','Eka Pada Phalakasana','AR',2,4,0,[.28,.68],'Nhấc một chân ngang hông, không để lưng võng.',{y:36,t:[15,15,12],aN:['@',48,3],lF:TOE,lN:[-186,-186,-110]},{s:1,av:'w',pre:['plank']});
+P('chatu','Chống đẩy thấp','Chaturanga Dandasana','AR',2,4,0,[.2,.68],'Khuỷu tay ép sát sườn, hạ thân đến khi vai ngang khuỷu.',{y:24,t:[3,2,6],aN:[-174,-92,0],lN:TOE},{c:1,av:'w',pre:['plank','half'],nxt:['updog','cobra','prone']});
+P('knees8','Tám điểm chạm sàn','Ashtanga Namaskara','AR',1,2,1,[.15,.65],'Gối, ngực và cằm chạm sàn, hông vẫn cao.',{y:32,t:[-22,-30,-12],aN:['@',32,3],lN:[-128,-176,-110]},{av:'wn',pre:['plank','table'],nxt:['cobra','sphinx','prone']});
+P('updog','Chó ngửa mặt','Urdhva Mukha Svanasana','AR',2,3,2,[.2,.7],'Đẩy thẳng tay, nhấc đùi khỏi sàn, vai hạ xa tai.',{y:15,t:[32,66,84],aN:['@',36,3],lN:[-177,-186,-180]},{c:1,av:'wb',pre:['chatu','plank','cobra'],nxt:['dog','child']});
+P('fplank','Tấm ván cẳng tay','Phalakasana II','AR',2,4,0,[.28,.68],'Khuỷu dưới vai, đẩy gót ra sau, bụng siết chắc.',{y:25,t:[4,4,4],aN:[-90,0],lN:TOE});
+P('dolph','Cá heo','Ardha Pincha Mayurasana','AR',2,3,-1,[.3,.7],'Cẳng tay song song, đẩy vai khỏi tai, nâng hông.',{y:66,t:[-48,-50,-62],aN:[-88,0],lN:['@',-46,6,-12]});
+P('sidepk','Tấm ván nghiêng hạ gối','Vasisthasana (hạ gối)','AR',1,3,0,[.2,.68],'Hạ gối dưới làm trụ, mở ngực, vươn tay trên.',{y:36,t:[20,22,22],aN:['@',48,3],aF:[90,90],lN:[-128,-180,-180],lF:['@',-70,6,-70],w:.25},{s:1,av:'w',pre:['plank','table','dog'],nxt:['plank','table','dog','child']});
+P('sidep','Tấm ván nghiêng','Vasisthasana','AR',2,4,0,[.3,.7],'Chồng hai chân, nâng hông cao, vai thẳng trên cổ tay.',{y:38,t:[18,18,18],aN:['@',48,3],aF:[90,90],lN:['@',-70,6,-60],w:.25},{s:1,av:'w',pre:['plank','dog'],nxt:['plank','dog','child']});
+// ---- Nằm sấp
+P('prone','Nằm sấp nghỉ','Makarasana','PR',1,1,0,[.2,.75],'Gối trán lên hai tay, thở vào bụng và lưng dưới.',{y:10,t:[2,2,4],aN:[-8,40,170,1,.5],lN:LAY},{c:1});
+P('sphinx','Nhân sư','Salamba Bhujangasana','PR',1,2,1,[.12,.75],'Khuỷu tay dưới vai, kéo ngực về trước, mông thả lỏng.',{y:10,t:[8,38,62],aN:[-90,0],lN:LAY});
+P('cobra','Rắn hổ mang','Bhujangasana','PR',1,2,2,[.12,.72],'Nâng ngực bằng cơ lưng, khuỷu hơi gập, vai xa tai.',{y:10,t:[14,50,72],aN:['@',40,3],lN:LAY},{c:1,av:'b'});
+P('locust','Châu chấu','Salabhasana','PR',1,3,2,[.3,.75],'Nhấc ngực và chân cùng lúc, kéo dài hơn là nâng cao.',{y:10,t:[8,26,28],aN:[-176,-176],lN:[-188,-190,-190]},{av:'b'});
+P('super','Siêu nhân','Viparita Salabhasana','PR',2,3,2,[.32,.75],'Vươn tay ra trước, nhấc tay chân, gáy dài.',{y:10,t:[8,24,26],aN:[20,18],lN:[-188,-190,-190]},{av:'b'});
+P('bow','Cánh cung','Dhanurasana','PR',2,4,3,[.45,.78],'Nắm cổ chân, đá chân ra sau để nâng ngực, gối rộng bằng hông.',{y:11,t:[28,68,84],aN:[-187,-187],lN:[-197,-290,-300]},{av:'bk',need:['cobra','locust','sphinx','super','updog'],nxt:['prone']});
+// ---- Quỳ
+P('table','Cái bàn','Bharmanasana','KN',1,1,0,[0,.7],'Vai trên cổ tay, hông trên gối, lưng phẳng.',{y:45,t:[5,2,0],aN:['@',50,3],lN:FL},{c:1,av:'wk'});
+P('cow','Con bò','Bitilasana','KN',1,1,1,[0,.45],'Hít vào, thả bụng xuống, nâng ngực và xương cụt.',{y:45,t:[-16,24,48],aN:['@',48,3],lN:FL},{c:1,av:'wk'});
+P('cat','Con mèo','Marjaryasana','KN',1,1,-1,[0,.45],'Thở ra, đẩy lưng tròn lên trần, thả đầu.',{y:45,t:[34,-30,-66],aN:['@',44,3],lN:FL},{c:1,av:'wk'});
+P('birdd','Chim và chó','Dandayamana Bharmanasana','KN',1,2,0,[.08,.6],'Duỗi tay và chân đối bên, giữ hông không nghiêng.',{y:45,t:[5,2,2],aN:['@',50,3],aF:[6,6],lF:FL,lN:[-182,-182,-110]},{s:1,av:'wk'});
+P('thread','Luồn kim','Parsva Balasana','KN',1,1,0,[.08,.8],'Luồn tay dưới ngực, hạ vai và thái dương xuống sàn.',{y:45,t:[-18,-48,-30],aN:[-150,-176,-176,.7,.7],aF:[8,-14],lN:FL},{s:1,av:'k',pre:['table','cat','cow','child','puppy'],nxt:['table','child','puppy']});
+P('puppy','Cún con vươn mình','Uttana Shishosana','KN',1,2,1,[.1,.8],'Giữ hông trên gối, trượt tay ra trước, thả ngực xuống.',{y:45,t:[-24,-46,-34],aN:[-8,-4],lN:FL},{av:'k'});
+P('child','Em bé','Balasana','KN',1,1,-1,[0,1],'Ngồi về gót, trán chạm sàn, để lưng nở theo hơi thở.',{y:21,t:[2,-16,-22],aN:[-6,-3],lN:HEEL},{c:1,av:'k'});
+P('childb','Em bé tay xuôi','Balasana (biến thể)','KN',1,1,-1,[0,1],'Thả hai tay dọc thân, lòng bàn tay ngửa, vai buông.',{y:21,t:[4,-16,-24],aN:[-168,-178],lN:HEEL},{av:'k'});
+P('hero','Kim cương','Vajrasana','KN',1,1,0,[0,.85],'Ngồi trên gót, lưng thẳng, hai tay đặt trên đùi.',{y:21,t:[90,90,90],aN:[-72,-22,-10],lN:HEEL},{c:1,av:'k'});
+P('herou','Kim cương vươn tay','Vajrasana (biến thể)','KN',1,1,1,[0,.8],'Đan tay đẩy lòng bàn tay lên trần, sườn kéo dài.',{y:21,t:[90,92,92],aN:[88,90],lN:HEEL},{av:'k'});
+P('herotw','Kim cương vặn mình','Bharadvajasana (biến thể)','KN',1,1,0,[.05,.85],'Hít vào kéo dài lưng, thở ra xoay từ bụng lên ngực.',{y:21,t:[90,90,92],aN:[-134,-110],aF:[-58,-18],lN:HEEL},{s:1,av:'k'});
+P('gate','Cánh cổng','Parighasana','KN',1,2,0,[.15,.75],'Duỗi một chân sang bên, nghiêng thân, vươn tay qua đầu.',{y:45,t:[76,50,44],aN:[-58,-54],aF:[66,44],lF:[-90,-90,-150,1,.06],lN:['@',73,6,10],w:1},{s:1,av:'k'});
+P('camelh','Lạc đà một tay','Ardha Ustrasana','KN',2,3,2,[.35,.76],'Một tay chống gót, tay kia vươn lên, đẩy hông ra trước.',{y:45,t:[102,134,140],aN:[104,112],aF:['@',-34,16,-120,1],lN:[-84,-180,-180]},{s:1,av:'kb',need:['cobra','lowl','sphinx','hil','puppy','locust','w1','updog','bridge']});
+P('camel','Lạc đà','Ustrasana','KN',2,4,3,[.45,.78],'Nâng ngực trước rồi mới chạm gót, hông đẩy về trước.',{y:44,t:[116,176,200],aN:[-92,-90,-120],lN:[-82,-180,-180]},{av:'kbn',need:['cobra','lowl','sphinx','camelh','locust','hil','updog','bridge'],pre:['hero','herou','camelh'],nxt:['hero']});
+const PF=[-8,176,170,.95,.75];
+P('pigeon','Bồ câu','Eka Pada Rajakapotasana (chuẩn bị)','KN',2,2,1,[.5,.85],'Cẳng chân trước gập, kê gối dưới hông nếu hông còn cao.',{y:15,t:[84,94,94],aN:[-64,-40],lN:PF,lF:LAY},{s:1,av:'k',dc:0,pre:['dog','dog3','table','pigeonz'],nxt:['dog','table','child','pigeonz','pigeonk']});
+P('pigeonz','Bồ câu ngủ','Eka Pada Rajakapotasana (gập)','KN',2,1,-1,[.55,.88],'Đổ thân trên chân trước, thả trán, thở vào hông ngoài.',{y:15,t:[22,-8,-14],aN:[-10,-3],lN:PF,lF:LAY},{s:1,av:'k',dc:0,pre:['pigeon','dog','dog3','table'],nxt:['dog','table','child','pigeon']});
+P('pigeonk','Bồ câu chúa','Eka Pada Rajakapotasana','KN',3,5,3,[.58,.8],'Chỉ vào khi hông và lưng đã ấm, nâng ngực trước khi ngửa.',{y:15,t:[96,122,140],aN:[112,212,240],lN:PF,lF:[-180,-278,-300]},{s:1,av:'kbn',dc:0,pre:['pigeon'],nxt:['dog','table','pigeon']});
+// ---- Ngồi
+const CR=[-2,-176,-170,.9,.95];
+P('sukha','Ngồi dễ chịu','Sukhasana','SI',1,1,0,[0,1],'Ngồi khoanh chân, kê hông cao nếu lưng bị tròn.',{y:12,t:[90,90,90],aN:[-58,-46],lN:CR,w:1},{c:1});
+P('sukhap','Ngồi chắp tay','Sukhasana Anjali','SI',1,1,0,[0,1],'Chắp tay trước ngực, nhắm mắt, dõi theo hơi thở.',{y:12,t:[90,90,90],aN:[-62,145,120],lN:CR,w:1});
+P('sukhau','Ngồi vươn tay','Urdhva Hasta Sukhasana','SI',1,1,0,[0,.85],'Hít vào vươn hai tay lên, hai xương ngồi bám sàn.',{y:12,t:[90,90,90],aN:[76,94],lN:CR,w:1});
+P('sukhas','Ngồi nghiêng sườn','Parsva Sukhasana','SI',1,1,0,[0,.88],'Vươn hai tay lên cao, kéo dài sườn, rồi hạ một tay xuống sàn và nghiêng.',{y:12,t:[76,54,48],aN:['@',42,3],aF:[62,40],lN:CR,w:1},{s:1});
+P('sukhat','Ngồi vặn mình','Parivrtta Sukhasana','SI',1,1,0,[.04,.9],'Kéo dài lưng rồi mới xoay, cổ xoay sau cùng.',{y:12,t:[90,90,88],aN:[-78,-84],aF:[-52,-18],lN:CR,w:.6},{s:1});
+P('sukhaf','Ngồi gập trước','Adho Mukha Sukhasana','SI',1,1,-2,[.08,.92],'Đi tay ra trước, để lưng tròn tự nhiên và thả cổ.',{y:12,t:[90,90,90],ts:.4,bow:1,aN:[-34,-62,-70,.95,.75],lN:CR,w:1});
+P('gomu','Mặt bò','Gomukhasana','SI',2,2,0,[.5,.9],'Hai gối chồng nhau, hai tay móc sau lưng. Chưa với tới thì nắm hai đầu khăn.',{y:12,t:[90,90,90],aN:[78,-117,-117],aF:[-112,42,50,1,.8],lN:[170,-162,-172,.46,.6],lF:[-333,-20,-8,.5,.68],w:1,hid:1},{s:1,av:'k'});
+P('lotus','Hoa sen','Padmasana','SI',3,2,0,[.6,1],'Chỉ xoay từ hông, dừng ngay nếu thấy căng ở gối.',{y:12,t:[90,90,90],aN:[-56,-48],lN:[-4,-194,-210,.92,.8],w:1},{av:'k',need:['badd','pigeon','pigeonz','cradle'],pre:['sukha','badd','sukhap']});
+P('staff','Cây gậy','Dandasana','SI',1,1,0,[.05,.88],'Duỗi hai chân, gập bàn chân, kéo lưng thẳng lên.',{y:11,t:[90,90,90],aN:[-97,-94,0],lN:SITL},{c:1});
+P('staffu','Cây gậy vươn tay','Urdhva Hasta Dandasana','SI',1,1,0,[.1,.88],'Hít vào vươn tay, chuẩn bị gập từ hông.',{y:11,t:[90,90,90],aN:[86,88],lN:SITL});
+P('pasch','Ngồi gập người','Paschimottanasana','SI',1,2,-2,[.5,.95],'Kéo ngực về phía bàn chân, chùng gối nếu lưng căng.',{y:11,t:[38,2,-8],aN:[-10,-4],lN:SITL},{av:'b'});
+P('janu','Đầu chạm gối','Janu Sirsasana','SI',1,2,-2,[.5,.94],'Một chân gập, xoay rốn về chân duỗi rồi mới gập xuống.',{y:11,t:[40,4,-6],aN:[-12,-4],lN:SITL,lF:[14,-164,-170,.8,.62]},{s:1});
+P('badd','Con bướm','Baddha Konasana','SI',1,1,0,[.05,.95],'Áp hai lòng bàn chân, để gối nặng xuống, lưng dài.',{y:12,t:[90,90,90],aN:[-72,-128],lN:[4,-172,-175,1,1],w:1});
+P('strad','Ngồi dang chân','Upavistha Konasana','SI',1,2,0,[.45,.92],'Dang chân vừa sức, mũi chân hướng lên, hai tay chống sàn.',{y:12,t:[90,90,90],aN:['@',22,3],lN:[-2,-2,80],w:1});
+P('strads','Dang chân nghiêng sườn','Parivrtta Upavistha Konasana','SI',2,2,0,[.5,.92],'Nghiêng thân trên một chân, vươn tay trên qua tai.',{y:12,t:[66,32,26],aN:[-38,-8],aF:[42,14],lN:[-2,-2,80],w:1},{s:1});
+P('marich','Ngồi vặn cột sống','Ardha Matsyendrasana','SI',1,2,0,[.45,.93],'Một gối dựng, khuỷu đối bên tựa gối, lưng thẳng rồi xoay.',{y:11,t:[92,90,90],aN:[-122,-112,-150],aF:[-22,74,80],lN:['@',26,5,0],lF:SITL},{s:1});
+P('cradle','Bế cẳng chân','Hindolasana','SI',1,2,0,[.45,.88],'Ôm cẳng chân như bế em bé, đung đưa nhẹ để mở hông.',{y:11,t:[94,90,84],aN:[-66,-4],aF:[-40,20],lN:[24,160,200,.95,.8],lF:SITL},{s:1});
+P('heron','Con diệc','Krounchasana','SI',2,3,-1,[.5,.88],'Duỗi một chân lên cao, giữ ngực mở, gối có thể hơi chùng.',{y:11,t:[98,94,94],aN:[8,20],lN:[58,58,50],lF:[10,-166,-170,.85,.7]},{s:1});
+P('boath','Nửa con thuyền','Ardha Navasana','SI',1,3,0,[.38,.8],'Ngả lưng thẳng, cẳng chân song song sàn, siết bụng.',{y:11,t:[120,112,104],aN:[-12,-4],lN:[46,-4,20]});
+P('boat','Con thuyền','Navasana','SI',2,4,0,[.42,.8],'Duỗi chân thành chữ V, ngực nâng, không sụp lưng dưới.',{y:11,t:[124,114,104],aN:[4,6],lN:[42,42,45]},{av:'b'});
+P('rtable','Bàn ngửa','Ardha Purvottanasana','SI',1,3,1,[.4,.8],'Đẩy hông ngang vai, gối trên mắt cá, cổ giữ dài.',{y:44,t:[176,174,172],aN:['@',-50,3],lN:[-2,-90,0]},{av:'w'});
+P('rplank','Tấm ván ngửa','Purvottanasana','SI',2,4,1,[.45,.8],'Duỗi chân, ép bàn chân xuống, nâng hông và mở ngực.',{y:35,t:[164,164,176],aN:['@',-48,3],lN:['@',72,6,-8]},{av:'w',pre:['staff','rtable','boath'],nxt:['staff']});
+// ---- Nằm ngửa
+const ALO=[-4,0],SUP={y:10,t:[180,180,180]};
+P('supine','Nằm ngửa dựng gối','Supta Tadasana','SU',1,1,0,[0,.95],'Đặt hai bàn chân gần hông, để lưng dưới nghỉ trên sàn.',{...SUP,aN:ALO,lN:['@',36,5,0]},{c:1});
+P('supreach','Nằm vươn dài','Supta Urdhva Hastasana','SU',1,1,0,[0,.95],'Vươn tay qua đầu, duỗi chân, kéo dài toàn thân.',{...SUP,aN:[178,180],lN:[0,0,60]});
+P('apan','Ôm gối vào ngực','Apanasana','SU',1,1,-1,[0,.97],'Kéo hai gối vào ngực, lăn nhẹ để xoa lưng dưới.',{...SUP,aN:[48,16],lN:[122,-14,0]},{c:1});
+P('apan1','Ôm một gối','Ardha Apanasana','SU',1,1,-1,[0,.95],'Ôm một gối, chân kia duỗi dài và ấn nhẹ xuống sàn.',{...SUP,aN:[48,16],lN:[120,-14,0],lF:[0,0,70]},{s:1});
+P('suptap','Nằm nâng chân','Supta Padangusthasana','SU',1,2,-1,[.1,.92],'Nâng một chân, giữ sau đùi hoặc dùng dây, vai thả lỏng.',{...SUP,aN:[52,46],lN:[98,96,20],lF:[0,0,75]},{s:1});
+P('fig4','Nằm số bốn','Supta Kapotasana','SU',1,1,-1,[.1,.95],'Gác mắt cá lên đùi đối diện, kéo đùi về phía ngực.',{...SUP,w:1,top:1,aN:[12,-12],aF:[-16,14],lF:[-10,0,0,.8,.85],lN:[54,-74,-80,.95,.9]},{s:1});
+P('suptw','Nằm vặn mình','Supta Matsyendrasana','SU',1,1,0,[.55,.98],'Thả gối sang bên đối diện, hai vai giữ trên sàn.',{...SUP,w:1,top:1,aN:[90,90],aF:[-90,-90],lN:[74,-2,0],lF:[58,-14,-10]},{s:1});
+P('happy','Em bé hạnh phúc','Ananda Balasana','SU',1,1,-1,[.4,.97],'Nắm mép ngoài bàn chân, kéo gối về nách, xương cụt nặng.',{...SUP,aN:[70,72],lN:[150,82,30]});
+P('legsup','Nâng hai chân','Urdhva Prasarita Padasana','SU',1,2,0,[.3,.98],'Duỗi hai chân lên, có thể tựa tường để nghỉ.',{...SUP,aN:ALO,lN:[88,90,40]});
+P('bridge','Cây cầu','Setu Bandha Sarvangasana','SU',1,3,2,[.35,.88],'Ép bàn chân, cuộn hông lên, gối song song.',{y:37,t:[204,222,180],aN:ALO,lN:['@',34,5,0]},{av:'n'});
+P('bridge1','Cầu một chân','Eka Pada Setu Bandha','SU',2,4,2,[.45,.84],'Từ cây cầu, duỗi một chân lên, giữ hông cân.',{y:37,t:[204,222,180],aN:ALO,lF:['@',34,5,0],lN:[78,80,70]},{s:1,av:'n',pre:['bridge'],nxt:['bridge','supine']});
+P('wheel','Bánh xe','Urdhva Dhanurasana','SU',3,5,3,[.55,.82],'Đẩy đều tay chân, gối không xoè, ra thế bằng cách thu cằm.',{y:61,t:[192,228,262],aN:['@',-62,3,0,-1],lN:['@',32,5,0]},{av:'wbn',pre:['bridge'],nxt:['supine']});
+P('sstand','Đứng vai','Salamba Sarvangasana','SU',2,3,-1,[.65,.9],'Trọng lượng ở vai và khuỷu, tuyệt đối không xoay cổ.',{y:60,t:[264,276,180],aN:[0,128,115],lN:[90,90,90]},{av:'nb',need:['bridge'],pre:['legsup','plow'],nxt:['plow','apan','supine']});
+P('plow','Cái cày','Halasana','SU',2,3,-3,[.67,.9],'Đưa chân qua đầu, đỡ lưng nếu chân chưa chạm sàn.',{y:58,t:[258,276,180],aN:ALO,lN:[220,222,250]},{av:'nb',need:['bridge'],pre:['sstand'],nxt:['supine','sstand']});
+P('fish','Con cá','Matsyasana','SU',2,2,2,[.6,.92],'Tựa trên cẳng tay, nâng ngực, đầu chỉ chạm nhẹ.',{y:10,t:[146,206,232],aN:[-34,6],lN:[0,0,65]},{av:'n',nxt:['supine','savas','supreach']});
+P('suptb','Nằm con bướm','Supta Baddha Konasana','SU',1,1,0,[.05,1],'Áp hai bàn chân, gối mở sang bên, một tay đặt bụng.',{...SUP,w:1,top:1,aN:[42,22],aF:[-42,-22],lN:[44,-40,-30],lF:[-44,40,30]});
+P('savas','Xác chết (nghỉ sâu)','Savasana','SU',1,1,0,[.9,1],'Buông hết nỗ lực, để sàn đỡ toàn bộ cơ thể.',{...SUP,aN:ALO,lN:[0,0,55]});
+// ---- Đảo ngược
+P('head','Trồng chuối bằng đầu','Sirsasana','IN',3,5,0,[.55,.8],'Lực ở cẳng tay, không dồn vào cổ, tập cạnh tường.',{y:78,t:[-90,-90,-90],aN:[-58,-152,-150,1,.8],lN:[-270,-270,-270]},{av:'nb',pre:['dolph'],nxt:['child','childb']});
+P('pincha','Trồng chuối cẳng tay','Pincha Mayurasana','IN',3,5,1,[.52,.78],'Cẳng tay song song, đẩy sàn, mắt nhìn giữa hai tay.',{y:78,t:[-94,-82,-44],aN:[-92,0],lN:[-270,-268,-270]},{av:'b',pre:['dolph'],nxt:['child','childb']});
+P('hand','Trồng chuối bằng tay','Adho Mukha Vrksasana','IN',3,5,0,[.48,.75],'Tay rộng bằng vai, bụng siết, tập cạnh tường.',{y:104,t:[-90,-90,-84],aN:[-90,-90,0],lN:[-270,-270,-270]},{av:'wb',pre:['dog'],nxt:['fold','dog','child']});
+
+// Các cửa nối giữa hai nhóm: [nhóm đi, nhóm đến, từ, đến, giá]
+const G=[
+['ST','LU','fold half mount raise chair prayer war3 ragdoll','runner lowl hil w1 pyr lungetw',1],
+['ST','WD','mount prayer raise','star goddess w2 tri wfold sidea',1.2],
+['ST','AR','fold half ragdoll','plank dog chatu',.8],
+['ST','SQ','fold mount chair ragdoll half prayer','mala',1],
+['LU','WD','hil w1 pyr humble','w2 tri sidea revtri revw',.8],
+['LU','AR','runner lowl hil hiltw lungetw w1 pyr halfsp lizard splits humble lowls quad','plank dog',.8],
+['LU','ST','hil w1 runner pyr hiltw humble','war3 ssplit fold mount half war3a',1],
+['LU','KN','lowl halfsp lizard splits lowls quad','table child',1],
+['WD','LU','w2 revw sidea tri revtri','w1 hil runner pyr humble',.8],
+['WD','ST','star goddess wfold tri w2 sidea revw revtri','mount prayer raise',1],
+['WD','AR','w2 revw sidea tri skan halfm wfold','plank dog',1],
+['WD','ST','halfm','half',1],
+['WD','SQ','goddess wfold skan','mala',.8],
+['AR','LU','dog dog3','runner hil lowl w1 lizard pyr lungetw',.8],
+['AR','LU','plank','runner lowl lizard',1],
+['AR','WD','dog dog3','w2',1],
+['AR','ST','dog plank','fold half ragdoll',.8],
+['AR','PR','plank chatu knees8','cobra sphinx prone',.6],
+['AR','KN','dog dolph plank fplank sidep sidepk updog dog3','child table childb',.8],
+['AR','KN','dog dog3','pigeon pigeonz puppy',.9],
+['AR','SI','dog','staff',2],
+['AR','IN','dolph dog','head pincha hand',.5],
+['IN','KN','head pincha hand','child childb',.3],['IN','AR','hand','dog',.5],['IN','ST','hand','fold',.5],
+['PR','AR','cobra sphinx prone','dog',.8],
+['PR','KN','cobra sphinx prone locust super','child table childb',.8],
+['KN','AR','table child puppy birdd cat cow pigeon pigeonz pigeonk','dog',.8],
+['KN','AR','table birdd','plank knees8 sidepk',.8],['KN','AR','table child puppy','dolph',.9],
+['KN','PR','child table','cobra sphinx prone',1],
+['KN','LU','table cow birdd','lowl',.9],
+['KN','SI','child childb hero herou herotw table gate','sukha staff badd',1.2],
+['ST','SI','fold chair','staff sukha',4],['SI','ST','sukha','mount',5],['PR','SU','prone','supine',4],
+['KN','SQ','table child','mala',1.6],
+['SQ','ST','mala','fold mount half chair',.9],['SQ','AR','crow','plank',.6],
+['SQ','SI','mala malatw','boath staff sukha badd',1.2],
+['SI','KN','sukha staff sukhau sukhap badd','table hero',1.2],
+['SI','SU','staff sukha badd boat boath pasch strad rtable sukhaf staffu sukhap','supine apan supreach suptb savas',1],
+['SU','SI','apan supine supreach legsup','sukha staff',2],
+['SU','SI','supine apan supreach suptb','sukhap',2.4],
+];
+const FLOWS=[
+['Chào mặt trời A','Surya Namaskar A',5,'mount raise fold half plank chatu updog dog half fold raise mount'],
+['Chào mặt trời B','Surya Namaskar B',10,'mount chair fold half plank chatu updog dog w1.R plank chatu updog dog w1.L plank chatu updog dog half fold chair mount'],
+['Chào mặt trăng','Chandra Namaskar',10,'prayer sideb.R sideb.L mount goddess tri.R pyr.R runner.R plank runner.L pyr.L tri.L goddess mala mount prayer'],
+['Đánh thức cột sống','Buổi sáng, nhẹ',10,'sukha sukhas.R sukhas.L sukhat.R sukhat.L sukha table cow cat cow cat thread.R thread.L puppy child sphinx child hero'],
+['Mở hông','Sau một ngày ngồi nhiều',15,'child table dog lowl.R halfsp.R lizard.R dog lowl.L halfsp.L lizard.L dog pigeon.R pigeonz.R dog pigeon.L pigeonz.L child staff badd supine happy suptb savas'],
+['Chiến binh','Chân khoẻ, đứng vững',15,'mount raise fold half plank dog w1.R w2.R revw.R sidea.R tri.R plank dog w1.L w2.L revw.L sidea.L tri.L plank dog fold mount tree.R tree.L prayer'],
+['Mở ngực','Ngửa dần đến cây cầu',15,'hero herou table cow cat puppy child cobra prone locust child hero camelh.R camelh.L hero staff supine bridge supine bridge supine suptw.R suptw.L savas'],
+['Ru ngủ','Trước khi đi ngủ',15,'sukha sukhas.R sukhas.L sukhaf sukha badd staff pasch apan fig4.R fig4.L happy suptw.R suptw.L legsup suptb savas'],
+['Thăng bằng','Tập trung và vững chân',12,'mount kneeup.R kneeup.L tree.R tree.L mount eagle.R eagle.L mount hil.R war3.R half hil.L war3.L half fold mala staff supine suptw.R suptw.L savas'],
+];
+for(const p of Object.values(POSES))if(p.f.top)p.cue+=' (Hình nhìn từ trên xuống.)';
+
+// ===== Khung xương =====
+const L={l:24,th:26,nk:17,ua:25,fa:23,h:8,t:40,s:38,f:14},R2D=Math.PI/180;
+const cs=a=>Math.cos(a*R2D),sn=a=>Math.sin(a*R2D),at=(y,x)=>Math.atan2(y,x)/R2D;
+const near=(a,b)=>{while(a-b>180)a-=360;while(a-b<-180)a+=360;return a};
+const mir=a=>a>0?180-a:-180-a;
+function limb(sp,rx,ry,l1,l2,isArm,sgDef){
+  if(sp[0]!=='@'){const[u,f,e=f,s1=1,s2=1]=sp;return[u,f,e,s1,s2]}
+  const[,x,y,e=0,sg=sgDef]=sp,dx=x-rx,dy=y-ry,d=Math.min(Math.hypot(dx,dy),l1+l2-.01),phi=at(dy,dx);
+  const al=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))))/R2D;
+  let u=phi+sg*al;u=near(u,0);if(u>120)u-=360;
+  const jx=rx+l1*cs(u),jy=ry+l1*sn(u),ex=rx+d*cs(phi),ey=ry+d*sn(phi);
+  return[u,near(at(ey-jy,ex-jx),u),e,1,1];
+}
+function solve(f){
+  const w=f.w||0,ts=f.ts||1,[a,b,n]=f.t,sx=ts*(L.l*cs(a)+L.th*cs(b)),sy=f.y+ts*(L.l*sn(a)+L.th*sn(b));
+  const o=[11*w*cs(b-90),11*w*sn(b-90)],front=w>=.5;
+  const m=s=>s[0]==='@'?['@',-s[1],s[2],mir(s[3]??0),-(s[4]??-1)]:[mir(s[0]),mir(s[1]),mir(s[2]??s[1]),s[3]??1,s[4]??1];
+  const ml=s=>s[0]==='@'?['@',-s[1],s[2],mir(s[3]??0),-(s[4]??1)]:m(s);
+  const aF=f.aF||(front?m(f.aN):f.aN),lF=f.lF||(front?ml(f.lN):f.lN);
+  return[a,b,n,ts,...limb(f.aN,sx+o[0],sy+o[1],L.ua,L.fa,1,-1),...limb(aF,sx-o[0],sy-o[1],L.ua,L.fa,1,-1),
+    ...limb(f.lN,7*w,f.y,L.t,L.s,0,1),...(x=>front&&!f.lF?leg0(x):x)(limb(lF,-7*w,f.y,L.t,L.s,0,front&&!f.lF?-1:1)),w,f.top?1:0,f.bk||0,f.bow||0,f.hid||0];
+}
+const cache={};
+function vec(id,side){
+  const k=id+(side==='L'?'L':'');if(cache[k])return cache[k];
+  const p=POSES[id],v=solve(p.f);if(side!=='L')return cache[k]=v;
+  const aN=v.slice(4,9),aF=v.slice(9,14),lN=v.slice(14,19),lF=v.slice(19,24),w=v[24];
+  if(v[25]){const m=x=>[-x[0],-x[1],-x[2],x[3],x[4]];return cache[k]=[...v.slice(0,4),...m(aF),...m(aN),...m(lF),...m(lN),w,1,0,v[27],0]}
+  return cache[k]=[...v.slice(0,4),...aF,...aN,...lF,...lN,-w,0,v[26],v[27],-v[28]];
+}
+// Hướng người: 1 = quay phải, -1 = quay trái. Bên phải quay phải, bên trái quay trái.
+// Nằm ngửa thì không xoay cả người, chỉ đổi chân.
+const leg0=x=>{if(x[0]>120&&x[0]<200){x[0]-=360;if(x[1]-x[0]>300)x[1]-=360}return x};
+const mirV=v=>{const m=x=>[mir(x[0]),mir(x[1]),mir(x[2]),x[3],x[4]];return[180-v[0],180-v[1],180-v[2],v[3],...m(v.slice(9,14)),...m(v.slice(4,9)),...leg0(m(v.slice(19,24))),...leg0(m(v.slice(14,19))),v[24],v[25],-v[26],v[27],-v[28]]};
+// Thế chống tay, quỳ bốn điểm, bồ câu, nằm ngửa: đổi bên thì giữ nguyên hướng, chỉ đổi tay chân.
+const keeps=id=>['SU','AR'].includes(POSES[id].base)||['birdd','thread','pigeon','pigeonz','pigeonk'].includes(id);
+const swapV=v=>[...v.slice(0,4),...v.slice(9,14),...v.slice(4,9),...v.slice(19,24),...v.slice(14,19),-v[24],v[25],-v[26],v[27],-v[28]]; // cùng một hình, đổi tên tay chân
+const turns=s=>s.side&&!keeps(s.id)?(s.side==='L'?-1:1):0;
+function faces(seq){
+  // thế giữ hướng mà nối liền sang một thế phải quay (cùng bên) thì quay sẵn từ trước
+  // mặc định quay phải; chuỗi chùng chân, Chiến binh (kể cả bước lên từ thế chống sàn) chỉ đổi chân trước
+  const FLOOR=new Set(['table','cow','cat','child','childb','puppy']);
+  const want=i=>{const s=seq[i];if(!s||!s.side)return 0;let c=i;while(seq[c-1]&&seq[c-1].side===s.side)c--;
+    const b=POSES[seq[c].id].base,q=seq[c-1];for(let j=c;seq[j]&&seq[j].side===s.side;j++)if(POSES[seq[j].id].base==='LU'||['war3','war3a','ssplit','w2','revw','sidea'].includes(seq[j].id))return 0;
+    if(q&&(POSES[q.id].base==='AR'||FLOOR.has(q.id))&&['WD','AR'].includes(b))return 0;
+    for(let j=i;seq[j]&&seq[j].side===s.side;j++){const t=turns(seq[j]);if(t)return t}return 0};
+  return seq.map((s,i)=>want(i)||(s.side?0:want(i+1))||1)}
+// Chỗ đặt hông để tay, gối hoặc bàn chân đang chạm sàn gần như không trượt giữa các thế nối nhau
+const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,goddess:0,wfold:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
+const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala'}; // đổi bên phải đi qua thế này
+const pxOf=id=>PXI[id]??PX[POSES[id].base]??0;
+function view(id,side,f){
+  const p=POSES[id],own=turns({id,side});f=own&&(f===undefined||(p.f.w||0)>=.5&&!['WD','LU'].includes(p.base))?own:f??1;
+  if(p.base==='SU')return{base:'SU',px:0,v:vec(id,p.s&&(side==='L')!==(f<0)?'L':''),f};
+  if(keeps(id)&&p.s)return{base:p.base,via:VIA[id],id,px:pxOf(id),v:vec(id,(side==='L')!==(f<0)?'L':''),f};
+  return{base:p.base,via:VIA[id],id,px:pxOf(id),v:vec(id,side&&(side==='L')!==(f<0)?'L':''),f,fr:(p.f.w||0)>=(p.base==='SI'?.5:.7),seat:p.base==='SI'&&p.f.w>=.5};
+}
+const drawn=(v,sx,px,H)=>sx===1?figure(v,px,H).svg:`<g transform="scale(${sx.toFixed(3)} 1)">${figure(v,px,H).svg}</g>`;
+// Ngồi khoanh chân nhìn ngang: chặng giữa khi đổi từ nhìn thẳng sang nhìn ngang
+const SEAT=solve({y:12,t:[90,90,90],aN:[-64,-30],lN:[8,-168,-170,.9,.8]});
+// Giữ hông ở độ cao H khi chuyển thế: tay chân gập hoặc thu ngắn theo phối cảnh, không xuyên sàn để đội người lên
+function ground(v,H,front){
+  const fl=-H-.5;
+  for(const o of[14,19]){const ky=()=>L.t*v[o+3]*sn(v[o]),ay=()=>ky()+L.s*v[o+4]*sn(v[o+1]),up=()=>v[o]+=cs(v[o])>=0?2:-2;
+    if(front){for(let i=0;i<40&&ay()-4.4<fl;i++){if(ky()-5<fl)v[o+3]*=.93;v[o+4]*=.9}}
+    else if(H>25){for(let i=0;i<60&&ky()-5<fl;i++)v[o+3]*=.97;for(let i=0;i<60&&ay()-4.4<fl&&v[o+1]>-200;i++)v[o+1]-=3;for(let i=0;i<40&&ay()-4.4<fl;i++)v[o+4]*=.9}
+    else{for(let i=0;i<60&&v[o]<110&&(ky()-5<fl||ay()-4.4<fl);i++)cs(v[o])>=0||v[o]>0?v[o]+=2:up()}
+    for(let i=0;i<45&&ay()+L.f*sn(v[o+2])-3<fl;i++)v[o+2]+=cs(v[o+2])>=0?4:-4}
+  const sy=v[3]*(L.l*sn(v[0])+L.th*sn(v[1]));
+  for(const o of[4,9]){const r=11*v[24]*sn(v[1]-90)*(o===4?1:-1),ey=()=>sy+r+L.ua*v[o+3]*sn(v[o]),wy=()=>ey()+L.fa*v[o+4]*sn(v[o+1]);
+    for(let i=0;i<40&&Math.min(ey()-4,wy()-3)<fl;i++){v[o+3]*=.94;v[o+4]*=.94}
+    for(let i=0;i<45&&wy()+L.h*sn(v[o+2])-2.6<fl;i++)v[o+2]+=cs(v[o+2])>=0?4:-4}
+  return v;
+}
+const ht=v=>-joints(v).lo;
+const swap=(a,b,k)=>{const c=Math.max(.04,Math.abs(Math.cos(Math.PI*k)));return k<.5?drawn(a.v,a.f*c,a.px):drawn(b.v,b.f*c,b.px)};
+function between(a,b,k){ // a → b, k từ 0 đến 1; thế nhìn thẳng thì soi gương, thế nhìn ngang thì xoay người
+  if(k>=1)return drawn(b.v,b.f,b.px);
+  if(a.via&&a.id===b.id)return k<.5?between(a,view(a.via,'',a.f),k*2):between(view(a.via,'',b.f),b,k*2-1); // đổi bên: đặt tay chân xuống trước
+  const sq=x=>x.base==='SQ'&&x.fr,sit=!(sq(a)||sq(b)); // ngồi xổm ↔ khoanh chân: cùng nhìn thẳng
+  if(sit&&b.seat&&!a.seat)return between(b,a,Math.min(.9999,1-k));
+  if(sit&&a.seat&&!b.seat){const m={v:SEAT,f:b.f,px:0};if(k>=.4)return between(m,b,Math.min(.9999,(k-.4)/.6));
+    return swap(a,m,k/.4)}
+  if(a.base==='PR'&&b.base==='SU')return swap(a,b,k);
+  if(!a.fr!==!b.fr&&!a.seat&&!b.seat&&Math.abs(a.v[19]-b.v[19])>100)return swap(a,b,k); // thẳng ↔ ngang mà chân đổi phía: xoay tại chỗ
+  if(a.f!==b.f){if(b.fr)b={...b,v:mirV(b.v),f:a.f,px:-b.px};else if(a.fr)a={...a,v:mirV(a.v),f:b.f,px:-a.px}}
+  if(a.v[24]*b.v[24]<0){if(b.fr)b={...b,v:swapV(b.v)};else if(a.fr)a={...a,v:swapV(a.v)}}
+  const sx=a.f===b.f?a.f:a.f*Math.cos(Math.PI*Math.max(0,Math.min(1,(k-.25)/.5)));
+  let v=mix(a.v,b.v,k);
+  const Ha=ht(a.v),Hb=ht(b.v),top=Math.max(Ha,Hb);
+  if(!a.v[25]&&!b.v[25]&&[.15,.3,.45,.6,.75,.9].some(q=>ht(mix(a.v,b.v,q))>top+(Math.abs(Ha-Hb)<6?.6:4)))v=ground(v,Ha+(Hb-Ha)*k,a.fr&&b.fr);
+  return drawn(v,Math.abs(sx)<.04?.04:sx,a.px+(b.px-a.px)*k,Math.abs(Ha-Hb)<6?Ha+(Hb-Ha)*k:undefined);
+}
+// Nghiêng sườn: luôn vươn thẳng hai tay, kéo dài sườn rồi mới nghiêng; đổi bên hay trở về cũng qua chặng này
+const UP2={sideb:solve({y:83,t:[90,90,90],ts:1.06,aN:[83,89],lN:[-89,-90,-30],w:1}),sukhas:solve({...POSES.sukhau.f,ts:1.06,aN:[80,90]})};
+const upKey=(a,b)=>{const k=UP2[b.id]?b.id:UP2[a.id]?a.id:'';return k&&!['raise','sukhau'].includes(a.id)&&!['raise','sukhau'].includes(b.id)&&(k==='sideb'||a.seat&&b.seat)?k:''};
+const ease=t=>t<.5?4*t**3:1-(-2*t+2)**3/2;
+// t chạy đều 0→1. Có chặng giữa thì mỗi nửa tự nhanh dần rồi chậm lại, dừng một nhịp ở chặng giữa
+// Thế khó: dạy từng bước. {o} = bên đối diện, {s} = bên đang tập
+const LEGS=[-89,-90,-30],EA=(aN,aF,bk=.3)=>solve({y:83,t:[90,90,90],aN,aF,bk,lN:LEGS,w:1});
+const GO=(aN,aF)=>({y:12,t:[90,90,90],aN,aF,lN:POSES.gomu.f.lN,lF:POSES.gomu.f.lF,w:1,hid:1});
+const G1=solve(GO([-62,-35,-20,1,.8],[-118,-145,-160,1,.8])),G2=solve(GO([86,89],[-118,-145,-160,1,.8])),G3=solve(GO([78,-117,-117],[-118,-145,-160,1,.8])),G4=solve(GO([78,-117,-117],[-104,24,30,1,.72]));
+// [dáng, lời nhắc, có kính lúp]
+const STEPS={eagle:[
+  [EA([0,0],[180,180],0),'Dang hai tay ngang vai',0],
+  [EA([196,178,178,.66,.9],[-12,4,4,.68,.9]),'Khuỷu tay {o} đè lên khuỷu tay {s}',1],
+  [EA([204,84,88,.66,1],[-16,97,92,.68,.92]),'Dựng cẳng tay, chắp hai lòng bàn tay',1],
+  [EA([181,83,88,.66,1],[12,97,92,.68,.92]),'Nâng khuỷu tay cao ngang vai',1],
+  [null,'Chùng gối, vắt chân {s} qua chân {o}',1]],
+gomu:[
+  [G1,'Chồng hai đầu gối, gối {o} nằm trên',0],
+  [G2,'Vươn tay {s} thẳng lên cao',0],
+  [G3,'Gập khuỷu, thả bàn tay {s} xuống giữa lưng',1],
+  [G4,'Đưa tay {o} ra sau, trượt bàn tay lên dọc lưng',1],
+  [null,'Móc các ngón tay vào nhau, mở ngực',1]]};
+const UNDO={eagle:['mount','Mở tay, hạ chân, đổi bên'],gomu:['sukha','Thả tay, gỡ chân, đổi bên']};
+// tâm phóng to, khung hình cho dải từng bước
+const LENS={eagle:{y:142,full:'-70 -176 140 178',wide:'-70 -176 140 110',crop:'-34 -170 68 53.5',note:'Tay màu sáng nằm trên, tay màu sậm nằm dưới.'},
+  gomu:{y:63,back:true,label:'Nhìn từ sau lưng',full:'-62 -124 124 128',wide:'-62 -124 124 128',crop:'-38 -100 76 66',note:'Hình 3 đến 5 nhìn từ sau lưng. Tay màu sáng thả từ trên xuống, tay màu sậm đẩy từ dưới lên.'}};
+const fromBack=f=>{REAR=true;try{return f()}finally{REAR=false}};
+function steps(a,b){
+  const S=STEPS[b.id];if(!S)return null;const side=b.f<0?['trái','phải']:['phải','trái'],base=POSES[b.id].base;
+  const L=S.map(([v,t,lens])=>({v:v?{base,v,f:b.f,fr:true,seat:b.seat,px:0}:b,t:t.replace('{s}',side[0]).replace('{o}',side[1]),lens}));
+  if(a.id===b.id)L.unshift({v:view(UNDO[b.id][0],'',b.f),t:UNDO[b.id][1],lens:0});
+  return L;
+}
+function teach(a,L,t){const n=L.length,i=Math.min(n-1,t*n|0),u=Math.min(1,(t*n-i)/.72);return{i,svg:u>=1?drawn(L[i].v.v,L[i].v.f,L[i].v.px):between(i?L[i-1].v:a,L[i].v,ease(u))}}
+function move(a,b,t){
+  const k=upKey(a,b);if(!k&&!(a.via&&a.id===b.id))return between(a,b,ease(t));
+  const h=k?.1:.03,u=t<.5-h?ease(t/(.5-h)):t<=.5+h?1:1+ease((t-.5-h)/(.5-h));
+  if(!k)return between(a,b,u/2);
+  const m=f=>({base:a.base,v:UP2[k],f,fr:true,seat:k==='sukhas',px:0});
+  return u<=1?between(a,m(a.f),u):between(m(b.f),b,u-1);
+}
+const SHORT=new Set([2,4,5,6,9,10,11,16,21]);
+const mix=(a,b,t)=>a.map((x,i)=>x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
+function joints(v){
+  const[a,b,n,ts]=v,w=v[24],J={};
+  J.m=[ts*L.l*cs(a),ts*L.l*sn(a)];J.s=[J.m[0]+ts*L.th*cs(b),J.m[1]+ts*L.th*sn(b)];const nk=L.nk*Math.cos(Math.PI*v[27]);J.hd=[J.s[0]+nk*cs(n),J.s[1]+nk*sn(n)];
+  const o=[11*w*cs(b-90),11*w*sn(b-90)];
+  const ch=(r,x,l1,l2,l3)=>{const p=[r[0]+l1*x[3]*cs(x[0]),r[1]+l1*x[3]*sn(x[0])],q=[p[0]+l2*x[4]*cs(x[1]),p[1]+l2*x[4]*sn(x[1])];return[r,p,q,[q[0]+l3*cs(x[2]),q[1]+l3*sn(x[2])]]};
+  J.aN=ch([J.s[0]+o[0],J.s[1]+o[1]],v.slice(4,9),L.ua,L.fa,L.h);J.aF=ch([J.s[0]-o[0],J.s[1]-o[1]],v.slice(9,14),L.ua,L.fa,L.h);
+  const tp=v[25],hp=[7*w*(1-tp)+tp*7*cs(a-90),tp*7*sn(a-90)];
+  J.lN=ch([hp[0],hp[1]],v.slice(14,19),L.t,L.s,L.f);J.lF=ch([-hp[0],-hp[1]],v.slice(19,24),L.t,L.s,L.f);
+  const pts=[[0,0,9],[...J.s,7],[...J.hd,10.5]];
+  for(const k of['aN','aF'])pts.push([...J[k][1],4],[...J[k][2],3],[...J[k][3],2.6]);
+  for(const k of['lN','lF'])pts.push([...J[k][1],6],[...J[k][2],4.4],[...J[k][3],3]);
+  const lo=Math.min(...pts.map(p=>p[1]-p[2])),x0=Math.min(...pts.map(p=>p[0]-p[2])),x1=Math.max(...pts.map(p=>p[0]+p[2])),hi=Math.max(...pts.map(p=>p[1]+p[2]));
+  return{J,lo,x0,x1,h:hi-lo,cx:(x0+x1)/2};
+}
+const n1=x=>x.toFixed(1);
+// Đường cong khép kín đi qua các điểm
+const curve=P=>{const n=P.length,f=p=>n1(p[0])+' '+n1(p[1]);let d='M'+f(P[0]);for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n],k=.17;d+='C'+f([b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k])+' '+f([c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k])+' '+f(c)}return d+'Z'};
+const lerpW=(T,t)=>{for(let i=1;i<T.length;i++)if(t<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i],u=(t-a)/(b-a);return x+(y-x)*u*u*(3-2*u)}return T[T.length-1][1]};
+const PR={ // [vị trí, bề rộng] phía trước / phía sau của từng đoạn
+ th:[[[0,7.6],[.35,8.2],[.75,6.1],[1,5]],[[0,8.8],[.3,8.1],[.75,5.6],[1,4.6]]],
+ sh:[[[0,4.9],[.3,4.5],[.7,3.2],[1,2.7]],[[0,4.5],[.28,6.3],[.65,3.9],[1,2.7]]],
+ ua:[[[0,4.5],[.35,4.3],[1,3]],[[0,4.5],[.35,4.2],[1,3.1]]],
+ fa:[[[0,3.1],[.28,3.5],[1,2]],[[0,3.1],[.28,3.3],[1,2]]],
+ hd:[[[0,2.1],[.45,2.6],[1,1.2]],[[0,2.1],[.45,2.4],[1,1.2]]],
+ tF:[[0,8],[.2,7.9],[.42,6.2],[.7,9],[.86,7.4],[1,4]],tB:[[0,9.6],[.15,9.8],[.42,5.8],[.72,6.8],[.9,6],[1,4.2]],tW:[[0,12.4],[.18,12],[.45,8.4],[.72,10],[.9,11.8],[1,7.5]]};
+let REAR=false; // true: vẽ nhìn từ sau lưng (cho kính lúp)
+function figure(v,px,H){ // px: vị trí hông trên màn hình; bỏ trống thì canh giữa theo dáng người
+  const g=joints(v),{J}=g;if(H!==undefined)g.lo=Math.min(g.lo,-H); // H: giữ hông ở đúng độ cao này
+  const ox=px===undefined?-g.cx:px,X=p=>p[0]+ox,w=Math.abs(v[24]),tp=v[25],up=tp*Math.max(8,46-g.h/2),Y=p=>-(p[1]-g.lo)-up,bk=v[26],front=w>=.5,S=p=>[X(p),Y(p)];
+  const seg=(p,q,[F,B],c)=>{const dx=q[0]-p[0],dy=q[1]-p[1],d=Math.hypot(dx,dy)||.01,ux=dx/d,uy=dy/d,A=[],Z=[];
+    const mx=(a,b)=>a*(1-w/2)+b*w/2;
+    for(const t of[0,.15,.32,.5,.72,.9,1]){const a=lerpW(F,t),b=lerpW(B,t),f=mx(a,b),k=mx(b,a),x=p[0]+dx*t,y=p[1]+dy*t;A.push(S([x-uy*f,y+ux*f]));Z.unshift(S([x+uy*k,y-ux*k]))}
+    const r=F[0][1]*.8,e=F[F.length-1][1]*.8;return`<path class="${c}" d="${curve([S([p[0]-ux*r,p[1]-uy*r]),...A,S([q[0]+ux*e,q[1]+uy*e]),...Z])}"/>`};
+  const dot=(p,r,c)=>`<circle class="${c}" cx="${n1(X(p))}" cy="${n1(Y(p))}" r="${r}"/>`;
+  const loc=(o,ang,P,sy=1)=>P.map(([x,y])=>S([o[0]+x*cs(ang)-y*sy*sn(ang),o[1]+x*sn(ang)+y*sy*cs(ang)]));
+  const G=s=>`<g class="ol">${s}</g>${s}`;
+  const arm=(a,c)=>G(seg(a[0],a[1],PR.ua,c)+dot(a[1],3,c)+seg(a[1],a[2],PR.fa,c)+seg(a[2],a[3],PR.hd,c));
+  const FT=[[-3.9,-1],[-3.2,-4.2],[3.5,-3.6],[10.5,-4.2],[14.6,-3.4],[14.8,-1.6],[9.5,.6],[3.6,2.7],[-2,2.8]];
+  const leg=(a,x,c,k)=>{const e=x[2],s=x[1],fl=cs(e-90-s)<-.3?-1:1; // gan bàn chân luôn quay ra xa cẳng chân
+    return G(`<path class="${k}" d="${curve(loc(a[2],e,FT,fl))}"/>`+seg(a[1],a[2],PR.sh,c)+dot(a[1],4.9,c)+seg(a[0],a[1],PR.th,c))};
+  // thân
+  const M=J.m,E=J.s,C=[2*M[0]-E[0]/2,2*M[1]-E[1]/2],pt=t=>[2*t*(1-t)*C[0]+t*t*E[0],2*t*(1-t)*C[1]+t*t*E[1]],tg=t=>{const x=2*(1-2*t)*C[0]+2*t*E[0],y=2*(1-2*t)*C[1]+2*t*E[1],d=Math.hypot(x,y)||1;return[x/d,y/d]};
+  const trunk=(a,b,c,cap0,cap1,ex=0)=>{const A=[],Z=[];for(let i=0;i<=8;i++){const t=a+(b-a)*i/8,p=pt(t),[ux,uy]=tg(t),W=lerpW(PR.tW,t),f=lerpW(PR.tF,t)*(1-w)+W*w+ex,k=lerpW(PR.tB,t)*(1-w)+W*w+ex;A.push(S([p[0]+uy*f,p[1]-ux*f]));Z.unshift(S([p[0]-uy*k,p[1]+ux*k]))}
+    const p=pt(a),q=pt(b),u=tg(a),z=tg(b);return`<path class="${c}" d="${curve([...(cap0?[S([p[0]-u[0]*cap0,p[1]-u[1]*cap0])]:[]),...A,...(cap1?[S([q[0]+z[0]*cap1,q[1]+z[1]*cap1])]:[]),...Z])}"/>`};
+  const body=G(seg(E,J.hd,[[[0,4.4],[.5,3.5],[1,3.6]],[[0,5],[.5,3.6],[1,3.8]]],'skN')+trunk(0,1,'skN',6,1.5)+trunk(.3,.93,'top',0,0,.25)+trunk(0,.4,'lgN',6,0,.35))
+   +(front?G(dot(J.lF[0],8.2,'lgN')+dot(J.lN[0],8.2,'lgN')).replace(/<g class="ol">.*?<\/g>/,''):'');
+  // đầu: up = hướng cổ, mặt quay về phía trước
+  const h=J.hd,R=v[2]-90,L2=(P)=>curve(loc(h,R,P));let head;
+  if(!front)head=G(`<path class="skN" d="${L2([[1,-8.6],[5.6,-9.8],[7.4,-7.4],[7.5,-4.6],[9.5,-2.2],[7.7,1.4],[7.9,6],[2,10.4],[-7,7],[-8.8,0],[-5.5,-6]])}"/>`+`<path class="hair" d="${L2([[7.9,5.6],[5.4,10],[-1,11.4],[-7.6,8.4],[-9.8,1.4],[-7.8,-5.4],[-4.6,-6.6],[-3.2,-1.6],[.6,1.8],[4.4,5.2]])}"/>`+(()=>{const c=loc(h,R,[[-7.6,10.4]])[0];return`<circle class="hair" cx="${n1(c[0])}" cy="${n1(c[1])}" r="4.5"/>`})())+(()=>{const[a,b,c]=loc(h,R,[[3.7,.1],[5,-1],[6.4,-.1]]);return`<path class="ln" d="M${n1(a[0])} ${n1(a[1])}Q${n1(b[0])} ${n1(b[1])} ${n1(c[0])} ${n1(c[1])}"/>`})();
+  else{const bw=v[27],dn=REAR||sn(v[2])<-.4&&tp<.5||bw>.8,c=loc(h,R,[[0,14.6-13*bw]])[0],dy=-9*bw,q=(a,b,c)=>{const[x,y,z]=loc(h,R,[a,b,c].map(p=>[p[0],p[1]+dy]));return`<path class="ln" d="M${n1(x[0])} ${n1(x[1])}Q${n1(y[0])} ${n1(y[1])} ${n1(z[0])} ${n1(z[1])}"/>`};
+    const bun=`<circle class="hair" cx="${n1(c[0])}" cy="${n1(c[1])}" r="4.6"/>`,lw=y=>y+(-10-y)*bw;
+    head=G((bw>.3?'':bun)+`<path class="${dn?'hair':'skN'}" d="${L2([[0,-10.6],[4.6,-8],[7.4,-1.5],[7.4,5],[0,10.6],[-7.4,5],[-7.4,-1.5],[-4.6,-8]])}"/>`+(dn?'':`<path class="hair" d="${L2([[8,-1.6],[8.6,5],[5,10.4],[0,11.8],[-5,10.4],[-8.6,5],[-8,-1.6],[-6.8,lw(2.2)],[-3.6,lw(6.2)],[0,lw(7.6)],[3.6,lw(6.2)],[6.8,lw(2.2)]])}"/>`)+(bw>.3?bun:''))+(dn||bw>.45?'':q([-4.9,-.4],[-3.3,-1.9],[-1.7,-.4])+q([1.7,-.4],[3.3,-1.9],[4.9,-.4])+(bw>.2?'':q([-1.8,-5.6],[0,-6.8],[1.8,-5.6])))}
+  const ob=v[26],hd=Math.abs(v[28])>.5?Math.sign(v[28]):0,fa=arm(J.aF,hd>0||ob<-.15&&ob>-.5?'skU':front?'skN':'skF'),na=arm(J.aN,hd<0||ob>.15&&ob<.5?'skU':'skN'),fl=leg(J.lF,v.slice(19,24),front&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front?'skN':'skF'),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN'),bF=!front||bk>.5,bN=bk<-.5,ov=Math.abs(bk)>.15&&Math.abs(bk)<.5?Math.sign(bk):0;
+  if(hd){const L=hd>0?nl+fl:fl+nl;return{g,svg:REAR?L+body+head+(hd>0?fa+na:na+fa):fa+na+body+head+L}}
+  if(ov)return{g,svg:body+head+(ov>0?fl+nl+na+fa:nl+fl+fa+na)};
+  const mat=tp>.02?`<rect class="plan" x="-92" y="${n1(-g.h/2-36-up)}" width="184" height="72" rx="5" opacity="${n1(tp)}"/>`:'';
+  return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(v[27]>.4?'':head)+(front?fl:'')+nl+(v[27]>.4?head:'')+(bF?'':fa)+(bN?'':na)};
+}
+const thumbC={};
+function thumb(id,side,f){
+  const w=view(id,side,f),k=id+(side||'')+(f??'');if(thumbC[k])return thumbC[k];
+  const{g}=figure(w.v),svg=drawn(w.v,w.f),s=Math.max(g.x1-g.x0+14,g.h+16,w.v[25]?188:132);
+  return thumbC[k]=`<svg class="fig" viewBox="${n1(-s/2)} ${n1(-s+7)} ${n1(s)} ${n1(s)}" aria-hidden="true">${w.v[25]?"":`<rect class="mat" x="${n1(-s/2+3)}" y="0" width="${n1(s-6)}" height="4.5" rx="2.2"/>`}${svg}</svg>`;
+}
+// ===== Luật nối =====
+const ids=Object.keys(POSES),GATE={};
+for(const[a,b,f,t,c]of G)for(const x of f.split(' '))for(const y of t.split(' ')){if(POSES[x].base!==a||POSES[y].base!==b)throw Error('cửa sai '+x+'>'+y);GATE[x+'>'+y]=Math.min(GATE[x+'>'+y]??9,c)}
+// Nhóm nhỏ trong cùng một nền: đổi nhóm phải đi qua thế trung gian
+const SG={};'mount prayer raise sideb backb|fold half ragdoll ssplit|chair chairtw|kneeup tree treeo eagle war3 war3a dancer|table cow cat birdd thread puppy child childb|hero herou herotw camelh camel gate|sukha sukhap sukhau sukhas sukhat sukhaf gomu lotus|badd|staff staffu pasch janu marich cradle heron boath boat rtable rplank|strad strads|star wfold goddess godside|w2 revw sidea tri revtri halfm skan'.split('|').forEach((g,i)=>g.split(' ').forEach(x=>SG[x]=i));
+const LINK=new Set();for(const[a,b]of[
+['mount raise prayer','fold'],['half fold','mount raise'],['ragdoll','mount'],['mount raise prayer','chair'],['chair','mount raise fold'],['fold half','chair'],
+['mount prayer','kneeup tree eagle war3'],['chair','eagle kneeup'],['kneeup tree treeo eagle war3 war3a dancer','mount prayer'],['eagle kneeup','chair'],['war3','fold half ssplit'],
+['child childb table','hero herou gate'],['hero herou herotw','child childb table'],['gate','table child hero'],
+['sukha sukhap sukhau sukhaf','badd staff strad'],['badd','sukha sukhap staff strad'],['staff staffu pasch boath boat','sukha badd strad'],['strad','staff sukha badd'],
+['star','w2 tri sidea'],['wfold goddess','w2 tri skan'],['w2 tri sidea revw revtri skan','star wfold goddess']])
+  for(const x of a.split(' '))for(const y of b.split(' '))LINK.add(x+'>'+y);
+// Cùng một bên phải giữ cùng chân trụ: nhóm trụ chân trước không nối thẳng với nhóm trụ chân kia
+const FRONT=new Set(['war3','war3a','ssplit']),BACK=new Set(['kneeup','tree','treeo','eagle','dancer']);
+const WR=p=>p.av.includes('w');
+function edge(x,y){ // giá chuyển thế, hoặc Infinity nếu không được phép
+  if(x===y)return Infinity;const a=POSES[x],b=POSES[y];
+  if(a.nxt&&!a.nxt.includes(y)||b.pre&&!b.pre.includes(x))return Infinity;
+  if(Math.abs(a.ext-b.ext)>3||b.int-a.int>2&&!(b.pre&&b.int-a.int<=3)||a.int===5&&b.int>3)return Infinity;
+  if(a.base===b.base&&!a.nxt&&!b.pre&&SG[x]!==SG[y]&&!LINK.has(x+'>'+y))return Infinity;
+  if(FRONT.has(x)&&BACK.has(y)||BACK.has(x)&&FRONT.has(y))return Infinity;
+  if((x==='sideb'||x==='backb')&&!['mount','prayer','raise'].includes(y)||(y==='sideb'||y==='backb')&&!['mount','prayer','raise'].includes(x))return Infinity;
+  if(a.base===b.base)return .3+.25*Math.abs(a.ext-b.ext);
+  const c=GATE[x+'>'+y];return c===undefined?Infinity:c*.45+.2*Math.abs(a.ext-b.ext);
+}
+const E={};for(const a of ids)for(const b of ids)E[a+'>'+b]=edge(a,b);
+const direct=id=>['ST','SI','SU','KN'].includes(POSES[id].base)&&POSES[id].dc!==0&&!(POSES[id].nxt&&POSES[id].base==='ST');
+function validate(seq){
+  const bad=[],bal={};let run=0,wr=0;
+  seq.forEach((s,i)=>{const p=POSES[s.id],q=seq[i-1];
+    if(q){if(q.id===s.id){if(!(q.side&&s.side&&q.side!==s.side&&direct(s.id)))bad.push(`${i}: ${s.id} lặp`)}
+      else if(E[q.id+'>'+s.id]===Infinity)bad.push(`${i}: ${q.id}→${s.id}`)}
+    if(p.need&&!seq.slice(0,i).some(x=>p.need.includes(x.id)))bad.push(`${i}: ${s.id} thiếu thế chuẩn bị`);
+    run=p.int>=4?run+1:0;wr=WR(p)&&p.base!=='KN'?wr+1:0;
+    if(run>4)bad.push(`${i}: quá nhiều thế nặng liên tiếp`);if(wr>6)bad.push(`${i}: cổ tay chịu lực quá lâu`);
+    if(!!p.s!==!!s.side)bad.push(`${i}: sai bên`);
+    if(p.s)bal[s.id]=(bal[s.id]||0)+(s.side==='R'?1:-1)});
+  for(const k in bal)if(bal[k])bad.push(k+' lệch bên');
+  return bad;
+}
+// ===== Tạo flow: beam search =====
+const CLOSE=['savas','suptb','sukhap','childb','child'];
+const starts=()=>ids.filter(i=>{const p=POSES[i];return p.int<=2&&!p.s&&!p.need&&!p.pre&&p.win[0]<=.12});
+function dists(pool,ends){ // số bước tối thiểu từ mỗi thế đến đích
+  const D={};for(const e of ends)D[e]=0;let ch=true;
+  const wt=id=>POSES[id].s?(direct(id)?2:3):1;
+  while(ch){ch=false;for(const a of pool)for(const b of pool)if(D[b]!==undefined&&E[a+'>'+b]<Infinity){const d=D[b]+wt(b);if(D[a]===undefined||d<D[a]){D[a]=d;ch=true}}}
+  return D;
+}
+function build({start,end,n,lvl,avoid=''}){
+  const okP=id=>POSES[id].lvl<=lvl&&![...avoid].some(c=>POSES[id].av.includes(c));
+  const pool=ids.filter(i=>okP(i)||i===start||i===end),ends=end?[end]:CLOSE.filter(i=>pool.includes(i)),D=dists(pool,ends);
+  if(D[start]===undefined)return null;
+  const sym=pool.filter(i=>!POSES[i].s),sided=pool.filter(i=>POSES[i].s),nx={},ns={};
+  for(const a of pool){nx[a]=sym.filter(b=>E[a+'>'+b]<Infinity);ns[a]=sided.filter(b=>E[a+'>'+b]<Infinity)}
+  const top=[0,2.4,3.4,4.3][lvl],goal=t=>1+(top-1)*(t<.6?Math.sin(t/.6*Math.PI/2):Math.cos((t-.6)/.4*Math.PI/2));
+  const cost=(id,i,seq,prev)=>{const p=POSES[id],t=i/(n-1);let c=prev?E[prev+'>'+id]:0;
+    c+=7*Math.max(0,p.win[0]-t,t-p.win[1])+.45*Math.abs(p.int-goal(t));
+    let k=0,last=-9;for(let j=seq.length-1;j>=0;j--)if(seq[j].id===id&&seq[j].side!=='L'){k++;if(last<0)last=j}
+    if(k){c+=p.c?.5*k:3.5*k;const gap=i-last;if(gap<5)c+=(5-gap)*(p.c?.7:2)}
+    let run=0;for(let j=seq.length-1;j>=0&&POSES[seq[j].id].base===p.base;j--)run++;
+    c+=.25*Math.max(0,run-(p.base==='SI'||p.base==='ST'?3:5));if(!p.c)c+=bias[id];
+    if((p.base==='LU'||p.base==='WD')&&t>.15&&t<.68)c-=1.1;
+    return c+Math.random()*.9};
+  const bias={};for(const i of pool)bias[i]=Math.random()*1.6;
+  const layers=Array.from({length:n+1},()=>[]);layers[1].push({seq:[{id:start,u:0}],c:0});
+  const push=(st,add,c)=>{const seq=st.seq.concat(add),m=seq.length,last=add[add.length-1].id;
+    if(m>n||D[last]===undefined||m+D[last]>n)return;
+    if(m<n&&CLOSE[0]===last)return; // nghỉ sâu chỉ ở cuối
+    if(m===n&&!ends.includes(last))return;
+    if(m===n&&!end)c+=CLOSE.indexOf(last)*1.5;
+    layers[m].push({seq,c:st.c+c})};
+  const gear=end&&POSES[end].need;
+  const pick=a=>a[Math.random()*a.length|0];
+  for(let m=1;m<n;m++){
+    const per={};let beam=layers[m].sort((a,b)=>a.c-b.c).filter(s=>{const k=s.seq[m-1].id+(gear&&s.seq.some(x=>gear.includes(x.id)));return(per[k]=(per[k]||0)+1)<=3}).filter(s=>!validateTail(s.seq)).slice(0,70);
+    for(const st of beam){const cur=st.seq[m-1].id;
+      for(const b of nx[cur])push(st,[{id:b,u:m}],cost(b,m,st.seq,cur));
+      const firsts=ns[cur];for(let k=0;k<Math.min(12,firsts.length*2);k++){
+        const ch=[pick(firsts)],len=1+(Math.random()*4|0);
+        while(ch.length<len){const o=ns[ch[ch.length-1]].filter(x=>!ch.includes(x));if(!o.length)break;ch.push(pick(o))}
+        if(end&&POSES[end].s&&k<4){const f=firsts.filter(x=>E[x+'>'+end]<Infinity);if(firsts.includes(end)&&(k%2||!f.length))ch.splice(0,9,end);else if(f.length)ch.splice(0,9,pick(f),end)}
+        const a=ch[0],z=ch[ch.length-1];let mid=[];
+        if(!(ch.length===1&&direct(a))){const cs=nx[z].filter(c=>E[c+'>'+a]<Infinity&&c!==CLOSE[0]);if(!cs.length)continue;
+          const hub=cs.filter(c=>POSES[c].c);mid=[pick(hub.length?hub:cs)]}
+        let c=0,prev=cur,tmp=st.seq.slice();for(const x of ch){c+=cost(x,tmp.length,tmp,prev);tmp.push({id:x,side:'R'});prev=x}
+        for(const x of mid)c+=.5+E[z+'>'+x]+E[x+'>'+a];
+        c+=ch.length*.5+ch.slice(1).reduce((q,x,i)=>q+E[ch[i]+'>'+x],0)-(ch.length>1?ch.length*.5:0);
+        // phần bên trái phải còn nằm trong khoảng hợp lý
+        ch.forEach((x,i)=>{c+=3*Math.max(0,(m+ch.length+mid.length+i)/(n-1)-POSES[x].win[1])});
+        push(st,[...ch.map(id=>({id,side:'R',u:m})),...mid.map(id=>({id,u:m+'m'})),...ch.map(id=>({id,side:'L',u:m}))],c);
+      }}
+    layers[m]=null;
+  }
+  const fin=layers[n].filter(s=>!validate(s.seq).length).sort((a,b)=>a.c-b.c);
+  return fin.length?fin[0].seq:null;
+}
+function validateTail(seq){return validate(seq).length>0}
+function generate(o){
+  for(let k=0;k<3;k++){const s=build(o);if(s)return{seq:s}}
+  for(let n=Math.max(3,o.n-12);n<=o.n+14;n++){if(n===o.n)continue;if(n<o.n&&o.n>12)continue;const s=build({...o,n});if(s)return{seq:s,n}}
+  return null;
+}
+// ===== Chia thời gian =====
+const MOVE=5,HOLD=30; // giây vào thế, giây giữ tối đa
+function timing(seq,total){
+  const W=[0,1.25,1.1,1,.75,.6],n=seq.length;
+  const w=seq.map((s,i)=>s.id==='savas'?3.5:['chatu','knees8'].includes(s.id)?.35:W[POSES[s.id].int]*(i===n-1&&POSES[s.id].int===1?1.8:1));
+  const cap=seq.map(s=>s.id==='chatu'?15:s.id==='knees8'?20:POSES[s.id].int===5?MOVE+20:MOVE+HOLD);
+  total=Math.min(total,cap.reduce((a,b)=>a+b,0)); // không kéo dài thế để lấp giờ
+  const t=Array(n).fill(12);let left=total-12*n;
+  for(let k=0;k<30&&left>.01;k++){const o=t.map((x,i)=>x<cap[i]-.01?i:-1).filter(i=>i>=0);if(!o.length)break;const sw=o.reduce((a,i)=>a+w[i],0);let used=0;for(const i of o){const a=Math.min(left*w[i]/sw,cap[i]-t[i]);t[i]+=a;used+=a}left-=used}
+  let c=0;return t.map(x=>{const a=Math.round(c);c+=x;return Math.round(c)-a});
+}
+
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('asana-'+k));localStorage.setItem('asana-'+k,JSON.stringify(v))}catch{return null}};
+const LV=['','Nhẹ nhàng','Vừa sức','Nâng cao'],AV={w:'Cổ tay',k:'Đầu gối',b:'Lưng dưới',n:'Cổ'},BN={ST:'Đứng',WD:'Chân mở rộng',LU:'Chùng chân',AR:'Chống tay',SQ:'Ngồi xổm',KN:'Quỳ',PR:'Nằm sấp',SI:'Ngồi',SU:'Nằm ngửa',IN:'Đảo ngược'};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mmss=s=>{s=Math.max(0,Math.ceil(s));return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+const LEG={war3:'trụ chân #',war3a:'trụ chân #',ssplit:'trụ chân #',halfm:'trụ chân #',dog3:'nhấc chân #',plankl:'nhấc chân #',pigeon:'chân # trước',pigeonz:'chân # trước',pigeonk:'chân # trước',skan:'gập chân #',godside:'bên #'},
+ sd=s=>s.side?(LEG[s.id]||(['LU','WD'].includes(POSES[s.id].base)?'chân # trước':'bên #')).replace('#',s.side==='R'?'phải':'trái'):'',nm=s=>POSES[s.id].vi;
+let o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:'',...store('form')||{}};
+if(!POSES[o.start])o.start='mount';if(o.end&&!POSES[o.end])o.end=null;
+let seq=[],T=[],F=[],title='',lf='',note='';
+const bounds=()=>{const t=o.min*60;return[Math.max(5,Math.ceil(t/33)),Math.min(120,Math.floor(t/15))]};
+const chips=(el,list,on,fn)=>{el.innerHTML=list.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);form()}}};
+function form(){
+  const[lo,hi]=bounds();o.n=Math.min(hi,Math.max(lo,o.n));store('form',o);
+  $('bs').innerHTML=thumb(o.start)+esc(POSES[o.start].vi);$('be').innerHTML=o.end?thumb(o.end,POSES[o.end].s?'L':'')+esc(POSES[o.end].vi):'<i>?</i>Để app tự chọn';
+  chips($('mins'),[5,10,15,20,30,45,60].map(m=>[m,m]),v=>v===o.min,v=>{o.min=+v;o.n=o.min*2});$('tl').textContent=o.min+' phút';
+  chips($('lv'),[1,2,3].map(i=>[i,LV[i]]),v=>v===o.lvl,v=>o.lvl=+v);
+  chips($('ax'),Object.entries(AV),v=>o.avoid.includes(v),v=>o.avoid=o.avoid.includes(v)?o.avoid.replace(v,''):o.avoid+v);
+  $('cnt').min=lo;$('cnt').max=hi;$('cnt').value=o.n;$('cl').textContent=o.n+' tư thế';$('av').textContent='khoảng '+Math.round(o.min*60/o.n)+' giây mỗi thế';
+}
+$('cnt').oninput=e=>{o.n=+e.target.value;form()};
+function setFlow(s,total,t,nt=''){seq=s;T=timing(s,total);title=t;note=nt;draw()}
+function make(){
+  const r=generate(o);let nt='';
+  if(!r){note='Chưa tìm được chuỗi an toàn nối hai tư thế này với lựa chọn hiện tại. Hãy bỏ bớt vùng cần tránh, tăng mức độ, hoặc đổi thế đầu hay thế cuối. Flow cũ được giữ nguyên.';draw();return false}
+  let tot=o.min*60;if(r.n){nt=`Cần ${r.n} tư thế thay vì ${o.n} để đi từ thế đầu đến thế cuối mà cơ thể kịp chuẩn bị.`;if(r.n*12>tot){tot=r.n*15;nt+=` Thời gian được nới thành ${Math.ceil(tot/60)} phút.`}}
+  const z=POSES[r.seq.at(-1).id];if(z.int>=3)nt+=` Flow kết thúc ở một thế mạnh. Sau khi xong, hãy nằm nghỉ Savasana vài phút.`;
+  setFlow(r.seq,tot,'',nt.trim());return true;
+}
+function draw(){
+  F=faces(seq);
+  const tot=T.reduce((a,b)=>a+b,0),n=seq.length;$('ft').textContent=(title?title+': ':'Flow ')+Math.round(tot/60)+' phút, '+n+' tư thế';
+  const two=new Set(seq.filter(s=>s.side).map(s=>s.id)).size;
+  $('fs').textContent=`Từ ${nm(seq[0])} đến ${nm(seq[n-1])}.${two?` ${two} thế được tập đủ hai bên.`:''} Mỗi thế có 5 giây để vào, rồi giữ tối đa 30 giây, 5 giây cuối có đếm ngược. Tập theo hình như soi gương: hình nghiêng hay nhấc chân về phía nào thì bạn làm về phía đó. Khi nhãn ghi chân phải hay chân trái thì làm theo nhãn. Bấm vào một thế để xem hoặc đổi.`;
+  $('note').hidden=!note;$('note').textContent=note;$('te').textContent=mmss(tot);
+  $('arc').innerHTML=seq.map((s,i)=>`<button data-i="${i}" style="flex-grow:${T[i]};height:${POSES[s.id].int*20}%" title="${esc(nm(s)+' '+sd(s))}, ${mmss(T[i])}" aria-label="${i+1}. ${esc(nm(s)+' '+sd(s))}"></button>`).join('');
+  const cut=n<8?[['Cả chuỗi','',0,n]]:[['Khởi động','Làm ấm khớp',0,.2],['Dựng sức','Chân, hông, trục thân',.2,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]].map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
+  $('phs').innerHTML=cut.map(([a,b,x,y])=>`<div class="ph"><div><h3>${title&&n>=8?'Thế '+(x+1)+' đến '+y:a}</h3><span>${title||!b?'':b+'<br>'}${mmss(T.slice(x,y).reduce((p,q)=>p+q,0))}</span></div><div class="cards">${seq.slice(x,y).map((s,k)=>card(s.id,s.side,x+k)).join('')}</div></div>`).join('');
+}
+const card=(id,side,i)=>{const p=POSES[id];return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${mmss(T[i])}</span></span>`}${thumb(id,side,i===undefined?1:F[i])}<b>${esc(p.vi)}</b><small>${i===undefined?esc(p.sk):side?sd({id,side}):esc(p.sk)}</small></button>`};
+const clickI=e=>{const b=e.target.closest('[data-i]');if(b)detail(seq[+b.dataset.i].id,+b.dataset.i)};$('phs').onclick=clickI;$('arc').onclick=clickI;
+// ---- Hộp thoại
+const D=$('dlg'),open=(h,b)=>{$('dh').textContent=h;$('db').innerHTML=b;if(!D.open)D.showModal();D.scrollTop=0};$('dx').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};
+function group(i){const s=seq[i];if(!s.side)return[i];const r=[];// cặp trái/phải tương ứng
+  const same=seq.map((x,j)=>x.id===s.id?j:-1).filter(j=>j>=0),k=same.filter(j=>seq[j].side===s.side).indexOf(i),ot=same.filter(j=>seq[j].side!==s.side)[k];r.push(i);if(ot!==undefined)r.push(ot);return r}
+function swaps(i){const g=group(i),p=POSES[seq[i].id];
+  return ids.filter(id=>{const q=POSES[id];if(id===p.id||!!q.s!==!!p.s||q.lvl>Math.max(o.lvl,p.lvl)||[...o.avoid].some(c=>q.av.includes(c))||id==='savas'&&i<seq.length-1)return false;
+    return!validate(seq.map((s,j)=>g.includes(j)?{...s,id}:s)).length})}
+const guide=(id,side)=>{if(!STEPS[id])return'';const sd1=side||'R',b=view(id,sd1),z=LENS[id];
+  return`<h3 style="margin:22px 0 12px">Từng bước, ${sd({id,side:sd1})}</h3><ol class="st">${steps({},b).map((x,k,A)=>{const g=()=>drawn(x.v.v,x.v.f,0),cr=x.lens&&(z.back||k<A.length-1);
+    return`<li><svg viewBox="${cr?z.crop:x.lens?z.full:z.wide}" style="height:120px">${cr&&z.back?fromBack(g):g()}</svg>${k+1}. ${x.t}</li>`}).join('')}</ol><p class="sub">${z.note}</p>`};
+function detail(id,i){
+  const p=POSES[id],side=i===undefined?'':seq[i].side,sw=i===undefined?[]:swaps(i);
+  open(p.vi,`<div class="de">${thumb(id,side,i===undefined?undefined:F[i])}<div><h3>${esc(p.sk)}</h3><p>${esc(p.cue)}</p><p>${BN[p.base]}, ${LV[p.lvl].toLowerCase()}${p.s?', tập đủ hai bên':''}.</p>${p.av?`<p><b>Cẩn thận nếu đau:</b> ${[...p.av].map(c=>AV[c].toLowerCase()).join(', ')}.</p>`:''}${p.need?`<p><b>Cần làm ấm trước bằng:</b> ${p.need.slice(0,4).map(x=>esc(POSES[x].vi)).join(', ')}.</p>`:''}<div class="acts">${i===undefined?(starts().includes(id)?`<button class="line" data-as="start" data-id="${id}">Dùng làm thế đầu</button>`:'')+`<button class="line" data-as="end" data-id="${id}">Dùng làm thế cuối</button>`:''}</div></div></div>${guide(id,side)}${i===undefined?'':sw.length?`<h3 style="margin:22px 0 12px">Đổi sang thế khác vẫn nối mượt</h3><div class="cards">${sw.map(x=>`<button class="card" data-sw="${x}" data-at="${i}">${thumb(x,side,F[i])}<b>${esc(POSES[x].vi)}</b></button>`).join('')}</div>`:'<p class="sub" style="margin-top:18px">Không có thế nào khác thay vào đây mà vẫn giữ chuỗi an toàn.</p>'}`)}
+let pk='';
+function picker(which){pk=which;const l=which==='start'?starts():ids;
+  open(which==='start'?'Chọn tư thế đầu':'Chọn tư thế cuối',(which==='start'?'<p class="sub" style="margin:0 0 14px">Chỉ gồm các thế nhẹ, an toàn khi cơ thể chưa ấm.</p>':'<button class="line" data-none="1" style="margin-bottom:14px">Để app tự chọn</button>')+`<div class="cards">${l.map(id=>card(id)).join('')}</div>`)}
+$('bs').onclick=()=>picker('start');$('be').onclick=()=>picker('end');D.addEventListener('close',()=>pk='');
+const setP=(w,id)=>{o[w]=id;if(id&&POSES[id].lvl>o.lvl)o.lvl=POSES[id].lvl;form();D.close()};
+$('db').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.none)setP('end',null);else if(d.as){setP(d.as,d.id);$('make').scrollIntoView()}else if(d.sw){const g=group(+d.at);seq=seq.map((s,j)=>g.includes(j)?{...s,id:d.sw}:s);T=timing(seq,T.reduce((a,b)=>a+b,0));draw();D.close()}else if(pk&&d.id)setP(pk,d.id)};
+$('form').onsubmit=e=>{e.preventDefault();make();$('flow').scrollIntoView({behavior:calm?'auto':'smooth'})};$('again').onclick=()=>make();
+// ---- Flow có sẵn và đã lưu
+const parse=t=>t.split(' ').map(x=>{const[id,side]=x.split('.');return side?{id,side}:{id}}),ser=s=>s.map(x=>x.id+(x.side?'.'+x.side:'')).join(' ');
+const fcard=(f,i,k)=>{const s=parse(f[3]),m=[0,.25,.5,.72,1].map(t=>s[Math.round(t*(s.length-1))]);return`<div><button class="o" data-k="${k}" data-f="${i}"><b>${esc(f[0])}</b><span>${esc(f[1])}. ${Math.round(timing(s,f[2]*60).reduce((a,b)=>a+b,0)/60)} phút, ${s.length} tư thế</span><span class="strip">${m.map(x=>thumb(x.id,x.side)).join('')}</span></button>${k?`<button data-del="${i}" aria-label="Xoá ${esc(f[0])}">Xoá</button>`:''}</div>`};
+let saved=(store('saved')||[]).filter(f=>Array.isArray(f)&&parse(String(f[3])).every(s=>POSES[s.id]));
+const list=()=>{$('fl').innerHTML=FLOWS.map((f,i)=>fcard(f,i,'')).join('');$('sl').innerHTML=saved.map((f,i)=>fcard(f,i,'s')).join('');$('sv').hidden=!saved.length};
+$('flows').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.del){saved.splice(+d.del,1);store('saved',saved);list();return}
+  const f=(d.k?saved:FLOWS)[+d.f];setFlow(parse(f[3]),f[2]*60,f[0]);$('flow').scrollIntoView({behavior:calm?'auto':'smooth'})};
+$('save').onclick=()=>{const t=T.reduce((a,b)=>a+b,0),d=new Date();saved.unshift([title||`${nm(seq[0])} đến ${nm(seq.at(-1))}`,`Lưu ${d.getDate()}/${d.getMonth()+1}`,Math.round(t/60),ser(seq)]);store('saved',saved);list();$('save').textContent='Đã lưu';setTimeout(()=>$('save').textContent='Lưu flow',1600)};
+// ---- Thư viện
+const nor=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const libr=()=>{const q=nor($('q').value.trim()),l=ids.filter(i=>(!lf||POSES[i].base===lf)&&(!q||nor(POSES[i].vi+' '+POSES[i].sk).includes(q)));$('lg').innerHTML=l.map(i=>card(i)).join('')||'<p>Không có tư thế nào khớp. Thử từ khoá ngắn hơn.</p>';
+  $('lf').innerHTML=[['','Tất cả'],...Object.entries(BN)].map(([k,v])=>`<button data-b="${k}" aria-pressed="${k===lf}">${v}</button>`).join('')};
+$('lh').textContent=ids.length+' tư thế và biến thể';$('q').oninput=libr;$('lf').onclick=e=>{const b=e.target.closest('button');if(b){lf=b.dataset.b;libr()}};$('lg').onclick=e=>{const b=e.target.closest('[data-id]');if(b)detail(b.dataset.id)};
+// ---- Nhân vật ở đầu trang
+const V=i=>view(seq[i].id,seq[i].side,F[i]);
+$('hg').innerHTML=figure(vec('tree')).svg;
+// ---- Trình phát
+let P=null,voice=store('voice')!==false,ac=null,wl=null;
+const viV=()=>window.speechSynthesis?.getVoices().find(v=>/^vi/i.test(v.lang));
+const spoken=t=>t.replace(/(?<!\p{L})(III|II|I)(?!\p{L})/gu,m=>m.length);// số La Mã đọc thành số thường
+// Giọng Linh của Apple đọc sai riêng chữ "bé"; thêm một dấu sắc ẩn (U+0301) thì đọc đúng
+const fixBe=(t,v)=>/linh/i.test(v.name)?t.replace(/(?<!\p{L})([Bb]é)(?!\p{L})/gu,'$1\u0301'):t;
+const say=t=>{try{const v=viV();if(!voice||!v)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(fixBe(spoken(t),v));u.voice=v;u.lang='vi-VN';u.rate=.95;speechSynthesis.speak(u)}catch{}};
+const bell=(f,v=.16)=>{if(!voice||!ac)return;const t=ac.currentTime;for(const[m,g]of[[1,1],[2.76,.3]]){const x=ac.createOscillator(),y=ac.createGain();x.frequency.value=f*m;y.gain.setValueAtTime(v*g,t);y.gain.exponentialRampToValueAtTime(.0001,t+1.6);x.connect(y).connect(ac.destination);x.start(t);x.stop(t+1.7)}};
+const sndL=()=>$('snd').textContent=voice?(window.speechSynthesis&&viV()?'Tắt tiếng':'Tắt chuông'):'Bật tiếng';
+$('snd').onclick=()=>{voice=!voice;store('voice',voice);if(!voice)window.speechSynthesis?.cancel();sndL()};
+function play(fast){
+  try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}
+  try{navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{})}catch{}
+  const d=fast?seq.map(()=>8):T.slice();P={fast,mv:fast?3:MOVE,d,i:-1,t:0,run:true,ph:''};// i=-1: chuẩn bị
+  $('seg').style.gap=d.length>40?'1px':'';$('seg').innerHTML=d.map(x=>`<i style="flex:${x}"></i>`).join('');$('play').hidden=false;document.body.style.overflow='hidden';sndL();$('cp').textContent='Tạm dừng';$('cp').focus();show();tick(0);
+}
+function quit(){P=null;$('play').hidden=true;document.body.style.overflow='';window.speechSynthesis?.cancel();try{wl?.release()}catch{}wl=null;$('start').focus()}
+const label=s=>nm(s)+(s.side?', '+sd(s):'');
+function show(){const i=P.i,n=seq.length,s=seq[Math.max(0,Math.min(i,n-1))],x=seq[i+1];P.ph='';
+  if(i>=n){$('lens').setAttribute('visibility','hidden');$('pt').textContent='Hoàn thành';$('pq').textContent='Nằm yên thêm vài hơi thở trước khi đứng dậy.';$('pn').textContent=`Đã xong ${n} tư thế`;$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML='';$('cp').textContent='Tập lại';P.run=false;bell(396,.22);say('Hoàn thành. Cảm ơn bạn đã tập.');$('pg').innerHTML=between(0,V(n-1),1);return}
+  $('pt').textContent=label(s);$('pq').textContent=POSES[s.id].cue;$('pn').textContent=i<0?'Chuẩn bị':`Thế ${i+1} trên ${n}`;
+  $('pnx').innerHTML=i<0?'':x?`${thumb(x.id,x.side,F[i+1])}<span>Tiếp theo<br><b>${esc(label(x))}</b></span>`:'<span>Đây là thế cuối</span>';
+  if(i<0)say('Chuẩn bị. '+label(s));else{bell(528);if(!lessons(i))say(label(s)+'. '+(P.fast?'':POSES[s.id].cue))}}
+const lessons=i=>i>0&&!P.fast&&!calm?steps(V(i-1),V(i)):null;
+function tick(dt){
+  const n=seq.length;if(P.i>=n)return;if(P.run)P.t+=dt;const len=P.i<0?5:P.d[P.i];
+  if(P.t>=len){P.t-=len;P.i++;show();if(P.i>=n){[...$('seg').children].forEach(e=>e.style.setProperty('--p','100%'));return}}
+  const i=P.i,t=P.t,D=i<0?5:P.d[i],left=D-t,s=seq[Math.max(0,i)],up=i>0&&upKey(V(i-1),V(i)),ls=lessons(i),mv=i>0?(ls?Math.min(ls.length*3.2,D-8):up&&!P.fast?7:P.mv):0;
+  const k=mv&&!calm?Math.min(1,t/mv):1,ts=ls&&k<1?teach(V(i-1),ls,k):null,ph=i<0?'Vào vị trí':t<mv?(ts?ls[ts.i].t:up?(k<.6?'Vươn cao, kéo dài hai sườn':UP2[s.id]?'Nghiêng sang bên':'Vào thế'):'Vào thế'):left<=5?'Giữ yên':'';
+  const br=(t-mv)%8,tx=ph||(br<4?'Hít vào':'Thở ra');
+  if(tx!==P.ph){P.ph=tx;$('ps').textContent=tx;if(ts)say((ts.i?'':label(s)+'. ')+tx);if(tx==='Giữ yên'){bell(660,.08);if(!P.fast)say('Giữ')}}
+  $('pc').textContent=i<0||left<=5?Math.ceil(left):mmss(left);
+  const sv=ts?ts.svg:k<1?move(V(i-1),V(i),k):between(0,V(Math.max(0,i)),1),ln=!!STEPS[s.id]&&i>=0&&(ts?ls[ts.i].lens:k>=1);
+  $('pg').innerHTML=sv;$('lens').setAttribute('visibility',ln?'visible':'hidden');
+  if(ln){const z=LENS[s.id];$('lg2').setAttribute('transform',`scale(1.68) translate(0 ${z.y})`);$('lt').textContent=z.label||'';$('lg2').innerHTML=z.back?fromBack(()=>ts?teach(V(i-1),ls,k).svg:between(0,V(i),1)):sv}
+  $('psun').setAttribute('r',calm||ph?100:100+7*Math.sin((br<4?br/4:2-br/4)*Math.PI/2));
+  [...$('seg').children].forEach((e,j)=>e.style.setProperty('--p',j<i?'100%':j===i?t/D*100+'%':'0%'));
+}
+const jump=d=>{if(!P)return;P.i=Math.max(0,Math.min(seq.length,P.i+d));P.t=0;if(P.i<seq.length&&!P.run&&$('cp').textContent==='Tập lại'){P.run=true;$('cp').textContent='Tạm dừng'}show();tick(0)};
+const toggle=()=>{if(P.i>=seq.length){P.i=-1;P.t=0;P.run=true;$('cp').textContent='Tạm dừng';show();return}P.run=!P.run;$('cp').textContent=P.run?'Tạm dừng':'Tiếp tục';if(!P.run)window.speechSynthesis?.cancel()};
+$('start').onclick=()=>play(false);$('quick').onclick=()=>play(true);$('px').onclick=quit;$('cp').onclick=toggle;$('cb').onclick=()=>jump(-1);$('cn').onclick=()=>jump(1);
+addEventListener('keydown',e=>{if(!P)return;if(e.key==='Escape')quit();else if(e.key==='ArrowRight')jump(1);else if(e.key==='ArrowLeft')jump(-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(e.key==='Tab'){const f=[...$('play').querySelectorAll('button')],a=f.indexOf(document.activeElement);e.preventDefault();f[(a+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+let last=performance.now();
+const loop=t=>{const dt=Math.min(1,(t-last)/1000);last=t;if(P)tick(dt);requestAnimationFrame(loop)};
+form();list();libr();if(!make()){o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:''};note='';form();make()}requestAnimationFrame(loop);
+}
+</script></body></html>
