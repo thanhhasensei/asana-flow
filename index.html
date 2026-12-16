@@ -446,7 +446,16 @@ function move(a,b,t){
 const SHORT=new Set([4,5,6,9,10,11,16,21]);
 const rel=v=>near(v[2]-v[1],0); // góc cổ so với lưng trên
 // Cổ luôn đi theo lưng: nội suy góc gập cổ chứ không nội suy hướng đầu, nếu không đầu có thể quay ngược ra sau
-const mix=(a,b,t)=>a.map((x,i)=>i===2?x+(b[1]-a[1]+rel(b)-rel(a))*t:x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
+// Hai tay giơ thẳng sát tai (theo trục lưng), nhìn ngang
+const over=v=>!v[25]&&Math.abs(v[24])<.5&&[4,5,9,10].every(i=>Math.abs(near(v[i]-v[1],0))<25);
+// Giơ tay rồi gập người hoặc ngược lại: tay thẳng, áp mang tai, đi cùng lưng; chỉ rời ra ở đoạn cuối để chạm đích
+const mix=(a,b,t)=>{const v=mix0(a,b,t),A=over(a),B=over(b);
+  if((A||B)&&!a[25]&&!b[25]&&Math.abs(a[24])<.5&&Math.abs(b[24])<.5&&Math.abs(b[1]-a[1])>50){
+    const g=A&&B?t:A?smooth(.68,1,t):1-smooth(.68,1,1-t);
+    for(const i of[4,5,6,9,10,11]){const p=near(a[i]-a[1],0),q=near(b[i]-b[1],0);v[i]=v[1]+p+(q-p)*g}
+    for(const i of[7,8,12,13])v[i]=a[i]+(b[i]-a[i])*g}
+  return v};
+const mix0=(a,b,t)=>a.map((x,i)=>i===2?x+(b[1]-a[1]+rel(b)-rel(a))*t:x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
 const turnFoot=v=>[Math.max(v[31]||0,-(v[32]||0)),Math.max(v[31]||0,v[32]||0)]; // bàn chân xoay khỏi mặt bên: chân gần, chân xa
 function joints(v){
   const[a,b,n,ts]=v,w=v[24],J={};
