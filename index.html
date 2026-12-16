@@ -95,7 +95,7 @@ footer{font-size:14px;color:var(--soft);padding-bottom:36px}
 // Hình: góc tuyệt đối (0 = phải, 90 = lên). ['@',x,y,bàn,gập] = đặt bàn tay/cổ chân tại toạ độ, so với hông.
 // Tùy chọn: s = có hai bên, av = vùng cần tránh (w cổ tay, k gối, b lưng, n cổ), c = thế nối được lặp
 const POSES={},P=(id,vi,sk,base,lvl,int,ext,win,cue,f,o={})=>{POSES[id]={id,vi,sk,base,lvl,int,ext,win,cue,f,av:'',...o}};
-const ST=[-90,-90,0],UP=[90,90],FL=[-90,-180,-180],HEEL=[-18,-180,-180],LAY=[-180,-180,-180],SITL=[0,0,85];
+const ST=[-90,-90,0],UP=[90,90],FL=[-90,-180,-180],HEEL=[-18,-180,-180],LAY=[-178,-175,-179],SITL=[0,0,85];
 // ---- Đứng
 P('mount','Trái núi','Tadasana','ST',1,1,0,[0,.6],'Đứng hai chân song song, kéo đỉnh đầu lên cao, thả lỏng vai.',{y:83,t:[90,90,90],aN:[-78,-84],lN:[-89,-90,-30],w:.8},{c:1});
 P('prayer','Trái núi chắp tay','Pranamasana','ST',1,1,0,[0,.6],'Chắp hai tay trước ngực, hít thở đều và lắng lại.',{y:83,t:[90,90,90],aN:[-66,152,91,1,.78],lN:[-89,-90,-30],w:.8},{c:1});
@@ -155,7 +155,7 @@ P('plank','Tấm ván','Phalakasana','AR',1,3,0,[.15,.68],'Duỗi thẳng tay, �
 P('plankl','Tấm ván nhấc chân','Eka Pada Phalakasana','AR',2,4,0,[.28,.68],'Nhấc một chân ngang hông, không để lưng võng.',{y:36,t:[16,17,12],aN:['@',40,3],lF:TOE,lN:[-186,-186,-110]},{s:1,av:'w',pre:['plank']});
 P('chatu','Chống đẩy thấp','Chaturanga Dandasana','AR',2,4,0,[.2,.68],'Khuỷu tay ép sát sườn, hạ thân đến khi vai ngang khuỷu.',{y:24,t:[3,2,6],aN:[-174,-92,0],lN:TOE},{c:1,av:'w',pre:['plank','half'],nxt:['updog','cobra','prone']});
 P('knees8','Tám điểm chạm sàn','Ashtanga Namaskara','AR',1,2,1,[.15,.65],'Hai bàn tay cạnh ngực, khuỷu ép sát sườn. Hạ gối, ngực và cằm chạm sàn, hông vẫn cao.',{y:38,t:[-52,-33,18],aN:[-229,-101,0,1,.9],lN:[-127,-197,-75]},{av:'wn',pre:['plank','table'],nxt:['cobra','sphinx','prone']});
-P('updog','Chó ngửa mặt','Urdhva Mukha Svanasana','AR',2,3,2,[.2,.7],'Đẩy thẳng tay, nhấc đùi khỏi sàn, vai hạ xa tai.',{y:15,t:[32,66,84],aN:['@',36,3],lN:[-177,-186,-180]},{c:1,av:'wb',pre:['chatu','plank','cobra'],nxt:['dog','child']});
+P('updog','Chó ngửa mặt','Urdhva Mukha Svanasana','AR',2,3,2,[.2,.7],'Ép mu bàn chân xuống sàn, duỗi thẳng tay, nhấc hông và đùi. Hạ vai xa tai, đẩy ngực ra trước, rướn dài cổ.',{y:20,t:[25,61,86],bow:-.22,aN:[-96,-91,0],lN:[-169,-171,-178]},{c:1,av:'wb',pre:['chatu','plank','cobra'],nxt:['dog','child']});
 P('fplank','Tấm ván cẳng tay','Phalakasana II','AR',2,4,0,[.28,.68],'Khuỷu dưới vai, đẩy gót ra sau, bụng siết chắc.',{y:25,t:[4,4,4],aN:[-90,0],lN:TOE});
 P('dolph','Cá heo','Ardha Pincha Mayurasana','AR',2,3,-1,[.3,.7],'Cẳng tay song song, đẩy vai khỏi tai, nâng hông.',{y:66,t:[-48,-50,-62],aN:[-88,0],lN:['@',-46,6,-12]});
 P('sidepk','Tấm ván nghiêng hạ gối','Vasisthasana (hạ gối)','AR',1,3,0,[.2,.68],'Hạ gối dưới làm trụ, mở ngực, vươn tay trên.',{y:34,t:[26,29,29],aN:['@',50,3,0],aF:[90,90],lN:[-136,-180,-180],lF:[-160,-160,-166],w:1},{s:1,av:'w',pre:['plank','table','dog'],nxt:['plank','table','dog','child']});
@@ -426,7 +426,7 @@ const SHORT=new Set([2,4,5,6,9,10,11,16,21]);
 const mix=(a,b,t)=>a.map((x,i)=>x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
 function joints(v){
   const[a,b,n,ts]=v,w=v[24],J={};
-  J.m=[ts*L.l*cs(a),ts*L.l*sn(a)];J.s=[J.m[0]+ts*L.th*cs(b),J.m[1]+ts*L.th*sn(b)];const nk=L.nk*Math.cos(Math.PI*v[27]);J.hd=[J.s[0]+nk*cs(n),J.s[1]+nk*sn(n)];
+  J.m=[ts*L.l*cs(a),ts*L.l*sn(a)];J.s=[J.m[0]+ts*L.th*cs(b),J.m[1]+ts*L.th*sn(b)];const nk=L.nk*(v[27]<0?1-v[27]:Math.cos(Math.PI*v[27]));J.hd=[J.s[0]+nk*cs(n),J.s[1]+nk*sn(n)];
   const o=[11*w*cs(b-90),11*w*sn(b-90)];
   const ch=(r,x,l1,l2,l3)=>{const p=[r[0]+l1*x[3]*cs(x[0]),r[1]+l1*x[3]*sn(x[0])],q=[p[0]+l2*x[4]*cs(x[1]),p[1]+l2*x[4]*sn(x[1])];return[r,p,q,[q[0]+l3*cs(x[2]),q[1]+l3*sn(x[2])]]};
   J.aN=ch([J.s[0]+o[0],J.s[1]+o[1]],v.slice(4,9),L.ua,L.fa,L.h);J.aF=ch([J.s[0]-o[0],J.s[1]-o[1]],v.slice(9,14),L.ua,L.fa,L.h);
