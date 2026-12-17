@@ -152,6 +152,7 @@ P('revtri','Tam giác vặn','Parivrtta Trikonasana','WD',3,4,-1,[.4,.7],'Giữ 
 P('halfm','Bán nguyệt','Ardha Chandrasana','WD',2,4,0,[.38,.7],'Trụ một chân, chồng hai hông lên nhau, mở ngực.',{y:83,t:[-22,-28,-20],aN:['@',47,5.5,-84],aF:[84,84],lN:[-90,-90,0],lF:[-182,-182,-95],w:.8,hip:-95},{s:1,pre:['tri','sidea','w2'],nxt:['tri','w2','sidea','star','half','halfmb']});
 P('halfmb','Bán nguyệt nắm chân','Ardha Chandra Chapasana','WD',3,4,1,[.42,.7],'Từ thế bán nguyệt, gập gối chân trên, tay trên với ra sau nắm bàn chân. Đẩy bàn chân vào tay để mở ngực, chân trụ và tay dưới vẫn vững.',{y:83,t:[-24,-29,-18],ts:.95,aN:['@',44,5.5,-84],aF:['@',9,98,158,1],lN:[-90,-90,0],lF:[-189,-352,-350],w:.8,hip:-95},{s:1,av:'b',pre:['halfm'],nxt:['halfm','tri','w2','star','half']});
 P('star','Ngôi sao','Utthita Tadasana','WD',1,2,0,[.12,.65],'Dang rộng tay chân, vươn ra đủ năm hướng.',{y:73,t:[90,90,90],aN:[14,14],lN:TR,w:1},{c:1});
+P('wraise','Dang chân vươn tay','Utthita Tadasana Urdhva Hastasana','WD',1,2,1,[.05,.65],'Giữ hai chân dang rộng, hít vào đưa hai tay thẳng lên cao, áp sát mang tai, kéo dài hai bên sườn.',{y:73,t:[91,93,93],aN:[86,88],lN:TR,w:1},{c:1});
 P('goddess','Nữ thần','Utkata Konasana','WD',1,3,0,[.2,.65],'Gối mở theo hướng ngón chân, hạ hông, giữ thân thẳng.',{y:48,t:[90,90,90],aN:[2,88],lN:['@',46,5,-20],w:1});
 P('godside','Nữ thần nghiêng','Utkata Konasana (biến thể)','WD',2,3,0,[.25,.65],'Từ thế nữ thần, cẳng tay tựa đùi và vươn tay kia qua đầu.',{y:48,t:[70,48,44],aN:[-74,-140,-140],aF:[60,42],lN:['@',46,5,-20],lF:['@',-46,5,-160,-1],w:1},{s:1,pre:['goddess'],nxt:['goddess','star','wfold']});
 P('wfold','Gập người chân rộng','Prasarita Padottanasana','WD',1,2,-2,[.25,.7],'Gập từ hông, hai tay nắm cổ chân hoặc bàn chân, thả đỉnh đầu về phía sàn.',{y:72,t:[90,90,90],ts:-.74,bow:1,aN:[-33,-52,-24,.78,.77],lN:['@',46,5,-20],w:1});
@@ -258,7 +259,7 @@ P('hand','Trồng chuối bằng tay','Adho Mukha Vrksasana','IN',3,5,0,[.48,.75
 // Các cửa nối giữa hai nhóm: [nhóm đi, nhóm đến, từ, đến, giá]
 const G=[
 ['ST','LU','fold half mount raise chair prayer war3 ragdoll','runner lowl hil w1 pyr lungetw',1],
-['ST','WD','mount prayer raise','star goddess w2 tri wfold sidea',1.2],
+['ST','WD','mount prayer raise','star wraise goddess w2 tri wfold sidea',1.2],
 ['ST','AR','fold half ragdoll','plank dog chatu',.8],
 ['ST','SQ','fold mount chair ragdoll half prayer','mala',1],
 ['LU','WD','hil hilb w1 w1b pyr humble','w2 tri sidea revtri revw',.8],
@@ -266,7 +267,7 @@ const G=[
 ['LU','ST','hil w1 runner pyr hiltw humble','war3 ssplit fold mount half war3a',1],
 ['LU','KN','lowl lowltw halfsp lizard splits lowls quad','table child',1],
 ['WD','LU','w2 revw sidea tri revtri','w1 hil runner pyr humble',.8],
-['WD','ST','star goddess wfold wfoldt tri w2 sidea revw revtri','mount prayer raise',1],
+['WD','ST','star wraise goddess wfold wfoldt tri w2 sidea revw revtri','mount prayer raise',1],
 ['WD','AR','w2 revw sidea tri skan halfm wfold wfoldt','plank dog',1],
 ['WD','ST','halfm halfmb','half',1],
 ['WD','SQ','goddess wfold wfoldt skan','mala',.8],
@@ -357,7 +358,7 @@ function faces(seq){
     for(let j=i;seq[j]&&seq[j].side===s.side;j++){const t=turns(seq[j]);if(t)return t}return 0};
   return seq.map((s,i)=>want(i)||(s.side?0:want(i+1))||1)}
 // Chỗ đặt hông để tay, gối hoặc bàn chân đang chạm sàn gần như không trượt giữa các thế nối nhau
-const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={half:-14,war3:-10,crow:14,crow1:14,bcrow:14,knees8:40,plank:32,plankl:32,climb:32,kte:24,ktx:24,dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,goddess:0,wfold:0,wfoldt:0,halfmb:0,dog3h:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
+const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={half:-14,war3:-10,crow:14,crow1:14,bcrow:14,knees8:40,plank:32,plankl:32,climb:32,kte:24,ktx:24,dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,wraise:0,goddess:0,wfold:0,wfoldt:0,halfmb:0,dog3h:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
 const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala',sidep:'plank',sideph:'plank',sidestar:'plank',sidepb:'plank',climb:'plank',crow1:'crow',sidepk:'table',camelh:'hero',padang:'mount',compass:'badd',janut:'badd',wfoldt:'wfold'}; // đổi bên phải đi qua thế này
 const pxOf=id=>PXI[id]??PX[POSES[id].base]??0;
 function view(id,side,f){
@@ -644,13 +645,13 @@ function thumb(id,side,f){
 const ids=Object.keys(POSES),GATE={};
 for(const[a,b,f,t,c]of G)for(const x of f.split(' '))for(const y of t.split(' ')){if(POSES[x].base!==a||POSES[y].base!==b)throw Error('cửa sai '+x+'>'+y);GATE[x+'>'+y]=Math.min(GATE[x+'>'+y]??9,c)}
 // Nhóm nhỏ trong cùng một nền: đổi nhóm phải đi qua thế trung gian
-const SG={};'mount prayer raise sideb backb|fold half ragdoll padah ssplit|chair chairtw|kneeup tree treeo padang bop eagle war3 war3a dancer|table cow cat birdd thread puppy child childb|hero herou herotw camelh camel gate|sukha sukhap sukhau sukhas sukhat sukhaf gomu lotus|badd|staff staffu pasch janu marich cradle heron boath boat boatf rtable rplank|strad strads janut ubhaya compass|star wfold wfoldt goddess godside|w2 revw sidea tri revtri halfm halfmb skan'.split('|').forEach((g,i)=>g.split(' ').forEach(x=>SG[x]=i));
+const SG={};'mount prayer raise sideb backb|fold half ragdoll padah ssplit|chair chairtw|kneeup tree treeo padang bop eagle war3 war3a dancer|table cow cat birdd thread puppy child childb|hero herou herotw camelh camel gate|sukha sukhap sukhau sukhas sukhat sukhaf gomu lotus|badd|staff staffu pasch janu marich cradle heron boath boat boatf rtable rplank|strad strads janut ubhaya compass|star wraise wfold wfoldt goddess godside|w2 revw sidea tri revtri halfm halfmb skan'.split('|').forEach((g,i)=>g.split(' ').forEach(x=>SG[x]=i));
 const LINK=new Set();for(const[a,b]of[
 ['mount raise prayer','fold'],['half fold','mount raise'],['ragdoll','mount'],['mount raise prayer','chair'],['chair','mount raise fold'],['fold half','chair'],['chairtw','fold half'],
 ['mount prayer','kneeup tree eagle war3'],['chair','eagle kneeup'],['kneeup tree treeo eagle war3 war3a dancer','mount prayer'],['eagle kneeup','chair'],['war3','fold half ssplit'],
 ['child childb table','hero herou gate'],['hero herou herotw','child childb table'],['gate','table child hero'],
 ['sukha sukhap sukhau sukhaf','badd staff strad'],['badd','sukha sukhap staff strad'],['staff staffu pasch boath boat','sukha badd strad'],['strad','staff sukha badd'],
-['star','w2 tri sidea'],['wfold goddess','w2 tri skan'],['w2 tri sidea revw revtri skan','star wfold goddess']])
+['star wraise','w2 tri sidea'],['wfold goddess','w2 tri skan'],['w2 tri sidea revw revtri skan','star wraise wfold goddess']])
   for(const x of a.split(' '))for(const y of b.split(' '))LINK.add(x+'>'+y);
 // Cùng một bên phải giữ cùng chân trụ: nhóm trụ chân trước không nối thẳng với nhóm trụ chân kia
 const FRONT=new Set(['war3','war3a','ssplit']),BACK=new Set(['kneeup','tree','treeo','padang','bop','eagle','dancer']);
@@ -676,7 +677,9 @@ function validate(seq){
     run=p.int>=4?run+1:0;wr=WR(p)&&p.base!=='KN'?wr+1:0;
     if(run>4)bad.push(`${i}: quá nhiều thế nặng liên tiếp`);if(wr>6)bad.push(`${i}: cổ tay chịu lực quá lâu`);
     if(!!p.s!==!!s.side)bad.push(`${i}: sai bên`);
-    if(p.s)bal[s.id]=(bal[s.id]||0)+(s.side==='R'?1:-1)});
+    if(p.s)bal[s.id]=(bal[s.id]||0)+(s.side==='R'?1:-1);
+    const W2=x=>['WD','LU'].includes(POSES[x].base);
+    if(W2(s.id)&&q&&POSES[q.id].base==='ST'){let j=i-1;while(j>0&&POSES[seq[j].id].base==='ST')j--;if(i-j<=2&&W2(seq[j].id)&&(p.base==='WD'||POSES[seq[j].id].base==='WD'))bad.push(`${i}: khép chân rồi lại dang chân`)}});
   for(const k in bal)if(bal[k])bad.push(k+' lệch bên');
   return bad;
 }
@@ -738,7 +741,7 @@ function build({start,end,n,lvl,avoid='',seen={}}){
           else{const h=firsts.flatMap(x=>ns[x].filter(y=>y!==x&&E[y+'>'+end]<Infinity).map(y=>[x,y]));if(h.length)ch.splice(0,9,...h[Math.random()*h.length|0],end)}}
         const a=ch[0],z=ch[ch.length-1];let mid=[];
         if(!(ch.length===1&&direct(a))){const cs=nx[z].filter(c=>E[c+'>'+a]<Infinity&&c!==CLOSE[0]);if(!cs.length)continue;
-          const hub=cs.filter(c=>POSES[c].c);mid=[pick(hub.length?hub:cs)]}
+          const wd=['WD','LU'].includes(POSES[z].base)&&['WD','LU'].includes(POSES[a].base)&&(POSES[z].base==='WD'||POSES[a].base==='WD'),hub=cs.filter(c=>POSES[c].c&&!(wd&&POSES[c].base==='ST'));mid=[pick(hub.length?hub:cs)]}
         let c=0,prev=cur,tmp=st.seq.slice();for(const x of ch){c+=cost(x,tmp.length,tmp,prev);tmp.push({id:x,side:'R'});prev=x}
         for(const x of mid)c+=.5+E[z+'>'+x]+E[x+'>'+a];
         c+=ch.length*.5+ch.slice(1).reduce((q,x,i)=>q+E[ch[i]+'>'+x],0)-(ch.length>1?ch.length*.5:0);
@@ -813,7 +816,9 @@ function draw(){
   const cut=n<8?[['Cả chuỗi','',0,n]]:[['Khởi động','Làm ấm khớp',0,.2],['Dựng sức','Chân, hông, trục thân',.2,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]].map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
   $('phs').innerHTML=cut.map(([a,b,x,y])=>`<div class="ph"><div><h3>${title&&n>=8?'Thế '+(x+1)+' đến '+y:a}</h3><span>${title||!b?'':b+'<br>'}${mmss(T.slice(x,y).reduce((p,q)=>p+q,0))}</span></div><div class="cards">${seq.slice(x,y).map((s,k)=>card(s.id,s.side,x+k)).join('')}</div></div>`).join('');
 }
-const card=(id,side,i)=>{const p=POSES[id];return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${mmss(T[i])}</span></span>`}${thumb(id,side,i===undefined?1:F[i])}<b>${esc(p.vi)}</b><small>${i===undefined?esc(p.sk):side?sd({id,side}):esc(p.sk)}</small>${i!==undefined&&fresh.includes(id)?'<em>Mới hôm nay</em>':''}</button>`};
+// Hình minh hoạ tĩnh: nhãn ghi chân trái thì vẽ quay trái, để thấy đúng chân
+const DF=(id,side,f)=>side==='L'&&POSES[id].base!=='SU'&&sd({id,side}).includes('chân')?-1:f;
+const card=(id,side,i)=>{const p=POSES[id];return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${mmss(T[i])}</span></span>`}${thumb(id,side,i===undefined?1:DF(id,side,F[i]))}<b>${esc(p.vi)}</b><small>${i===undefined?esc(p.sk):side?sd({id,side}):esc(p.sk)}</small>${i!==undefined&&fresh.includes(id)?'<em>Mới hôm nay</em>':''}</button>`};
 const clickI=e=>{const b=e.target.closest('[data-i]');if(b)detail(seq[+b.dataset.i].id,+b.dataset.i)};$('phs').onclick=clickI;$('arc').onclick=clickI;
 // ---- Hộp thoại
 const D=$('dlg'),open=(h,b)=>{$('dh').textContent=h;$('db').innerHTML=b;if(!D.open)D.showModal();D.scrollTop=0};$('dx').onclick=()=>D.close();D.onclick=e=>{if(e.target===D)D.close()};
@@ -873,7 +878,7 @@ const label=s=>nm(s)+(s.side?', '+sd(s):'');
 function show(){const i=P.i,n=seq.length,s=seq[Math.max(0,Math.min(i,n-1))],x=seq[i+1];P.ph='';
   if(i>=n){$('lens').setAttribute('visibility','hidden');$('pt').textContent='Hoàn thành';$('pq').textContent='Nằm yên thêm vài hơi thở trước khi đứng dậy.';$('pn').textContent=`Đã xong ${n} tư thế`;$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML='';$('cp').textContent='Tập lại';P.run=false;bell(396,.22);say('Hoàn thành. Cảm ơn bạn đã tập.');$('pg').innerHTML=between(0,V(n-1),1);return}
   $('pt').textContent=label(s);$('pq').textContent=POSES[s.id].cue;$('pn').textContent=i<0?'Chuẩn bị':`Thế ${i+1} trên ${n}`;
-  $('pnx').innerHTML=i<0?'':x?`${thumb(x.id,x.side,F[i+1])}<span>Tiếp theo<br><b>${esc(label(x))}</b></span>`:'<span>Đây là thế cuối</span>';
+  $('pnx').innerHTML=i<0?'':x?`${thumb(x.id,x.side,DF(x.id,x.side,F[i+1]))}<span>Tiếp theo<br><b>${esc(label(x))}</b></span>`:'<span>Đây là thế cuối</span>';
   if(i<0)say('Chuẩn bị. '+label(s));else{bell(528);if(!lessons(i))say(label(s)+'. '+(P.fast?'':POSES[s.id].cue))}}
 const lessons=i=>i>0&&!P.fast&&!calm?steps(V(i-1),V(i)):null;
 function tick(dt){
