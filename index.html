@@ -173,7 +173,8 @@ P('updog','Chó ngửa mặt','Urdhva Mukha Svanasana','AR',2,3,2,[.2,.7],'Ép m
 P('fplank','Tấm ván cẳng tay','Phalakasana II','AR',2,4,0,[.28,.68],'Khuỷu dưới vai, đẩy gót ra sau, bụng siết chắc.',{y:25,t:[4,4,4],aN:[-90,0],lN:TOE});
 P('dolph','Cá heo','Ardha Pincha Mayurasana','AR',2,3,-1,[.3,.7],'Cẳng tay song song, đẩy vai khỏi tai, nâng hông.',{y:66,t:[-48,-50,-62],aN:[-88,0],lN:['@',-46,6,-12]});
 P('sidepk','Tấm ván nghiêng hạ gối','Vasisthasana (hạ gối)','AR',1,3,0,[.2,.68],'Gối dưới tì sàn ngay dưới hông, cẳng chân hướng ra sau. Chân trên duỗi dài, mở ngực, vươn tay trên.',{y:44,t:[17,23,25],aN:['@',51,3,0],aF:[90,90],lN:[-107,-174,-172,.84,.2],lF:[-148.5,-148.5,-76],w:1,hip:-73,ft:1},{s:1,av:'w',pre:['plank','table','dog'],nxt:['plank','table','dog','child']});
-P('sidep','Tấm ván nghiêng','Vasisthasana','AR',2,4,0,[.3,.7],'Chống chắc một tay xuống sàn, vai thẳng trên cổ tay. Chồng hai chân, nâng hông, mở ngực, vươn tay trên.',{y:39,t:[24,27,27],aN:['@',51,3,0],aF:[90,90],lN:[-163.5,-163.5,-76],lF:[-158.8,-158.8,-76,.955,.955],w:1,hip:-66,ft:1},{s:1,av:'w',pre:['plank','dog'],nxt:['plank','dog','child']});
+P('sidep','Tấm ván nghiêng','Vasisthasana','AR',2,4,0,[.3,.7],'Chống chắc một tay xuống sàn, vai thẳng trên cổ tay. Chồng hai chân, nâng hông, mở ngực, vươn tay trên.',{y:39,t:[24,27,27],aN:['@',51,3,0],aF:[90,90],lN:[-163.5,-163.5,-76],lF:[-158.8,-158.8,-76,.955,.955],w:1,hip:-66,ft:1},{s:1,av:'w',pre:['plank','dog','sideph'],nxt:['plank','dog','child','sideph']});
+P('sideph','Tấm ván nghiêng mở hông','Vasisthasana (biến thể)','AR',3,4,0,[.34,.7],'Từ tấm ván nghiêng, chân dưới đạp mạnh xuống sàn để đẩy hông lên cao. Co chân trên, nâng gối hướng lên trần và mở hông. Tay trên vươn dài qua đầu, áp sát tai, kéo dài cả bên sườn.',{y:47,t:[20,12,12],aN:['@',50,3,0],aF:[20,10,8],lN:[-157,-157,-72],lF:[-230,-95,-104],w:1,hip:-66,ft:1},{s:1,av:'w',pre:['sidep'],nxt:['sidep','plank','dog','child']});
 // ---- Nằm sấp
 P('prone','Nằm sấp nghỉ','Makarasana','PR',1,1,0,[.2,.75],'Gối trán lên hai tay, thở vào bụng và lưng dưới.',{y:10,t:[2,2,4],aN:[-8,40,170,1,.5],lN:LAY},{c:1});
 P('sphinx','Nhân sư','Salamba Bhujangasana','PR',1,2,1,[.12,.75],'Khuỷu tay dưới vai, kéo ngực về trước, mông thả lỏng.',{y:10,t:[8,38,62],aN:[-90,0],lN:LAY});
@@ -272,7 +273,7 @@ const G=[
 ['AR','WD','dog dog3','w2',1],
 ['AR','ST','dog plank','fold half ragdoll',.8],
 ['AR','PR','plank chatu knees8','cobra sphinx prone',.6],
-['AR','KN','dog dolph plank fplank sidep sidepk updog dog3 ktx','child table childb',.8],
+['AR','KN','dog dolph plank fplank sidep sideph sidepk updog dog3 ktx','child table childb',.8],
 ['AR','KN','dog dog3','pigeon pigeonz puppy',.9],
 ['AR','SI','dog','staff',2],
 ['AR','IN','dolph dog','head pincha hand',.5],
@@ -355,7 +356,7 @@ function faces(seq){
   return seq.map((s,i)=>want(i)||(s.side?0:want(i+1))||1)}
 // Chỗ đặt hông để tay, gối hoặc bàn chân đang chạm sàn gần như không trượt giữa các thế nối nhau
 const PX={LU:24,WD:16,PR:26,IN:30,KN:22,AR:24},PXI={half:-14,war3:-10,crow:14,crow1:14,bcrow:14,knees8:40,plank:32,plankl:32,climb:32,kte:24,ktx:24,dog:0,dog3:0,dolph:14,chatu:38,updog:34,star:0,goddess:0,wfold:0,wfoldt:0,halfmb:0,dog3h:0,tri:20,revtri:20,halfm:0,gate:0,pigeon:0,pigeonz:0,pigeonk:0,splits:0,child:-16,childb:-16,hero:-16,herou:-16,herotw:-16};
-const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala',sidep:'plank',climb:'plank',crow1:'crow',sidepk:'table',camelh:'hero',padang:'mount',compass:'badd',janut:'badd',wfoldt:'wfold'}; // đổi bên phải đi qua thế này
+const VIA={birdd:'table',thread:'table',kneeup:'mount',eagle:'mount',tree:'mount',treeo:'mount',malatw:'mala',sidep:'plank',sideph:'plank',climb:'plank',crow1:'crow',sidepk:'table',camelh:'hero',padang:'mount',compass:'badd',janut:'badd',wfoldt:'wfold'}; // đổi bên phải đi qua thế này
 const pxOf=id=>PXI[id]??PX[POSES[id].base]??0;
 function view(id,side,f){
   const p=POSES[id],own=turns({id,side});f=own&&(f===undefined||(p.f.w||0)>=.5&&!['WD','LU'].includes(p.base))?own:f??1;
@@ -682,7 +683,7 @@ const CLOSE=['savas','suptb','sukhap','childb','child'];
 const starts=()=>ids.filter(i=>{const p=POSES[i];return p.int<=2&&!p.s&&!p.need&&!p.pre&&p.win[0]<=.12});
 function dists(pool,ends){ // số bước tối thiểu từ mỗi thế đến đích
   const D={};for(const e of ends)D[e]=0;let ch=true;
-  const wt=id=>POSES[id].s?(direct(id)?2:3):1;
+  const wt=id=>POSES[id].s?2:1; // cận dưới: nhiều thế một bên nối nhau dùng chung một thế giữa
   while(ch){ch=false;for(const a of pool)for(const b of pool)if(D[b]!==undefined&&E[a+'>'+b]<Infinity){const d=D[b]+wt(b);if(D[a]===undefined||d<D[a]){D[a]=d;ch=true}}}
   return D;
 }
