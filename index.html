@@ -603,6 +603,7 @@ function midway(a,b){
     if(x.base==='AR'&&y.id==='half')return[view('fold','',a.f),x===a?.62:.38];
     if((x.base==='AR'&&!x.fr||x.id==='fold'||x.id==='ragdoll')&&RISE.has(y.id)){const R=view('runner','R',a.f),Q=view('runner','L',a.f),g=(v,o)=>{const q=joints(v).J;return q.lN[2][0]>q.lF[2][0]};
       return[g(y.v)===g(R.v)?R:Q,c]}
+    if(y.id==='revw'&&['sidea','tri','revtri'].includes(x.id)){const W=view('w2','R',a.f),Q=view('w2','L',a.f);return[W.v[24]*a.v[24]>0?W:Q,.5]} // nghiêng trước ↔ ngả sau: dựng thân, dang tay rồi mới sang bên kia
     if((x.id==='child'||x.id==='childb')&&y.base==='PR')return[view('table','',a.f),.5]}
   return null}
 const soft=x=>x*.45+.55*x*x*(3-2*x);
@@ -745,7 +746,7 @@ function figure(v,px,H){
   const path=(c,P)=>`<path class="${c}" d="${typeof P==='string'?P:curve(P)}"/>`;
   const loc=(o,ang,P,sy=1)=>P.map(([x,y])=>S([o[0]+x*cs(ang)-y*sy*sn(ang),o[1]+x*sn(ang)+y*sy*cs(ang)]));
   const ln=(c,[a,b,d])=>`<path class="${c}" d="M${f2(a)}Q${f2(b)} ${f2(d)}"/>`;
-  const G=s=>`<g class="ol2">${s}</g>${s}`;
+  const G=s=>`<g class="ol2">${s}</g>${s}`,OF=(s,d)=>Object.assign(new String(G(s)+d),{o:`<g class="ol2">${s}</g>`,f:s,d}); // OF: tách viền, phần tô, chi tiết để ghép liền hông
   // đường giữa có khớp bo tròn; trả về điểm, pháp tuyến theo u 0..2
   const spine=(A,B,C)=>{const l1=Math.hypot(B[0]-A[0],B[1]-A[1])||.01,l2=Math.hypot(C[0]-B[0],C[1]-B[1])||.01,r1=Math.min(.16,4.5/l1),r2=Math.min(.16,4.5/l2);
     const mixp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],P=mixp(A,B,1-r1),Q=mixp(B,C,r2);
@@ -777,7 +778,7 @@ function figure(v,px,H){
     if(front&&x[4]<.3&&sn(x[0])<-.88&&cs(x[1])*cs(x[1])>.6){
       const K=[a[1][0],a[1][1]+1.2],mid=[(a[0][0]+K[0])/2,(a[0][1]+K[1])/2],st=spine(a[0],mid,K),F=avg('lF',o>0?'lO':'lI',w),B=avg('lB',o>0?'lI':'lO',w),q1=strip(st,0,2,u=>F(u/2)+.25,u=>B(u/2)+.25,20,6,5.4);
       const ft=FT.map(p=>[p[0]*.72-1,p[1]*.8]),an=[a[2][0],a[2][1]+1];
-      return G(path(k,loc(an,e,ft,fl)))+ln('dt',loc(an,e,[[8,-1.1],[8.8,-1.7],[9.8,-1.8]],fl))+G(path(c,q1.d))+path('sh',q1.s)+ln('cr',[[K[0]-2.6,K[1]+3.6],[K[0],K[1]+4.9],[K[0]+2.6,K[1]+3.6]].map(S))+ln('cr',[[K[0]-2.2,K[1]-2.4],[K[0],K[1]-3.4],[K[0]+2.2,K[1]-2.4]].map(S))}
+      return OF(path(k,loc(an,e,ft,fl))+path(c,q1.d),path('sh',q1.s)+ln('cr',[[K[0]-2.6,K[1]+3.6],[K[0],K[1]+4.9],[K[0]+2.6,K[1]+3.6]].map(S))+ln('cr',[[K[0]-2.2,K[1]-2.4],[K[0],K[1]-3.4],[K[0]+2.2,K[1]-2.4]].map(S)))}
     const sp=spine(a[0],a[1],a[2]),mF=avg('lF',o>0?'lO':'lI',w),mB=avg('lB',o>0?'lI':'lO',w),skin=strip(sp,1.6,2,mF,mB,6,0,2),q1=strip(sp,0,1.86,u=>mF(u)+.25,u=>mB(u)+.25,24,6);
     const toes=ff>.6?[-1.6,.6,2.6,4.5].map(X=>ln('dt',[[X,-8.3],[X+.15,-9],[X+.1,-9.6]].map(([m,n])=>S([a[2][0]+o*m*BODY.foot,a[2][1]+n*ky])))).join(''):ff<.3?(tf>.1?'':ln('dt',loc(a[2],e,[[12.2,-1.5],[13,-2.1],[14.6,-2.2]],fl)))+ln('dt',loc(a[2],e,[[-1.2,-.4],[.2,-1.2],[1.2,-.2]],fl)):'';
     // nếp vải ở gối khi gập
@@ -785,14 +786,15 @@ function figure(v,px,H){
     if(bend>35&&x[3]>.6&&x[4]>.6){const{p,t}=sp(1),N=[-t[1]*sgn,t[0]*sgn],m=bend>35?Math.min(1,(bend-35)/40):0;
       cr=`<g opacity="${n1(m*.7)}">`+[[0,0]].map(([i,j])=>ln('cr',[[4.6,.6],[2.6,-.6],[.6,-.2]].map(([n0,t0])=>S([p[0]+N[0]*n0+t[0]*t0,p[1]+N[1]*n0+t[1]*t0])))).join('')+'</g>'}
     const{p,t}=sp(1.84),W=mF(1.84),Wb=mB(1.84),cuff=ln('cr',[S([p[0]-t[1]*W,p[1]+t[0]*W]),S([p[0]+t[0]*.9,p[1]+t[1]*.9]),S([p[0]+t[1]*Wb,p[1]-t[0]*Wb])]);
-    return G(path(k,P)+path(k,skin.d)+path(c,q1.d)+(tight(x)>.05?dotS(a[1],n1(4.9*BODY.leg*tight(x)),c):''))+path('sh',q1.s)+toes+cuff+cr};
+    return OF(path(k,P)+path(k,skin.d)+path(c,q1.d)+(tight(x)>.05?dotS(a[1],n1(4.9*BODY.leg*tight(x)),c):''),path('sh',q1.s)+toes+cuff+cr)};
   // thân
   const M=J.m,E=J.s,C=[2*M[0]-E[0]/2,2*M[1]-E[1]/2],tsp=t=>{const x=2*(1-2*t)*C[0]+2*t*E[0],y=2*(1-2*t)*C[1]+2*t*E[1],d=Math.hypot(x,y)||1;return{p:[2*t*(1-t)*C[0]+t*t*E[0],2*t*(1-t)*C[1]+t*t*E[1]],t:[x/d,y/d]}};
   const bent=v[27]>.4,SK=REAR?4.6:3.2,SR=bent||REAR?3.7*AR:2.2; // bent: gập người nhìn thẳng, vai nhìn từ trên xuống
   const tk=t=>BODY.trunk+(BODY.waist-BODY.trunk)*Math.max(0,1-Math.abs(t-.43)/.3),wB=t=>(lerpW(SHAPE.tB,t)*(1-w)+lerpW(SHAPE.tW,t)*w)*tk(t),wF=t=>(lerpW(SHAPE.tF,t)*(1-w)+lerpW(SHAPE.tW,t)*w)*tk(t); // F = bên phải hướng lên = phía trước
   const tr=(a,b,ex,c0,c1)=>strip(tsp,a,b,t=>wB(t)+ex,t=>wF(t)+ex,12,c0,c1);
   const on=(t,x,y=0)=>{const q=tsp(t);return S([q.p[0]+q.t[1]*x+q.t[0]*y,q.p[1]-q.t[0]*x+q.t[1]*y])};
-  const sk=tr(0,1,0,5,1.5),tp1=tr(.3,.86,.3,0,-2.6),pant=tr(0,.38,.45,front?5:7,.8);
+  const lean=front&&!bent&&!tp?smooth(15,45,Math.abs(near(v[0],90)-90)):0,sk=tr(.2*lean,1,0,5-4.9*lean,1.5),tp1=tr(.3,.86,.3,0,-2.6),dw=near(v[0],90)<90?1:-1,lw=(t,k)=>1-(k===dw?.62*lean*(1-smooth(.02,.26,t)):.1*lean*(1-smooth(0,.2,t))), // thân nghiêng: thu mép hông phía dưới để không thò ra dưới háng
+    hs=(a,b,ex,c0,c1)=>strip(tsp,a,b,t=>(wB(t)+ex)*lw(t,-1),t=>(wF(t)+ex)*lw(t,1),12,c0,c1),pant=hs(0,.38,.45,front?5-2*lean:7,.8);
   const nsp=u=>{const t=u,d=Math.hypot(J.hd[0]-E[0],J.hd[1]-E[1])||.01,q=[(J.hd[0]-E[0])/d,(J.hd[1]-E[1])/d];return{p:[E[0]+(J.hd[0]-E[0])*t,E[1]+(J.hd[1]-E[1])*t],t:q}};
   const nw=u=>lerpW([[0,front?3.9:5.6],[.16,front?3.8:4.6],[.34,3.8],[.6,3.5],[1,3.6]],u),nk=strip(nsp,0,.9,nw,nw,6);
   const strap=x=>`<path class="st2" d="M${f2(on(.83,x*1.02))}L${f2(on(.985,x*.8,.6))}"/>`;
@@ -802,7 +804,7 @@ function figure(v,px,H){
   const trim=bent?'':front?(REAR?`<path class="st2" d="M${f2(on(.82,-7.4))}L${f2(on(.985,5.6,.6))}"/><path class="st2" d="M${f2(on(.82,7.4))}L${f2(on(.985,-5.6,.6))}"/>`:strap(7.6)+strap(-7.6)):strap(2.6)+(front&&!REAR?ln('dt',[on(.955,1.6),on(.94,4),on(.965,6.8)])+ln('dt',[on(.955,-1.6),on(.94,-4),on(.965,-6.8)]):'');body+=trim;
   body+=path('sh',tp1.s)+path('sh',pant.s)+ln('cr',[on(.375,-wB(.375)-.2),on(.35,0),on(.375,wF(.375)+.2)])+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
   if(!front)body+=ln('cr',[on(.56,wF(.56)-.4),on(.55,4),on(.6,1.5)]);
-  const hp=tr(0,.36,-.35,3.2,0),hip=path('lgN',hp.d)+path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
+  const hp=hs(0,.36-.08*lean,-.35,3.2-1.2*lean,0),hip=path('lgN',hp.d)+path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
   // đầu
   const h=J.hd,R=v[2]-90,tu=front?v[29]||0:0,side=!front||Math.abs(tu)>.55&&!REAR,mx=side&&tu<0?-1:1,hk=P=>P.map(q=>[q[0]*BODY.head*mx,q[1]*BODY.head]),HP=(c,P)=>path(c,loc(h,R,hk(P))),HL=(c,P)=>ln(c,loc(h,R,hk(P))),mirr=P=>P.map(p=>[-p[0],p[1]]);let head;
   const spot=(x,y,r,c)=>{const q=loc(h,R,hk([[x,y]]))[0];return`<circle class="${c}" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${n1(r*BODY.head)}"/>`};
@@ -858,7 +860,10 @@ function figure(v,px,H){
   if(ov)return{g,svg:body+head+(ov>0?fl+nl+delt(J.aN,xN,sw,1)+na+(cross(xF,-sw)?fa:fa+delt(J.aF,xF,-sw)):nl+fl+delt(J.aF,xF,-sw,1)+fa+(cross(xN,sw)?na:na+delt(J.aN,xN,sw)))};
   if(front&&v[27]>.4&&!tp)return{g,svg:fl+nl+body+head+fa+delt(J.aF,xF,-sw)+na+delt(J.aN,xN,sw)}; // gập về phía người xem: lưng, đầu, tay ở trước chân
   const mat=tp>.02?`<rect class="plan" x="-92" y="${n1(-g.h/2-36-up)}" width="184" height="72" rx="5" opacity="${n1(tp)}"/>`:'';
-  return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'')+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
+  // hai đùi tách nhau và cùng màu: vẽ viền trước, tô sau để đùi liền với hông ở mọi độ nghiêng
+  const sep=Math.abs(near(v[14],v[19])-v[19]),one=front&&!tp&&!bent&&v[17]>.8&&v[22]>.8&&sep>35&&sep<200&&fl.o&&nl.o&&!(ob>.15&&ob<.5);
+  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
+  return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
 }
 const thumbC={};
 function thumb(id,side,f){
