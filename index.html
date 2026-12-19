@@ -227,7 +227,7 @@ P('strad','Ngồi dang chân','Upavistha Konasana','SI',1,2,0,[.45,.92],'Dang ch
 P('strads','Dang chân nghiêng sườn','Parivrtta Upavistha Konasana','SI',2,2,0,[.5,.92],'Nghiêng thân trên một chân, vươn tay trên qua tai.',{y:12,t:[66,32,26],aN:[-38,-8],aF:[42,14],lN:[-2,-2,80],w:1},{s:1});
 P('janut','Đầu chạm gối vặn mình','Parivrtta Janu Sirsasana','SI',2,2,0,[.5,.92],'Một chân gập, bàn chân áp đùi trong. Nghiêng sườn xuống chân duỗi, tay dưới nắm bàn chân, tay trên vòng qua tai nắm mũi chân. Xoay ngực mở lên trần.',{y:12,t:[34,6,0],aN:['@',77,11,40,-1],aF:[25,-52,-60],lN:[-2,-2,80],lF:[-184,-8,-5],w:1},{s:1,pre:['strad','strads','badd'],nxt:['strad','strads','badd','staff','compass']});
 P('ubhaya','Con thuyền dang chân','Ubhaya Padangusthasana','SI',3,4,0,[.48,.85],'Nắm hai ngón chân cái, ngả nhẹ trên xương ngồi rồi duỗi hai chân sang hai bên. Nâng ngực, lưng dài, mắt nhìn một điểm.',{y:11,t:[90,90,90],aN:['@',57,56,30,-1],lN:[38,38,70,.82,.82],w:1},{av:'b',pre:['strad','badd'],nxt:['strad','badd']});
-P('compass','La bàn','Parivrtta Surya Yantrasana','SI',3,4,0,[.55,.85],'Đặt một chân lên vai cùng bên, tay bên đó chống sàn. Tay kia vòng qua đầu nắm bàn chân, rồi duỗi chân dần và xoay ngực mở ra. Dừng nếu căng sau đùi.',{y:12,t:[90,88,87],ts:.82,aN:['@',29,2,0,-1],aF:[104,22,14,1.08,1.14],lN:[75,79,142,.95,.95],lF:[-182,-4,-8,.9,.95],w:1},{s:1,pre:['janut','strads','cradle','badd'],nxt:['badd','strad','sukha','janut']});
+P('compass','La bàn','Parivrtta Surya Yantrasana','SI',3,4,0,[.55,.85],'Đặt một chân lên vai cùng bên, tay bên đó chống sàn. Tay kia vòng qua đầu nắm bàn chân, rồi duỗi chân dần và xoay ngực mở ra. Dừng nếu căng sau đùi.',{y:12,t:[90,88,87],ts:.82,aN:['@',29,1,0,-1],aF:[104,22,14,1.08,1.14],lN:[75,79,142,.95,.95],lF:[-186,-13,-4,.9,.95],w:1},{s:1,pre:['janut','strads','cradle','badd'],nxt:['badd','strad','sukha','janut']});
 P('marich','Ngồi vặn cột sống','Ardha Matsyendrasana','SI',1,2,0,[.45,.93],'Một gối dựng, khuỷu tay đối bên tựa ngoài gối, tay kia chống sàn sau lưng. Lưng thẳng rồi mới xoay, mặt nhìn qua vai ra sau.',{y:11,t:[94,94,92],ts:.9,aN:[-40,84,86],aF:['@',-30,3.5,180,-1],lN:[-3,-172,-178,.86,.92],lF:['@',31,4.5,-3,1],w:.8,turn:-1,rear:1},{s:1});
 P('cradle','Bế cẳng chân','Hindolasana','SI',1,2,0,[.45,.88],'Nâng cẳng chân ngang trước ngực, một tay ôm gối, tay kia đỡ bàn chân. Đung đưa nhẹ như bế em bé.',{y:11,t:[96,94,86],aN:['@',27,29,55,-1],aF:['@',20,44,-20,-1],lN:[42,185,110,1.05,.4],lF:SITL},{s:1});
 P('heron','Con diệc','Krounchasana','SI',2,3,-1,[.5,.88],'Duỗi một chân lên cao, giữ ngực mở, gối có thể hơi chùng.',{y:11,t:[98,94,94],aN:[8,20],lN:[58,58,50],lF:[10,-166,-170,.85,.7]},{s:1});
@@ -787,7 +787,7 @@ function figure(v,px,H){
       cr=`<g opacity="${n1(m*.7)}">`+[[0,0]].map(([i,j])=>ln('cr',[[4.6,.6],[2.6,-.6],[.6,-.2]].map(([n0,t0])=>S([p[0]+N[0]*n0+t[0]*t0,p[1]+N[1]*n0+t[1]*t0])))).join('')+'</g>'}
     const{p,t}=sp(1.84),W=mF(1.84),Wb=mB(1.84),cuff=ln('cr',[S([p[0]-t[1]*W,p[1]+t[0]*W]),S([p[0]+t[0]*.9,p[1]+t[1]*.9]),S([p[0]+t[1]*Wb,p[1]-t[0]*Wb])]);
     if(u0){const ed=m=>`<path class="ed" d="${open([0,.2,.4,.6,.8,1].map(i=>{const u=u0-.06+(1.86-u0+.06)*i,{p,t}=sp(u),q=m>0?mF(u)+.25:-mB(u)-.25;return S([p[0]-t[1]*q,p[1]+t[0]*q])}))}"/>`;
-      return G(path(k,P)+path(k,skin.d))+path(c,q1.d)+path('sh',q1.s)+path(c,strip(sp,u0-.2,u0+.16,u=>mF(u)-.2,u=>mB(u)-.2,6).d)+ed(1)+ed(-1)+toes+cuff} // chỉ cẳng chân, mép trên để hở
+      return G(path(k,P)+path(k,skin.d))+path(c,q1.d)+path('sh',q1.s)+path(c,strip(sp,u0-(u0<1.15?.3:.2),u0+.16,u=>mF(u)-.2,u=>mB(u)-.2,6).d)+ed(1)+ed(-1)+toes+cuff} // chỉ cẳng chân, mép trên để hở
     return OF(path(k,P)+path(k,skin.d)+path(c,q1.d)+(tight(x)>.05?dotS(a[1],n1(4.9*BODY.leg*tight(x)),c):''),path('sh',q1.s)+toes+cuff+cr)};
   // thân
   const M=J.m,E=J.s,C=[2*M[0]-E[0]/2,2*M[1]-E[1]/2],tsp=t=>{const x=2*(1-2*t)*C[0]+2*t*E[0],y=2*(1-2*t)*C[1]+2*t*E[1],d=Math.hypot(x,y)||1;return{p:[2*t*(1-t)*C[0]+t*t*E[0],2*t*(1-t)*C[1]+t*t*E[1]],t:[x/d,y/d]}};
@@ -876,8 +876,10 @@ function figure(v,px,H){
       seat=[on(.37,W(.37,d)),on(.25,W(.25,d)),on(.12,W(.12,d)*.98),S([d*15.5,6.6]),e(.55,true),e(.75,true),e(.93,true),...kn,e(.9,false),e(.6,false),e(.34,false),S([d*2,-9.4]),S([-d*7,-9.2]),S([-d*12,-5.4]),on(.08,W(.08,-d)),on(.24,W(.24,-d)),on(.37,W(.37,-d))],
       back=[-1,1].map(k=>ln('dt',[on(.8,k*5.6),on(.72,k*3.6),on(.66,k*5)])).join('')+ln('dt',[on(.66,0),on(.55,.5),on(.42,0)]);
     return{g,svg:na+fl+body+delt(J.aN,xN,sw,1)+back+`<path class="lgN" d="${open(seat)}Z"/><path class="ed" d="${open(seat)}"/>`+ln('cr',[on(.375,W(.375,-1)),on(.35,0),on(.375,W(.375,1))])+ln('cr',[on(.31,W(.31,-1)),on(.285,0),on(.31,W(.31,1))])+ln('cr',[S([-d*2.4,-8.6]),S([-d*1.4,-4]),S([-d*2,1.5])])+fa+delt(J.aF,xF,-sw)+trim+head+leg(J.lF,v.slice(19,24),'lgN','skN',-sw,turnFoot(v)[1],1.2)}}
+  // ngồi xếp một chân: cẳng chân vòng ra trước, nằm trên đùi, thấy trọn bàn chân
+  const fold=i=>cs(v[i])*cs(v[i+1])<-.85&&v[i+3]>.8,shin=front&&!tp&&!rr&&!bent&&fold(19)!==fold(14)&&sn(v[0])>.4?(fold(19)?leg(J.lF,v.slice(19,24),'lgN','skN',-sw,turnFoot(v)[1],1.14):leg(J.lN,v.slice(14,19),'lgN','skN',sw,turnFoot(v)[0],1.14)):'';
   const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
-  return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
+  return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+shin+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
 }
 const thumbC={};
 function thumb(id,side,f){
