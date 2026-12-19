@@ -772,7 +772,9 @@ function figure(v,px,H){
   const dotS=(q,rr,c)=>{const z=S(q);return`<circle class="${c}" cx="${n1(z[0])}" cy="${n1(Math.min(z[1],.4-rr))}" r="${rr}"/>`},tight=x=>smooth(70,115,Math.abs(near(x[0],x[1])-x[1]));
   const FT=[[-4.2,-.4],[-4,-3.3],[-1.4,-4.4],[2.6,-3.8],[6.4,-3.4],[10.4,-4.3],[14.2,-4.1],[15.7,-2.9],[14.9,-1.5],[11,-.1],[6.6,1.9],[3,3.6],[-2.7,3.2]];
   const FF=[[-2.7,1.5],[-2.9,-2],[-3.6,-6],[-4,-8.4],[-2.2,-9.8],[1,-10.1],[4.4,-9.9],[6.6,-9],[6.7,-7.4],[5.3,-5],[3.8,-2],[2.8,.6],[2.5,2.4]];
-  const leg=(a,x,c,k,o,tf,u0=0)=>{const e=x[2],s=x[1],fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*tf),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
+  const leg=(a,x,c,k,o,tf,u0=0)=>{const s=x[1],
+      // chân duỗi ra sau, mu bàn chân trên sàn: xoay bàn chân cho mu áp sát sàn, mũi chân không vểnh
+      dn=(cs(s)<0?(front?smooth(.4,.1,cs(x[0])):1)*smooth(.9,.97,-cs(s))*(1-smooth(12,26,Math.abs(near(x[2],s)-s)))*(1-smooth(7.5,12,a[2][1]-g.lo)):0)*(1-tp),e=x[2]+(near(-160,x[2])-x[2])*dn,fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*tf),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
     const z=FF.map(([X,Y])=>S([a[2][0]+o*X*BODY.foot,a[2][1]+Y*ky])),P=q.map((p,i)=>[p[0]+(z[i][0]-p[0])*ff,p[1]+(z[i][1]-p[1])*ff]);
     // quỳ nhìn thẳng: cẳng chân hướng ra sau lưng, chỉ thấy đầu gối tì sàn và bàn chân ló ra phía sau
     if(front&&x[4]<.3&&sn(x[0])<-.88&&cs(x[1])*cs(x[1])>.6){
