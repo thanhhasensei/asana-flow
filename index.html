@@ -228,7 +228,7 @@ P('strads','Dang chân nghiêng sườn','Parivrtta Upavistha Konasana','SI',2,2
 P('janut','Đầu chạm gối vặn mình','Parivrtta Janu Sirsasana','SI',2,2,0,[.5,.92],'Một chân gập, bàn chân áp đùi trong. Nghiêng sườn xuống chân duỗi, tay dưới nắm bàn chân, tay trên vòng qua tai nắm mũi chân. Xoay ngực mở lên trần.',{y:12,t:[34,6,0],aN:['@',77,11,40,-1],aF:[25,-52,-60],lN:[-2,-2,80],lF:[-184,-8,-5],w:1},{s:1,pre:['strad','strads','badd'],nxt:['strad','strads','badd','staff','compass']});
 P('ubhaya','Con thuyền dang chân','Ubhaya Padangusthasana','SI',3,4,0,[.48,.85],'Nắm hai ngón chân cái, ngả nhẹ trên xương ngồi rồi duỗi hai chân sang hai bên. Nâng ngực, lưng dài, mắt nhìn một điểm.',{y:11,t:[90,90,90],aN:['@',57,56,30,-1],lN:[38,38,70,.82,.82],w:1},{av:'b',pre:['strad','badd'],nxt:['strad','badd']});
 P('compass','La bàn','Parivrtta Surya Yantrasana','SI',3,4,0,[.55,.85],'Đặt một chân lên vai cùng bên, tay bên đó chống sàn. Tay kia vòng qua đầu nắm bàn chân, rồi duỗi chân dần và xoay ngực mở ra. Dừng nếu căng sau đùi.',{y:12,t:[70,56,80],aN:['@',45,13.5,-70,-1],aF:[105,4,-6,1.05,1.1],lN:[64,64,76,.9,.9],lF:[-182,-4,-8,.9,.95],w:1},{s:1,pre:['janut','strads','cradle','badd'],nxt:['badd','strad','sukha','janut']});
-P('marich','Ngồi vặn cột sống','Ardha Matsyendrasana','SI',1,2,0,[.45,.93],'Một gối dựng, khuỷu tay đối bên tựa ngoài gối, tay kia chống sàn sau lưng. Lưng thẳng rồi mới xoay, mặt nhìn qua vai ra sau.',{y:11,t:[96,96,93],ts:.88,aN:[-39,80,84],aF:['@',-30,3.5,180,-1],lN:[0,-168,-180,.79,.92],lF:['@',31,8,-4,1],w:.8,turn:-1},{s:1});
+P('marich','Ngồi vặn cột sống','Ardha Matsyendrasana','SI',1,2,0,[.45,.93],'Một gối dựng, khuỷu tay đối bên tựa ngoài gối, tay kia chống sàn sau lưng. Lưng thẳng rồi mới xoay, mặt nhìn qua vai ra sau.',{y:11,t:[96,96,93],ts:.88,aN:[-39,80,84],aF:['@',-30,3.5,180,-1],lN:[-2,-173,-178,.79,.92],lF:['@',31,8,-4,1],w:.8,turn:-1},{s:1});
 P('cradle','Bế cẳng chân','Hindolasana','SI',1,2,0,[.45,.88],'Nâng cẳng chân ngang trước ngực, một tay ôm gối, tay kia đỡ bàn chân. Đung đưa nhẹ như bế em bé.',{y:11,t:[96,94,86],aN:['@',27,29,55,-1],aF:['@',20,44,-20,-1],lN:[42,185,110,1.05,.4],lF:SITL},{s:1});
 P('heron','Con diệc','Krounchasana','SI',2,3,-1,[.5,.88],'Duỗi một chân lên cao, giữ ngực mở, gối có thể hơi chùng.',{y:11,t:[98,94,94],aN:[8,20],lN:[58,58,50],lF:[10,-166,-170,.85,.7]},{s:1});
 P('boath','Nửa con thuyền','Ardha Navasana','SI',1,3,0,[.38,.8],'Ngả lưng thẳng, cẳng chân song song sàn, siết bụng.',{y:11,t:[120,112,104],aN:[-12,-4],lN:[46,-4,20]});
@@ -863,7 +863,12 @@ function figure(v,px,H){
   // hai đùi tách nhau và cùng màu: vẽ viền trước, tô sau để đùi liền với hông ở mọi độ nghiêng
   const sep=Math.abs(near(v[14],v[19])-v[19]),one=front&&!tp&&!bent&&v[17]>.8&&v[22]>.8&&sep>35&&sep<200&&fl.o&&nl.o&&!(ob>.15&&ob<.5);
   const xl=front&&!tp&&sn(v[19])*sn(v[20])<-.4&&cs(v[14])*cs(v[15])<-.8; // vặn cột sống: chân dựng bước chéo qua chân gập, chân gập nằm gần người xem nhất
-  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):xl?fl+hip+nl:(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
+  // đùi dựng liền một đường với mông và eo, nằm trên chân gập; cẳng chân vẫn khuất sau chân gập
+  const thighUp=()=>{const a=J.lF,d=sw,sp=spine(a[0],a[1],a[2]),F=avg('lF',d>0?'lI':'lO',w),B=avg('lB',d>0?'lO':'lI',w),
+      e=(u,top)=>{const{p,t}=sp(u),n=[-t[1],t[0]],k=(n[1]>0)===top?1:-1,r=(k>0?F(u):B(u))+.25;return S([p[0]+n[0]*k*r,p[1]+n[1]*k*r])},W=t=>-d*((d>0?wB(t):wF(t))+.45),
+      under=[on(.37,W(.37)),on(.24,W(.24)),on(.12,W(.12)),S([-d*13,-1.5]),S([-d*11.2,-7.2]),S([-d*4.4,-10]),S([d*4,-6]),e(.38,false),e(.58,false),e(.74,false),e(.86,false)],top=[.86,.74,.62,.5,.4,.3].map(u=>e(u,true));
+    return`<path class="lgN" d="${open(under)}L${f2(top[0])}${open(top).slice(open(top).indexOf('C'))}Z"/>`+path('sh',strip(sp,.3,.95,u=>F(u)+.2,u=>B(u)+.2,12).s)+`<path class="ed" d="${open(under)}"/><path class="ed" d="${open(top)}"/>`+ln('cr',[on(.375,W(.375)*.97),on(.35,-d*3),on(.365,d*1)])+ln('cr',[on(.31,W(.31)*.97),on(.285,-d*2),on(.305,d*4)])};
+  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):xl?fl+nl+thighUp():(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
   return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
 }
 const thumbC={};
@@ -1004,10 +1009,12 @@ const TB=()=>tt([['','Nhẹ nhàng','Vừa sức','Nâng cao'],{w:'Cổ tay',k:'
  [['','Gentle','Moderate','Advanced'],{w:'Wrists',k:'Knees',b:'Lower back',n:'Neck'},{ST:'Standing',WD:'Wide stance',LU:'Lunges',AR:'Arm support',SQ:'Squats',KN:'Kneeling',PR:'On the belly',SI:'Seated',SU:'On the back',IN:'Inversions'}]);
 let[LV,AV,BN]=TB();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mmss=s=>{s=Math.max(0,Math.ceil(s));return(s/60|0)+':'+String(s%60).padStart(2,'0')};
-const LEG={war3:'trụ chân #',war3a:'trụ chân #',ssplit:'trụ chân #',halfm:'trụ chân #',dog3:'nhấc chân #',plankl:'nhấc chân #',climb:'co chân #',crow1:'duỗi chân #',kte:'co chân #',ktx:'co chân #',pigeon:'chân # trước',pigeonz:'chân # trước',pigeonk:'chân # trước',skan:'gập chân #',godside:'bên #',halfmb:'trụ chân #',padang:'nhấc chân #',fleg:'nhấc chân #',flegt:'nhấc chân #',flegb:'nhấc chân #',bop:'nhấc chân #',dog3h:'nhấc chân #'},
- LGE={'trụ chân #':'standing on # leg','nhấc chân #':'# leg lifted','co chân #':'# knee in','duỗi chân #':'# leg extended','chân # trước':'# leg forward','gập chân #':'# knee bent','bên #':'# side'},
+// Soi gương: thân quay về phía người xem thì trái/phải gọi theo người tập, ngược với người trong hình
+const FLIP=new Set(['marich','herotw','chairtw']),isR=s=>(s.side==='R')!==FLIP.has(s.id);
+const LEG={marich:'vặn #',herotw:'vặn #',chairtw:'vặn #',sukhat:'vặn #',malatw:'vặn #',war3:'trụ chân #',war3a:'trụ chân #',ssplit:'trụ chân #',halfm:'trụ chân #',dog3:'nhấc chân #',plankl:'nhấc chân #',climb:'co chân #',crow1:'duỗi chân #',kte:'co chân #',ktx:'co chân #',pigeon:'chân # trước',pigeonz:'chân # trước',pigeonk:'chân # trước',skan:'gập chân #',godside:'bên #',halfmb:'trụ chân #',padang:'nhấc chân #',fleg:'nhấc chân #',flegt:'nhấc chân #',flegb:'nhấc chân #',bop:'nhấc chân #',dog3h:'nhấc chân #'},
+ LGE={'trụ chân #':'standing on # leg','nhấc chân #':'# leg lifted','co chân #':'# knee in','duỗi chân #':'# leg extended','chân # trước':'# leg forward','gập chân #':'# knee bent','bên #':'# side','vặn #':'# side'},
  lg=id=>LEG[id]||(['LU','WD'].includes(POSES[id].base)?'chân # trước':'bên #'),
- sd=s=>s.side?tt(lg(s.id),LGE[lg(s.id)]).replace('#',s.side==='R'?tt('phải','right'):tt('trái','left')):'',nm=s=>pn(s.id),
+ sd=s=>s.side?tt(lg(s.id),LGE[lg(s.id)]).replace('#',isR(s)?tt('phải','right'):tt('trái','left')):'',nm=s=>pn(s.id),
  ttl=(t,s)=>FLE[t]?tt(t,FLE[t][0]):tt(t,`${nm(s[0])} to ${nm(s.at(-1))}`);
 let o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:'',...store('form')||{}};
 if(!POSES[o.start])o.start='mount';if(o.end&&!POSES[o.end])o.end=null;
@@ -1107,7 +1114,7 @@ const VO={"st":["Get ready","Hold","Complete. Thank you for practicing","Open bo
 const raw=k=>vr[k]??=fetch(`giong/${k==='_'?'chung':k}.m4a?v=2`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(()=>{delete vr[k];return null});
 const dec=k=>vd[k]??=raw(k).then(b=>b&&new Promise((y,n)=>{ac.decodeAudioData(b.slice(0),y,n)})).catch(()=>null).then(b=>{if(!b)delete vd[k];return b});
 const hush=()=>{vn++;tk=0;cu=null;window.speechSynthesis?.cancel();for(const[x,g]of vs)try{g.gain.setTargetAtTime(0,ac.currentTime,.03);x.stop(ac.currentTime+.15)}catch{}vs=[]};
-const cL=s=>[s.id,POSES[s.id].s&&s.side==='R'?1:0],cC=s=>[s.id,POSES[s.id].s?2:1],cG=t=>['_',VO.st.indexOf(t)];
+const cL=s=>[s.id,POSES[s.id].s&&isR(s)?1:0],cC=s=>[s.id,POSES[s.id].s?2:1],cG=t=>['_',VO.st.indexOf(t)];
 const ahead=i=>{if(LANG!=='en'||!ac||!P)return;const w=new Set(['_',...seq.slice(Math.max(0,i),i+3).map(s=>s.id)]);for(const k in vd)if(!w.has(k))delete vd[k];w.forEach(dec)};// chỉ giữ vài thế gần nhất trong bộ nhớ
 const say=async(t,c)=>{
   if(LANG!=='en'||!c||!ac){tts(t);return}
