@@ -46,7 +46,7 @@ section{padding-block:clamp(32px,5vw,60px)}
 dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding:22px;width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}dialog::backdrop{background:#1b0715bb}
 #dx{flex:none}div.dt{opacity:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.de{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}.de>svg{background:var(--card);border-radius:16px}.de p{margin-top:10px}.de .acts{margin-top:16px}
 #play{--sun:#7a3357;position:fixed;inset:0;z-index:9;background:var(--field);color:var(--fink);display:flex;flex-direction:column;padding:14px max(16px,3vw) 18px;gap:8px}
-#seg{display:flex;gap:3px;height:7px}#seg i{background:color-mix(in srgb,var(--fink) 20%,transparent);border-radius:4px;overflow:hidden}#seg i::before{content:'';display:block;height:100%;width:var(--p,0%);background:var(--hot)}
+#seg{display:flex;gap:3px;height:7px}#seg i{background:color-mix(in srgb,var(--fink) 20%,transparent);border-radius:4px;overflow:hidden}#seg.x{border-radius:4px;overflow:hidden}#seg.x i{border-radius:0}#seg i::before{content:'';display:block;height:100%;width:var(--p,0%);background:var(--hot)}
 .pt{display:flex;justify-content:space-between;align-items:center;gap:10px}.pm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);grid-template-rows:minmax(0,1fr);gap:20px}.pf{position:relative;min-width:0;min-height:0}#pfig{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .pi{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px}.pi h2{font-size:clamp(34px,4.4vw,54px)}#pc{font:400 clamp(58px,8.4vw,104px)/1 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums}#pc.wait{opacity:.3}#ps{font-weight:600;font-size:18px}#pq{max-width:34ch}
 .nx{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:15px}.nx svg{width:68px!important;background:color-mix(in srgb,var(--bg) 45%,transparent);border-radius:12px}
@@ -994,7 +994,7 @@ function generate(o){
   return null;
 }
 // ===== Nhịp tập: vào thế không tính giờ, vào xong và nghe xong hướng dẫn thì mọi thế giữ đều nhau =====
-const MOVE=5,HOLD=10,holdOf=id=>id==='savas'?60:HOLD;
+const MOVE=5,HOLD=5,holdOf=id=>id==='savas'?60:HOLD;
 
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
@@ -1017,7 +1017,7 @@ const remember=id=>{let x=log.find(x=>x.t===P.sid);if(!x)log.push(x={t:P.sid,ids
 const memo=()=>{const c=log.filter(x=>x.ids.length>2&&dayNo(Date.now())-dayNo(x.t)<7).length;$('mem').hidden=!c;$('memt').textContent=tt(`App nhớ ${c} buổi tập trong 7 ngày qua và ưu tiên thế lâu chưa tập.`,`${c} practice${c>1?'s':''} remembered from the past 7 days. Poses you haven't done lately come first.`)};
 const chips=(el,list,on,fn)=>{el.innerHTML=list.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${on(v)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b){fn(b.dataset.v);form()}}};
 // Ước lượng: mỗi thế mất khoảng 17 giây kể cả lúc vào thế
-const guessN=m=>Math.max(5,Math.round((m*60-50)/17));
+const guessN=m=>Math.max(5,Math.round((m*60-55)/12));
 const sum=a=>a.reduce((x,y)=>x+y,0);
 function form(){
   store('form',o);
@@ -1031,7 +1031,7 @@ function setFlow(s,t,nt=()=>'',fr=[]){seq=s;fresh=fr;title=t;note=nt;draw()}
 function make(){
   const mem=recent(log),seen={...mem};if(!title)for(const s of seq)seen[s.id]=(seen[s.id]||0)+.4; // khác cả flow đang hiện
   const nt=[],want=o.min*60;let r=null,n=guessN(o.min),gap=1e9;
-  for(let k=0;k<3&&gap>want*.06;k++){const q=generate({...o,n,seen});if(!q)break;const t=sum(timing(q.seq));if(Math.abs(t-want)<gap){gap=Math.abs(t-want);r=q;r.t=t}n=Math.max(5,Math.round(q.seq.length+(want-t)/17));if(q.n)break}
+  for(let k=0;k<3&&gap>want*.06;k++){const q=generate({...o,n,seen});if(!q)break;const t=sum(timing(q.seq));if(Math.abs(t-want)<gap){gap=Math.abs(t-want);r=q;r.t=t}n=Math.max(5,Math.round(q.seq.length+(want-t)/12));if(q.n)break}
   if(!r){note=()=>tt('Chưa tìm được chuỗi an toàn nối hai tư thế này với lựa chọn hiện tại. Hãy bỏ bớt vùng cần tránh, tăng mức độ, hoặc đổi thế đầu hay thế cuối. Flow cũ được giữ nguyên.','No safe sequence connects these two poses with your current choices. Remove an area to go easy on, raise the level, or change the first or last pose. Your previous flow is still here.');if(seq.length)draw();return false}
   if(r.t>want*1.15)nt.push(()=>tt(`Cần ${r.seq.length} tư thế để đi từ thế đầu đến thế cuối mà cơ thể kịp chuẩn bị, nên flow dài hơn thời gian bạn chọn.`,`It takes ${r.seq.length} poses to get from the first pose to the last with enough preparation, so this flow runs longer than the time you picked.`));
   const z=POSES[r.seq.at(-1).id];if(z.int>=3)nt.push(()=>tt('Flow kết thúc ở một thế mạnh. Sau khi xong, hãy nằm nghỉ Savasana vài phút.','This flow ends on a strong pose. Rest in Savasana for a few minutes afterwards.'));
@@ -1041,8 +1041,8 @@ function draw(){
   F=faces(seq);T=timing(seq,F);
   const tot=sum(T),n=seq.length;$('ft').textContent=(title?ttl(title,seq)+': ':tt('Flow ','Your flow: '))+tt('khoảng ','about ')+Math.round(tot/60)+tt(' phút, ',' min, ')+n+tt(' tư thế',' poses');
   const two=new Set(seq.filter(s=>s.side).map(s=>s.id)).size;
-  $('fs').textContent=tt(`Từ ${nm(seq[0])} đến ${nm(seq[n-1])}.${two?` ${two} thế được tập đủ hai bên.`:''} Bạn thong thả vào thế và nghe hướng dẫn, lúc này chưa tính giờ. Vào xong thì giữ 10 giây, có đếm ngược${seq.some(s=>s.id==='savas')?', riêng Savasana giữ 1 phút':''}. Tập theo hình như soi gương: hình nghiêng hay nhấc chân về phía nào thì bạn làm về phía đó. Khi nhãn ghi chân phải hay chân trái thì làm theo nhãn. Bấm vào một thế để xem hoặc đổi.`,
-   `From ${nm(seq[0])} to ${nm(seq[n-1])}.${two?` ${two} pose${two>1?'s are':' is'} practiced on both sides.`:''} Take your time getting into each pose while you hear the instructions; the clock is off. Then hold for 10 seconds with a countdown${seq.some(s=>s.id==='savas')?' (1 minute for Savasana)':''}. Follow the figure like a mirror: whichever way it leans or lifts, you go that way too. When a label names the right or left leg, follow the label. Tap a pose to see it or swap it.`);
+  $('fs').textContent=tt(`Từ ${nm(seq[0])} đến ${nm(seq[n-1])}.${two?` ${two} thế được tập đủ hai bên.`:''} Bạn thong thả vào thế và nghe hướng dẫn, lúc này chưa tính giờ. Vào xong thì giữ ${HOLD} giây, có đếm ngược${seq.some(s=>s.id==='savas')?', riêng Savasana giữ 1 phút':''}. Tập theo hình như soi gương: hình nghiêng hay nhấc chân về phía nào thì bạn làm về phía đó. Khi nhãn ghi chân phải hay chân trái thì làm theo nhãn. Bấm vào một thế để xem hoặc đổi.`,
+   `From ${nm(seq[0])} to ${nm(seq[n-1])}.${two?` ${two} pose${two>1?'s are':' is'} practiced on both sides.`:''} Take your time getting into each pose while you hear the instructions; the clock is off. Then hold for ${HOLD} seconds with a countdown${seq.some(s=>s.id==='savas')?' (1 minute for Savasana)':''}. Follow the figure like a mirror: whichever way it leans or lifts, you go that way too. When a label names the right or left leg, follow the label. Tap a pose to see it or swap it.`);
   const nx=note();$('note').hidden=!nx;$('note').textContent=nx;$('te').textContent=mmss(tot);
   $('arc').innerHTML=seq.map((s,i)=>`<button data-i="${i}" style="flex-grow:${s.id==='savas'?3:1};height:${POSES[s.id].int*20}%" title="${esc(nm(s)+' '+sd(s))}" aria-label="${i+1}. ${esc(nm(s)+' '+sd(s))}"></button>`).join('');
   const cut=n<8?[[tt('Cả chuỗi','Whole flow'),'',0,n]]:tt([['Khởi động','Làm ấm khớp',0,.2],['Dựng sức','Chân, hông, trục thân',.2,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]],[['Warm up','Loosen the joints',0,.2],['Build','Legs, hips, core',.2,.5],['Peak','The hardest part',.5,.78],['Wind down','Slow the heart, rest',.78,1]]).map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
@@ -1128,7 +1128,7 @@ function play(fast){
   try{navigator.wakeLock?.request('screen').then(w=>wl=w).catch(()=>{})}catch{}
   const d=fast?seq.map(()=>8):T.slice();P={fast,sid:Date.now(),d,i:-1,t:0,h:-1,run:true,ph:''};// t: giây vào thế, h: giây đã giữ (-1 là đang vào thế)
   if(LANG==='en')(async()=>{for(const k of new Set(['_',...seq.map(s=>s.id)]))await raw(k)})();// i=-1: chuẩn bị
-  $('seg').style.gap=d.length>40?'1px':'';$('seg').innerHTML=d.map(x=>`<i style="flex:${x}"></i>`).join('');$('play').hidden=false;document.body.style.overflow='hidden';sndL();$('cp').textContent=PA();$('cp').focus();show();tick(0);
+  $('seg').style.gap=d.length>120?0:d.length>40?'1px':'';$('seg').classList.toggle('x',d.length>120);$('seg').innerHTML=d.map(x=>`<i style="flex:${x}"></i>`).join('');$('play').hidden=false;document.body.style.overflow='hidden';sndL();$('cp').textContent=PA();$('cp').focus();show();tick(0);
 }
 function quit(){P=null;memo();$('play').hidden=true;document.body.style.overflow='';hush();SES('auto');try{wl?.release()}catch{}wl=null;$(from).focus({preventScroll:true})}
 const label=s=>nm(s)+(s.side?', '+sd(s):'');
@@ -1150,14 +1150,14 @@ function timing(q,f=faces(q)){return q.map((s,i)=>Math.max(enter(q,i,f),heard(q,
 const lessons=i=>i>0&&!P.fast&&!calm?steps(V(i-1),V(i)):null;
 function tick(dt){
   const n=seq.length;if(P.i>=n)return;if(P.run){if(P.h<0)P.t+=dt;else P.h+=dt}
-  const H=()=>P.fast?5:holdOf(seq[P.i].id);
+  const H=()=>P.fast?5:holdOf(seq[Math.max(0,P.i)].id);
   if(P.i<0?P.t>=5:P.h>=H()){P.t=0;P.h=-1;P.i++;show();if(P.i>=n){[...$('seg').children].forEach(e=>e.style.setProperty('--p','100%'));return}}
   const i=P.i,t=P.t,s=seq[Math.max(0,i)],up=i>0&&upKey(V(i-1),V(i)),ls=lessons(i),mv=i<0?5:!i?0:P.fast?3:enter(seq,i,F);
   if(i>=0&&P.h<0&&P.run&&t>=mv&&(P.fast||!talking()))P.h=0;
   const hold=P.h>=0,left=i<0?5-t:hold?H()-P.h:H();
   const GO2=tt('Vào thế','Move into the pose');
   const k=i>0&&!calm?Math.min(1,t/mv):1,ts=ls&&k<1?teach(V(i-1),ls,k):null,ph=i<0?tt('Vào vị trí','Get in place'):hold?'':ts?ls[ts.i].t:up&&k<1?(k<.6?tt('Vươn cao, kéo dài hai sườn','Reach up, lengthen both sides'):UP2[s.id]?tt('Nghiêng sang bên','Bend to the side'):GO2):GO2;
-  const br=Math.max(0,P.h)%10/1.25,tx=ph||(br<4?tt('Hít vào','Inhale'):tt('Thở ra','Exhale'));
+  const cy=Math.min(10,H()),br=Math.max(0,P.h)%cy/cy*8,tx=ph||(br<4?tt('Hít vào','Inhale'):tt('Thở ra','Exhale'));
   if(tx!==P.ph){P.ph=tx;$('ps').textContent=tx;if(ts)say((ts.i?'':label(s)+'. ')+tx,ts.i?[cG(tx)]:[cL(s),cG(tx)]);}
   if(hold&&!P.rung){P.rung=true;bell(660,.1);if(!P.fast){remember(s.id);say(tt('Giữ','Hold'),[cG('Hold')])}}
   $('pc').textContent=left<60?Math.ceil(left):mmss(left);$('pc').classList.toggle('wait',i>=0&&!hold);
