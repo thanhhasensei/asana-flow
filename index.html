@@ -1076,13 +1076,23 @@ $('start').onclick=()=>{hit('bat-dau-tap','Bấm Bắt đầu tập');play(false
 addEventListener('keydown',e=>{if(!P)return;if(e.key==='Escape')quit();else if(e.key==='ArrowRight')jump(1);else if(e.key==='ArrowLeft')jump(-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(e.key==='Tab'){const f=[...$('play').querySelectorAll('button')],a=f.indexOf(document.activeElement);e.preventDefault();f[(a+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 let last=performance.now();
 const loop=t=>{const dt=Math.min(1,(t-last)/1000);last=t;if(P)tick(dt);requestAnimationFrame(loop)};
-// ---- Đổi ngôn ngữ: ?lang=en trong link được ưu tiên, rồi đến lựa chọn đã lưu, mặc định tiếng Việt
+// ---- Ngôn ngữ: ?lang=en trong link được ưu tiên, rồi đến lựa chọn đã nhớ. Lần đầu thì theo quốc gia của IP: Việt Nam dùng tiếng Việt, nơi khác dùng tiếng Anh
 const STAT=[...document.querySelectorAll('[data-en],[data-ena],[data-enp]')].map(e=>({e,vi:e.innerHTML,a:e.getAttribute('aria-label'),p:e.placeholder}));
 function setLang(l){LANG=l==='en'?'en':'vi';document.documentElement.lang=LANG;[LV,AV,BN]=TB();
   for(const{e,vi,a,p}of STAT){const d=e.dataset;if(d.en)e.innerHTML=tt(vi,d.en);if(d.ena)e.setAttribute('aria-label',tt(a,d.ena));if(d.enp)e.placeholder=tt(p,d.enp)}
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG))}
-document.querySelector('.lang').onclick=e=>{const l=e.target.closest('[data-lang]')?.dataset.lang;if(!l||l===LANG)return;setLang(l);store('lang',l);memo();form();list();libr();draw()};
-const ql=new URLSearchParams(location.search).get('lang');setLang(ql==='en'||ql==='vi'?ql:store('lang'));
+document.querySelector('.lang').onclick=e=>{const l=e.target.closest('[data-lang]')?.dataset.lang;if(l){store('lang',l);swLang(l)}};
+function swLang(l){if(l===LANG)return;setLang(l);memo();form();list();libr();draw()}
+const okL=l=>l==='en'||l==='vi',ql=new URLSearchParams(location.search).get('lang'),known=okL(ql)?ql:store('lang');
+// Chưa biết thì đoán theo múi giờ để hiện ngay, rồi hỏi quốc gia; không hỏi được (mất mạng, bị chặn) thì giữ bản đoán, lần sau hỏi lại
+const guess=()=>{try{return/^Asia\/(Ho_Chi_Minh|Saigon|Hanoi)$/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'vi':'en'}catch{return'vi'}};
+setLang(okL(known)?known:guess());
+if(okL(ql)&&!okL(store('lang')))store('lang',ql);
+if(!okL(known))(async()=>{for(const u of['https://api.country.is/','https://get.geojs.io/v1/ip/country.json'])try{
+  const c=(await(await fetch(u,{signal:AbortSignal.timeout(3000),credentials:'omit',referrerPolicy:'no-referrer'})).json()).country;
+  if(!/^[A-Z]{2}$/.test(c))continue;
+  if(okL(store('lang')))return; // người dùng đã tự bấm chọn trong lúc chờ
+  const l=c==='VN'?'vi':'en';store('lang',l);if(!P)swLang(l);return}catch{}})();
 memo();form();list();libr();if(!make()){o={start:'mount',end:null,min:10,n:20,lvl:1,avoid:''};note=()=>'';form();make()}requestAnimationFrame(loop);
 }
 </script></body></html>
