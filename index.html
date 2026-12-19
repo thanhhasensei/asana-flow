@@ -47,7 +47,7 @@ dialog{border:0;border-radius:20px;background:var(--bg);color:var(--ink);padding
 #dx{flex:none}div.dt{opacity:1;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.de{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px}.de>svg{background:var(--card);border-radius:16px}.de p{margin-top:10px}.de .acts{margin-top:16px}
 #play{--sun:#7a3357;position:fixed;inset:0;z-index:9;background:var(--field);color:var(--fink);display:flex;flex-direction:column;padding:14px max(16px,3vw) 18px;gap:8px}
 #seg{display:flex;gap:3px;height:7px}#seg i{background:color-mix(in srgb,var(--fink) 20%,transparent);border-radius:4px;overflow:hidden}#seg.x{border-radius:4px;overflow:hidden}#seg.x i{border-radius:0}#seg i::before{content:'';display:block;height:100%;width:var(--p,0%);background:var(--hot)}
-.pt{display:flex;justify-content:space-between;align-items:center;gap:10px}.pm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);grid-template-rows:minmax(0,1fr);gap:20px}.pf{position:relative;min-width:0;min-height:0}#pfig{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px}.pm{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);grid-template-rows:minmax(0,1fr);gap:20px}#rv{position:absolute;top:6px;left:0;right:0;margin:auto;width:fit-content;max-width:94%;z-index:1;padding:5px 14px;border-radius:99px;background:color-mix(in srgb,var(--fink) 14%,transparent);font-size:15px;font-weight:600;text-align:center}#rv:empty{display:none}.pf{position:relative;min-width:0;min-height:0}#pfig{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .pi{position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px}.pi h2{font-size:clamp(34px,4.4vw,54px)}#pc{font:400 clamp(58px,8.4vw,104px)/1 'Be Vietnam Pro',sans-serif;font-variant-numeric:tabular-nums}#pc.wait{opacity:.3}#ps{font-weight:600;font-size:18px}#pq{max-width:34ch}
 .nx{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:15px}.nx svg{width:68px!important;background:color-mix(in srgb,var(--bg) 45%,transparent);border-radius:12px}
 .ctl{position:relative;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.ctl button{min-width:92px;min-height:52px;background:var(--bg);color:var(--ink);font-weight:600}.ctl .go{background:var(--hot);color:var(--hotink);min-width:140px}
@@ -89,7 +89,7 @@ footer{font-size:14px;color:var(--soft);padding-bottom:36px}.cf{margin:14px 0 0}
 <footer><div class="w"><span data-en="This app suggests a sequence. It does not replace a teacher or a doctor. Stop at once if you feel sharp pain, dizziness or numbness. If you are pregnant, recovering from surgery, or have a spine or heart condition, glaucoma or high blood pressure, ask your doctor before practicing.">App gợi ý thứ tự tập, không thay giáo viên hay bác sĩ. Dừng ngay khi đau nhói, chóng mặt hoặc tê. Nếu đang mang thai, mới phẫu thuật, có bệnh cột sống, tim mạch, tăng nhãn áp hoặc huyết áp cao, hãy hỏi bác sĩ trước khi tập.</span><p class="cf"><button class="cfb" data-coffee data-en="If Asana Flow helps you practice more often, buy me a coffee ☕">Nếu Asana Flow giúp bạn tập đều hơn, mời mình một ly cà phê ☕</button></p></div></footer>
 <dialog id="dlg" aria-labelledby="dh"><div class="dt"><h2 id="dh"></h2><button class="line" id="dx" data-en="Close">Đóng</button></div><div id="db"></div></dialog>
 <div id="play" role="dialog" aria-modal="true" aria-label="Màn hình tập" data-ena="Practice screen" hidden><div id="seg"></div><div class="pt"><span id="pn"></span><span class="acts"><button id="snd"></button><button id="px" data-en="Exit">Thoát</button></span></div>
- <div class="pm"><div class="pf"><svg id="pfig" viewBox="-135 -208 270 225" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle class="sun" id="psun" cy="-88" r="100"/><rect class="floor" x="-900" y="0" width="1800" height="60"/><g id="pg"></g><clipPath id="lc"><circle r="50"/></clipPath><g id="lens" transform="translate(84 -150)" visibility="hidden"><circle r="50" class="lb"/><g clip-path="url(#lc)"><g id="lg2"></g></g><circle r="50" class="lr"/><text id="lt" y="62" text-anchor="middle"></text></g></svg></div>
+ <div class="pm"><div class="pf"><p id="rv"></p><svg id="pfig" viewBox="-135 -208 270 225" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><circle class="sun" id="psun" cy="-88" r="100"/><rect class="floor" x="-900" y="0" width="1800" height="60"/><g id="pg"></g><clipPath id="lc"><circle r="50"/></clipPath><g id="lens" transform="translate(84 -150)" visibility="hidden"><circle r="50" class="lb"/><g clip-path="url(#lc)"><g id="lg2"></g></g><circle r="50" class="lr"/><text id="lt" y="62" text-anchor="middle"></text></g></svg></div>
  <div class="pi"><h2 id="pt"></h2><p id="pq"></p><div id="pc"></div><div id="ps" role="status"></div><div class="nx" id="pnx"></div></div></div>
  <div class="ctl"><button id="cb" data-en="Previous">Thế trước</button><button class="go" id="cp">Tạm dừng</button><button id="cn" data-en="Next">Thế sau</button></div></div>
 <script>// P(id, tên, sanskrit, nhóm, cấp, cường độ 1-5, cột sống -3 gập..+3 ngửa, [khoảng hợp lý trong buổi], lời nhắc, hình, tùy chọn)
@@ -228,7 +228,7 @@ P('strads','Dang chân nghiêng sườn','Parivrtta Upavistha Konasana','SI',2,2
 P('janut','Đầu chạm gối vặn mình','Parivrtta Janu Sirsasana','SI',2,2,0,[.5,.92],'Một chân gập, bàn chân áp đùi trong. Nghiêng sườn xuống chân duỗi, tay dưới nắm bàn chân, tay trên vòng qua tai nắm mũi chân. Xoay ngực mở lên trần.',{y:12,t:[34,6,0],aN:['@',77,11,40,-1],aF:[25,-52,-60],lN:[-2,-2,80],lF:[-184,-8,-5],w:1},{s:1,pre:['strad','strads','badd'],nxt:['strad','strads','badd','staff','compass']});
 P('ubhaya','Con thuyền dang chân','Ubhaya Padangusthasana','SI',3,4,0,[.48,.85],'Nắm hai ngón chân cái, ngả nhẹ trên xương ngồi rồi duỗi hai chân sang hai bên. Nâng ngực, lưng dài, mắt nhìn một điểm.',{y:11,t:[90,90,90],aN:['@',57,56,30,-1],lN:[38,38,70,.82,.82],w:1},{av:'b',pre:['strad','badd'],nxt:['strad','badd']});
 P('compass','La bàn','Parivrtta Surya Yantrasana','SI',3,4,0,[.55,.85],'Đặt một chân lên vai cùng bên, tay bên đó chống sàn. Tay kia vòng qua đầu nắm bàn chân, rồi duỗi chân dần và xoay ngực mở ra. Dừng nếu căng sau đùi.',{y:12,t:[70,56,80],aN:['@',45,13.5,-70,-1],aF:[105,4,-6,1.05,1.1],lN:[64,64,76,.9,.9],lF:[-182,-4,-8,.9,.95],w:1},{s:1,pre:['janut','strads','cradle','badd'],nxt:['badd','strad','sukha','janut']});
-P('marich','Ngồi vặn cột sống','Ardha Matsyendrasana','SI',1,2,0,[.45,.93],'Một gối dựng, khuỷu tay đối bên tựa ngoài gối, tay kia chống sàn sau lưng. Lưng thẳng rồi mới xoay, mặt nhìn qua vai ra sau.',{y:11,t:[96,96,93],ts:.88,aN:[-39,80,84],aF:['@',-30,3.5,180,-1],lN:[-2,-173,-178,.79,.92],lF:['@',31,8,-4,1],w:.8,turn:-1},{s:1});
+P('marich','Ngồi vặn cột sống','Ardha Matsyendrasana','SI',1,2,0,[.45,.93],'Một gối dựng, khuỷu tay đối bên tựa ngoài gối, tay kia chống sàn sau lưng. Lưng thẳng rồi mới xoay, mặt nhìn qua vai ra sau.',{y:11,t:[94,94,92],ts:.9,aN:[-40,84,86],aF:['@',-30,3.5,180,-1],lN:[-3,-172,-178,.86,.92],lF:['@',31,4.5,-3,1],w:.8,turn:-1,rear:1},{s:1});
 P('cradle','Bế cẳng chân','Hindolasana','SI',1,2,0,[.45,.88],'Nâng cẳng chân ngang trước ngực, một tay ôm gối, tay kia đỡ bàn chân. Đung đưa nhẹ như bế em bé.',{y:11,t:[96,94,86],aN:['@',27,29,55,-1],aF:['@',20,44,-20,-1],lN:[42,185,110,1.05,.4],lF:SITL},{s:1});
 P('heron','Con diệc','Krounchasana','SI',2,3,-1,[.5,.88],'Duỗi một chân lên cao, giữ ngực mở, gối có thể hơi chùng.',{y:11,t:[98,94,94],aN:[8,20],lN:[58,58,50],lF:[10,-166,-170,.85,.7]},{s:1});
 P('boath','Nửa con thuyền','Ardha Navasana','SI',1,3,0,[.38,.8],'Ngả lưng thẳng, cẳng chân song song sàn, siết bụng.',{y:11,t:[120,112,104],aN:[-12,-4],lN:[46,-4,20]});
@@ -497,20 +497,20 @@ function solve(f){
   const ml=s=>s[0]==='@'?['@',-s[1],s[2],mir(s[3]??0),-(s[4]??1)]:m(s);
   const hx=7*w*cs(f.hip||0),hy=7*w*sn(f.hip||0),aF=f.aF||(front?m(f.aN):f.aN),lF=f.lF||(front?ml(f.lN):f.lN);
   return[a,b,n,ts,...limb(f.aN,sx+o[0],sy+o[1],L.ua,L.fa,1,-1),...limb(aF,sx-o[0],sy-o[1],L.ua,L.fa,1,-1),
-    ...limb(f.lN,hx,f.y+hy,L.t,L.s,0,1),...(x=>front&&!f.lF?leg0(x):x)(limb(lF,-hx,f.y-hy,L.t,L.s,0,front&&!f.lF?-1:1)),w,f.top?1:0,f.bk||0,f.bow||0,f.hid||0,f.turn||0,f.hip||0,f.ft||0,f.fb||0,f.wrap||0]; // fb: riêng bàn chân sau xoay chếch; hip: góc trục hông; kèm cờ bàn chân hướng về người xem
+    ...limb(f.lN,hx,f.y+hy,L.t,L.s,0,1),...(x=>front&&!f.lF?leg0(x):x)(limb(lF,-hx,f.y-hy,L.t,L.s,0,front&&!f.lF?-1:1)),w,f.top?1:0,f.bk||0,f.bow||0,f.hid||0,f.turn||0,f.hip||0,f.ft||0,f.fb||0,f.wrap||0,f.rear||0]; // fb: riêng bàn chân sau xoay chếch; hip: góc trục hông; kèm cờ bàn chân hướng về người xem
 }
 const cache={};
 function vec(id,side){
   const k=id+(side==='L'?'L':'');if(cache[k])return cache[k];
   const p=POSES[id],v=solve(p.f);if(side!=='L')return cache[k]=v;
   const aN=v.slice(4,9),aF=v.slice(9,14),lN=v.slice(14,19),lF=v.slice(19,24),w=v[24];
-  if(v[25]){const m=x=>[-x[0],-x[1],-x[2],x[3],x[4]];return cache[k]=[...v.slice(0,4),...m(aF),...m(aN),...m(lF),...m(lN),w,1,0,v[27],0,-v[29],0,0,0,0]}
-  return cache[k]=[...v.slice(0,4),...aF,...aN,...lF,...lN,-w,0,v[26],v[27],-v[28],v[29],v[30],v[31],-v[32],-v[33]];
+  if(v[25]){const m=x=>[-x[0],-x[1],-x[2],x[3],x[4]];return cache[k]=[...v.slice(0,4),...m(aF),...m(aN),...m(lF),...m(lN),w,1,0,v[27],0,-v[29],0,0,0,0,v[34]]}
+  return cache[k]=[...v.slice(0,4),...aF,...aN,...lF,...lN,-w,0,v[26],v[27],-v[28],v[29],v[30],v[31],-v[32],-v[33],v[34]];
 }
 // Hướng người: 1 = quay phải, -1 = quay trái. Bên phải quay phải, bên trái quay trái.
 // Nằm ngửa thì không xoay cả người, chỉ đổi chân.
 const leg0=x=>{if(x[0]>120&&x[0]<200){x[0]-=360;if(x[1]-x[0]>300)x[1]-=360}return x};
-const mirV=v=>{const m=x=>[mir(x[0]),mir(x[1]),mir(x[2]),x[3],x[4]];return[180-v[0],180-v[1],180-v[2],v[3],...m(v.slice(9,14)),...m(v.slice(4,9)),...leg0(m(v.slice(19,24))),...leg0(m(v.slice(14,19))),v[24],v[25],-v[26],v[27],-v[28],-v[29],-v[30],v[31],-v[32],-v[33]]};
+const mirV=v=>{const m=x=>[mir(x[0]),mir(x[1]),mir(x[2]),x[3],x[4]];return[180-v[0],180-v[1],180-v[2],v[3],...m(v.slice(9,14)),...m(v.slice(4,9)),...leg0(m(v.slice(19,24))),...leg0(m(v.slice(14,19))),v[24],v[25],-v[26],v[27],-v[28],-v[29],-v[30],v[31],-v[32],-v[33],v[34]]};
 // Thế chống tay, quỳ bốn điểm, bồ câu, nằm ngửa: đổi bên thì giữ nguyên hướng, chỉ đổi tay chân.
 const keeps=id=>['SU','AR'].includes(POSES[id].base)||['birdd','pigeon','pigeonz','pigeonk','camelh','crow1'].includes(id);
 const swapV=v=>[...v.slice(0,4),...v.slice(9,14),...v.slice(4,9),...v.slice(19,24),...v.slice(14,19),-v[24],v[25],-v[26],v[27],-v[28],v[29],v[30],v[31],-v[32],-v[33]]; // cùng một hình, đổi tên tay chân
@@ -740,7 +740,7 @@ const BODY={leg:.85,arm:.82,trunk:.88,waist:.84,head:.94,sh:.91,hip:.88,foot:.88
 function figure(v,px,H){
   const AR=BODY.arm,g=joints(v),{J}=g;if(H!==undefined)g.lo=Math.min(g.lo,-H);
   if(Math.abs(v[24])>=.5){const pull=(q,o,k)=>[o[0]+(q[0]-o[0])*k,o[1]+(q[1]-o[1])*k];for(const k of['aN','aF'])J[k]=[pull(J[k][0],J.s,BODY.sh),...J[k].slice(1)];for(const k of['lN','lF'])J[k]=[pull(J[k][0],[0,0],BODY.hip),...J[k].slice(1)]}
-  const ox=px===undefined?-g.cx:px,w=Math.abs(v[24]),sw=Math.sign(v[24])||1,tp=v[25],up=tp*Math.max(8,46-g.h/2),bk=v[26],front=w>=.5;
+  const ox=px===undefined?-g.cx:px,w=Math.abs(v[24]),sw=Math.sign(v[24])||1,tp=v[25],up=tp*Math.max(8,46-g.h/2),bk=v[26],front=w>=.5,rr=REAR||front&&(v[34]||0)>.02;
   if(front)J.hd=[J.hd[0]+2.2*cs(v[2]),J.hd[1]+2.2*sn(v[2])]; // nhìn thẳng: cổ dài hơn một chút
   const S=p=>[p[0]+ox,Math.min(-(p[1]-g.lo),.4)-up],f2=p=>n1(p[0])+' '+n1(p[1]);
   const path=(c,P)=>`<path class="${c}" d="${typeof P==='string'?P:curve(P)}"/>`;
@@ -772,24 +772,26 @@ function figure(v,px,H){
   const dotS=(q,rr,c)=>{const z=S(q);return`<circle class="${c}" cx="${n1(z[0])}" cy="${n1(Math.min(z[1],.4-rr))}" r="${rr}"/>`},tight=x=>smooth(70,115,Math.abs(near(x[0],x[1])-x[1]));
   const FT=[[-4.2,-.4],[-4,-3.3],[-1.4,-4.4],[2.6,-3.8],[6.4,-3.4],[10.4,-4.3],[14.2,-4.1],[15.7,-2.9],[14.9,-1.5],[11,-.1],[6.6,1.9],[3,3.6],[-2.7,3.2]];
   const FF=[[-2.7,1.5],[-2.9,-2],[-3.6,-6],[-4,-8.4],[-2.2,-9.8],[1,-10.1],[4.4,-9.9],[6.6,-9],[6.7,-7.4],[5.3,-5],[3.8,-2],[2.8,.6],[2.5,2.4]];
-  const leg=(a,x,c,k,o,tf)=>{const e=x[2],s=x[1],fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*tf),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
+  const leg=(a,x,c,k,o,tf,u0=0)=>{const e=x[2],s=x[1],fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*tf),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
     const z=FF.map(([X,Y])=>S([a[2][0]+o*X*BODY.foot,a[2][1]+Y*ky])),P=q.map((p,i)=>[p[0]+(z[i][0]-p[0])*ff,p[1]+(z[i][1]-p[1])*ff]);
     // quỳ nhìn thẳng: cẳng chân hướng ra sau lưng, chỉ thấy đầu gối tì sàn và bàn chân ló ra phía sau
     if(front&&x[4]<.3&&sn(x[0])<-.88&&cs(x[1])*cs(x[1])>.6){
       const K=[a[1][0],a[1][1]+1.2],mid=[(a[0][0]+K[0])/2,(a[0][1]+K[1])/2],st=spine(a[0],mid,K),F=avg('lF',o>0?'lO':'lI',w),B=avg('lB',o>0?'lI':'lO',w),q1=strip(st,0,2,u=>F(u/2)+.25,u=>B(u/2)+.25,20,6,5.4);
       const ft=FT.map(p=>[p[0]*.72-1,p[1]*.8]),an=[a[2][0],a[2][1]+1];
       return OF(path(k,loc(an,e,ft,fl))+path(c,q1.d),path('sh',q1.s)+ln('cr',[[K[0]-2.6,K[1]+3.6],[K[0],K[1]+4.9],[K[0]+2.6,K[1]+3.6]].map(S))+ln('cr',[[K[0]-2.2,K[1]-2.4],[K[0],K[1]-3.4],[K[0]+2.2,K[1]-2.4]].map(S)))}
-    const sp=spine(a[0],a[1],a[2]),mF=avg('lF',o>0?'lO':'lI',w),mB=avg('lB',o>0?'lI':'lO',w),skin=strip(sp,1.6,2,mF,mB,6,0,2),q1=strip(sp,0,1.86,u=>mF(u)+.25,u=>mB(u)+.25,24,6);
+    const sp=spine(a[0],a[1],a[2]),mF=avg('lF',o>0?'lO':'lI',w),mB=avg('lB',o>0?'lI':'lO',w),skin=strip(sp,1.6,2,mF,mB,6,0,2),q1=strip(sp,u0,1.86,u=>mF(u)+.25,u=>mB(u)+.25,24,u0?0:6);
     const toes=ff>.6?[-1.6,.6,2.6,4.5].map(X=>ln('dt',[[X,-8.3],[X+.15,-9],[X+.1,-9.6]].map(([m,n])=>S([a[2][0]+o*m*BODY.foot,a[2][1]+n*ky])))).join(''):ff<.3?(tf>.1?'':ln('dt',loc(a[2],e,[[12.2,-1.5],[13,-2.1],[14.6,-2.2]],fl)))+ln('dt',loc(a[2],e,[[-1.2,-.4],[.2,-1.2],[1.2,-.2]],fl)):'';
     // nếp vải ở gối khi gập
     const bend=Math.abs(near(x[0],x[1])-x[1]),sgn=near(x[0],x[1])-x[1]>0?-1:1;let cr='';
     if(bend>35&&x[3]>.6&&x[4]>.6){const{p,t}=sp(1),N=[-t[1]*sgn,t[0]*sgn],m=bend>35?Math.min(1,(bend-35)/40):0;
       cr=`<g opacity="${n1(m*.7)}">`+[[0,0]].map(([i,j])=>ln('cr',[[4.6,.6],[2.6,-.6],[.6,-.2]].map(([n0,t0])=>S([p[0]+N[0]*n0+t[0]*t0,p[1]+N[1]*n0+t[1]*t0])))).join('')+'</g>'}
     const{p,t}=sp(1.84),W=mF(1.84),Wb=mB(1.84),cuff=ln('cr',[S([p[0]-t[1]*W,p[1]+t[0]*W]),S([p[0]+t[0]*.9,p[1]+t[1]*.9]),S([p[0]+t[1]*Wb,p[1]-t[0]*Wb])]);
+    if(u0){const ed=m=>`<path class="ed" d="${open([0,.2,.4,.6,.8,1].map(i=>{const u=u0-.06+(1.86-u0+.06)*i,{p,t}=sp(u),q=m>0?mF(u)+.25:-mB(u)-.25;return S([p[0]-t[1]*q,p[1]+t[0]*q])}))}"/>`;
+      return G(path(k,P)+path(k,skin.d))+path(c,q1.d)+path('sh',q1.s)+path(c,strip(sp,u0-.2,u0+.16,u=>mF(u)-.2,u=>mB(u)-.2,6).d)+ed(1)+ed(-1)+toes+cuff} // chỉ cẳng chân, mép trên để hở
     return OF(path(k,P)+path(k,skin.d)+path(c,q1.d)+(tight(x)>.05?dotS(a[1],n1(4.9*BODY.leg*tight(x)),c):''),path('sh',q1.s)+toes+cuff+cr)};
   // thân
   const M=J.m,E=J.s,C=[2*M[0]-E[0]/2,2*M[1]-E[1]/2],tsp=t=>{const x=2*(1-2*t)*C[0]+2*t*E[0],y=2*(1-2*t)*C[1]+2*t*E[1],d=Math.hypot(x,y)||1;return{p:[2*t*(1-t)*C[0]+t*t*E[0],2*t*(1-t)*C[1]+t*t*E[1]],t:[x/d,y/d]}};
-  const bent=v[27]>.4,SK=REAR?4.6:3.2,SR=bent||REAR?3.7*AR:2.2; // bent: gập người nhìn thẳng, vai nhìn từ trên xuống
+  const bent=v[27]>.4,SK=rr?4.6:3.2,SR=bent||rr?3.7*AR:2.2; // bent: gập người nhìn thẳng, vai nhìn từ trên xuống
   const tk=t=>BODY.trunk+(BODY.waist-BODY.trunk)*Math.max(0,1-Math.abs(t-.43)/.3),wB=t=>(lerpW(SHAPE.tB,t)*(1-w)+lerpW(SHAPE.tW,t)*w)*tk(t),wF=t=>(lerpW(SHAPE.tF,t)*(1-w)+lerpW(SHAPE.tW,t)*w)*tk(t); // F = bên phải hướng lên = phía trước
   const tr=(a,b,ex,c0,c1)=>strip(tsp,a,b,t=>wB(t)+ex,t=>wF(t)+ex,12,c0,c1);
   const on=(t,x,y=0)=>{const q=tsp(t);return S([q.p[0]+q.t[1]*x+q.t[0]*y,q.p[1]-q.t[0]*x+q.t[1]*y])};
@@ -801,15 +803,20 @@ function figure(v,px,H){
   const sig=front?sw:1;
   let body=G((bent?'':path('skN',nk.d))+(bent?dotS(J.aN[0],n1(SR),'skN')+dotS(J.aF[0],n1(SR),'skN'):front?path('skN',(()=>{const q=nsp(.4),[x,y]=q.t,P=d=>[[q.p[0]+y*3.4*d,q.p[1]-x*3.4*d],[E[0]+(J.aN[0][0]-E[0])*.5*d*sw+x*SK,E[1]+(J.aN[0][1]-E[1])*.5*d*sw+y*SK]];const a=P(1),b=P(-1),N=J.aN[0],F=J.aF[0],R1=sw>0?N:F,L1=sw>0?F:N,lo=tsp(.8).p;return[a[0],a[1],[R1[0]+x*SR,R1[1]+y*SR],lo,[L1[0]+x*SR,L1[1]+y*SR],b[1],b[0]].map(S)})())+dotS(J.aN[0],n1(SR),'skN')+dotS(J.aF[0],n1(SR),'skN'):dotS(tsp(.97).p,5.2,'skN'))+path('skN',sk.d)+path('top',tp1.d)+path('lgN',pant.d));
   const chin=nsp(.52);if(!bent)body+=path('sh',strip(nsp,.42,.86,nw,nw,4).d);
-  const trim=bent?'':front?(REAR?`<path class="st2" d="M${f2(on(.82,-7.4))}L${f2(on(.985,5.6,.6))}"/><path class="st2" d="M${f2(on(.82,7.4))}L${f2(on(.985,-5.6,.6))}"/>`:strap(7.6)+strap(-7.6)):strap(2.6)+(front&&!REAR?ln('dt',[on(.955,1.6),on(.94,4),on(.965,6.8)])+ln('dt',[on(.955,-1.6),on(.94,-4),on(.965,-6.8)]):'');body+=trim;
+  const trim=bent?'':front?(rr?`<path class="st2" d="M${f2(on(.82,-7.4))}L${f2(on(.985,5.6,.6))}"/><path class="st2" d="M${f2(on(.82,7.4))}L${f2(on(.985,-5.6,.6))}"/>`:strap(7.6)+strap(-7.6)):strap(2.6)+(front&&!rr?ln('dt',[on(.955,1.6),on(.94,4),on(.965,6.8)])+ln('dt',[on(.955,-1.6),on(.94,-4),on(.965,-6.8)]):'');body+=trim;
   body+=path('sh',tp1.s)+path('sh',pant.s)+ln('cr',[on(.375,-wB(.375)-.2),on(.35,0),on(.375,wF(.375)+.2)])+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
   if(!front)body+=ln('cr',[on(.56,wF(.56)-.4),on(.55,4),on(.6,1.5)]);
   const hp=hs(0,.36-.08*lean,-.35,3.2-1.2*lean,0),hip=path('lgN',hp.d)+path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
   // đầu
-  const h=J.hd,R=v[2]-90,tu=front?v[29]||0:0,side=!front||Math.abs(tu)>.55&&!REAR,mx=side&&tu<0?-1:1,hk=P=>P.map(q=>[q[0]*BODY.head*mx,q[1]*BODY.head]),HP=(c,P)=>path(c,loc(h,R,hk(P))),HL=(c,P)=>ln(c,loc(h,R,hk(P))),mirr=P=>P.map(p=>[-p[0],p[1]]);let head;
+  const h=J.hd,R=v[2]-90,tu=front?v[29]||0:0,side=!front||Math.abs(tu)>.55,mx=side&&tu<0?-1:1,hk=P=>P.map(q=>[q[0]*BODY.head*mx,q[1]*BODY.head]),HP=(c,P)=>path(c,loc(h,R,hk(P))),HL=(c,P)=>ln(c,loc(h,R,hk(P))),mirr=P=>P.map(p=>[-p[0],p[1]]);let head;
   const spot=(x,y,r,c)=>{const q=loc(h,R,hk([[x,y]]))[0];return`<circle class="${c}" cx="${n1(q[0])}" cy="${n1(q[1])}" r="${n1(r*BODY.head)}"/>`};
   const bunAt=(x,y)=>({s:spot(x,y,5,'hair'),o:HL('hl',[[x-3,y-1.6],[x-1.6,y+3.4],[x+2.6,y+2.4]])+HL('hl',[[x-1.4,y-2],[x+2.4,y-2.6],[x+2.6,y+.6]])});
-  if(side){ // nhìn ngang, hoặc thân mở mà mặt xoay hẳn sang bên
+  if(side&&rr&&front){const b=bunAt(-5.4,11.6);
+    head=G(b.s+HP('skN',[[.2,-8.4],[3.8,-9.8],[5.9,-8.6],[6.7,-6],[7.2,-4.4],[8.5,-3.5],[7.6,-1.2],[6.9,1.4],[7.2,4.4],[5.6,8.6],[0,10.6],[-7,7],[-8.4,0],[-5.4,-6]])
+      +HP('hair',[[6.9,6.2],[4.8,10.4],[-1,11.8],[-7.4,9],[-10,2.4],[-9,-4],[-6.6,-8.6],[-2.4,-9.8],[.6,-8],[2,-3.6],[3.6,.8],[5.6,3.4]]))+b.o
+      +HP('skN',[[.2,-.2],[1.8,.9],[3.1,-.4],[2.6,-2.8],[1.2,-4],[.4,-2.6]])+HL('dt',[[1,-.4],[2.6,-.4],[1.6,-2.6]])
+      +HL('hl',[[4.6,7.2],[-1,8.6],[-4.6,10.4]])+HL('hl',[[-1.2,-7.6],[-4.6,0],[-4.8,9]])+HL('hl',[[-5.6,-7],[-8,0],[-6.6,7.6]])+HL('hl',[[1.6,2.6],[-.6,6],[-3.6,9.6]])+spot(5.2,-5.2,1.3,'bl');
+  }else if(side){ // nhìn ngang, hoặc thân mở mà mặt xoay hẳn sang bên
     // búi tóc chạm sàn thì trượt quanh đầu, không lún xuống thảm
     let bx=-8.4,by=9.8;const br=12.9*BODY.head,wa=R+at(by,bx),need=(g.lo+4.7-h[1])/br;
     if(!front&&sn(wa)<need&&need<.5){const q=Math.asin(Math.max(-1,need))/R2D,na=cs(wa)>=0?q:180-q;bx=12.9*cs(na-R);by=12.9*sn(na-R)}
@@ -819,7 +826,7 @@ function figure(v,px,H){
       +HP('skN',[[-2.6,-.4],[-1,.7],[.3,-.6],[-.2,-3],[-1.6,-4.2],[-2.4,-2.8]])+HL('dt',[[-1.8,-.6],[-.2,-.6],[-1.2,-2.8]])
       +HL('hl',[[5.6,7.6],[-1,7.6],[-6.8,8.6]])+HL('hl',[[3.4,4.6],[-2.6,3.4],[-8.2,6.6]])+HL('hl',[[-4.8,-5.4],[-7.4,-.4],[-8,5]])
       +spot(4.5,-4.5,1.6,'bl')+HL('ln2',[[4.5,-.7],[5.6,-1.9],[7,-1.1]])+HL('ln2',[[4.5,-.7],[4.2,-.8],[3.9,-.4]])+HL('br',[[4.2,2],[5.8,3.1],[7.3,2.2]])+HP('lip',[[6.2,-6.8],[7.2,-6.2],[7.9,-6.4],[7.4,-6.9],[7.5,-7.4],[6.9,-7.6]]);
-  }else{const sh=P=>P.map(p=>[p[0]+tu*4,p[1]]),bw=v[27],dn=REAR||sn(v[2])<-.4&&tp<.5&&Math.abs(tu)<.2||bw>.8,dy=-9*bw,b=bunAt(0,14.8-13*bw),lw=y=>y+(-10-y)*bw,D=P=>P.map(p=>[p[0]+tu*4,p[1]+dy]);
+  }else{const sh=P=>P.map(p=>[p[0]+tu*4,p[1]]),bw=v[27],dn=rr||sn(v[2])<-.4&&tp<.5&&Math.abs(tu)<.2||bw>.8,dy=-9*bw,b=bunAt(0,14.8-13*bw),lw=y=>y+(-10-y)*bw,D=P=>P.map(p=>[p[0]+tu*4,p[1]+dy]);
     const face=[[0,-11.2],[2.3,-10.4],[5,-7],[6.9,-1.8],[7.3,4],[5,9.4],[0,10.8]],oval=[...face,...mirr(face.slice(1,-1)).reverse()];
     const ear=s=>HP('skN',[[s*6.8,.6],[s*8.3,.8],[s*8.5,-1.2],[s*7.4,-3.4],[s*6.6,-2.6]]);
     if(dn)head=G((bw>.3?'':b.s)+ear(1)+ear(-1)+HP('hair',[[0,-9.4],[4,-7.6],[7,-2.4],[8.4,4.4],[5.4,10.2],[0,11.9],[-5.4,10.2],[-8.4,4.4],[-7,-2.4],[-4,-7.6]])+(bw>.3?b.s:''))+[-6.4,-3.4,0,3.4,6.4].map(x=>HL('hl',[[x*.62,-8+Math.abs(x)*.5],[x*1.05,2],[x*.35,10.6]])).join('')+b.o;
@@ -852,23 +859,24 @@ function figure(v,px,H){
     thN=front?sw*sn(xN[2])*joined(J.aN[2]):1,thF=front?-sw*sn(xF[2])*joined(J.aF[2]):1;
   const cross=(x,s)=>{const a=near(s>0?x[0]-tq:180-x[0]+tq,0);return cs(a)<-.35||a<-140};
   const ov=Math.abs(bk)>.15&&Math.abs(bk)<.5?Math.sign(bk):0,bF=!front||bk>.5,bN=bk<-.5;
-  const fa=arm(J.aF,xF,hd>0||ob<-.15&&ob>-.5?'skU':front?'skN':'skF',thF,front&&!bent&&!REAR&&!(hd>0)&&!bF&&ov>=0&&!(ov&&cross(xF,-sw))),na=arm(J.aN,xN,hd<0||ob>.15&&ob<.5?'skU':'skN',thN,front&&!bent&&!REAR&&!(hd<0)&&!bN&&ov<=0&&!(ov&&cross(xN,sw)));
+  const fa=arm(J.aF,xF,hd>0||ob<-.15&&ob>-.5?'skU':front?'skN':'skF',thF,front&&!bent&&!rr&&!(hd>0)&&!bF&&ov>=0&&!(ov&&cross(xF,-sw))),na=arm(J.aN,xN,hd<0||ob>.15&&ob<.5?'skU':'skN',thN,front&&!bent&&!rr&&!(hd<0)&&!bN&&ov<=0&&!(ov&&cross(xN,sw)));
   const fl=leg(J.lF,v.slice(19,24),front&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front?'skN':'skF',front?-sw:1,turnFoot(v)[1]),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN',front?sw:1,turnFoot(v)[0]);
   const wr=Math.abs(v[33]||0)>.5?v[33]:0; // tay vòng dưới đùi: cánh tay trước đùi, cẳng tay khuất sau lưng
   if(wr){const n=wr>0,[q,x,t]=n?[J.aN,xN,thN]:[J.aF,xF,thF],u=arm(q,x,'skN',t,1,1);return{g,svg:fa+na+body+delt(n?J.aF:J.aN,n?xF:xN,n?-sw:sw,1)+head+fl+nl+u+delt(q,x,n?sw:-sw)+trim}}
-  if(hd){const L=hd>0?nl+fl:fl+nl;const yF=delt(J.aF,xF,-sw,hd>0),yN=delt(J.aN,xN,sw,hd<0);return{g,svg:REAR?L+body+head+(hd>0?fa+na:na+fa):fa+na+body+yF+yN+trim+head+L}}
+  if(hd){const L=hd>0?nl+fl:fl+nl;const yF=delt(J.aF,xF,-sw,hd>0),yN=delt(J.aN,xN,sw,hd<0);return{g,svg:rr?L+body+head+(hd>0?fa+na:na+fa):fa+na+body+yF+yN+trim+head+L}}
   if(ov)return{g,svg:body+head+(ov>0?fl+nl+delt(J.aN,xN,sw,1)+na+(cross(xF,-sw)?fa:fa+delt(J.aF,xF,-sw)):nl+fl+delt(J.aF,xF,-sw,1)+fa+(cross(xN,sw)?na:na+delt(J.aN,xN,sw)))};
   if(front&&v[27]>.4&&!tp)return{g,svg:fl+nl+body+head+fa+delt(J.aF,xF,-sw)+na+delt(J.aN,xN,sw)}; // gập về phía người xem: lưng, đầu, tay ở trước chân
   const mat=tp>.02?`<rect class="plan" x="-92" y="${n1(-g.h/2-36-up)}" width="184" height="72" rx="5" opacity="${n1(tp)}"/>`:'';
   // hai đùi tách nhau và cùng màu: vẽ viền trước, tô sau để đùi liền với hông ở mọi độ nghiêng
   const sep=Math.abs(near(v[14],v[19])-v[19]),one=front&&!tp&&!bent&&v[17]>.8&&v[22]>.8&&sep>35&&sep<200&&fl.o&&nl.o&&!(ob>.15&&ob<.5);
-  const xl=front&&!tp&&sn(v[19])*sn(v[20])<-.4&&cs(v[14])*cs(v[15])<-.8; // vặn cột sống: chân dựng bước chéo qua chân gập, chân gập nằm gần người xem nhất
-  // đùi dựng liền một đường với mông và eo, nằm trên chân gập; cẳng chân vẫn khuất sau chân gập
-  const thighUp=()=>{const a=J.lF,d=sw,sp=spine(a[0],a[1],a[2]),F=avg('lF',d>0?'lI':'lO',w),B=avg('lB',d>0?'lO':'lI',w),
-      e=(u,top)=>{const{p,t}=sp(u),n=[-t[1],t[0]],k=(n[1]>0)===top?1:-1,r=(k>0?F(u):B(u))+.25;return S([p[0]+n[0]*k*r,p[1]+n[1]*k*r])},W=t=>-d*((d>0?wB(t):wF(t))+.45),
-      under=[on(.37,W(.37)),on(.24,W(.24)),on(.12,W(.12)),S([-d*13,-1.5]),S([-d*11.2,-7.2]),S([-d*4.4,-10]),S([d*4,-6]),e(.38,false),e(.58,false),e(.74,false),e(.86,false)],top=[.86,.74,.62,.5,.4,.3].map(u=>e(u,true));
-    return`<path class="lgN" d="${open(under)}L${f2(top[0])}${open(top).slice(open(top).indexOf('C'))}Z"/>`+path('sh',strip(sp,.3,.95,u=>F(u)+.2,u=>B(u)+.2,12).s)+`<path class="ed" d="${open(under)}"/><path class="ed" d="${open(top)}"/>`+ln('cr',[on(.375,W(.375)*.97),on(.35,-d*3),on(.365,d*1)])+ln('cr',[on(.31,W(.31)*.97),on(.285,-d*2),on(.305,d*4)])};
-  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):xl?fl+nl+thighUp():(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
+  const xl=front&&!tp&&rr&&sn(v[19])*sn(v[20])<-.4&&cs(v[14])*cs(v[15])<-.8; // vặn cột sống: chân dựng bước chéo qua chân gập, chân gập nằm gần người xem nhất
+  if(rr&&xl){ // nhìn từ sau lưng: tay gài và đùi dựng ở phía xa, rồi đến lưng, rồi đùi xếp liền một đường với eo mông, trên cùng là cẳng chân bước chéo qua
+    const a=J.lN,d=sw,sp=spine(a[0],a[1],a[2]),F=avg('lF','lO',0),e=(u,top)=>{const{p,t}=sp(u),n=[-t[1],t[0]],k=(n[1]>0)===top?1:-1,q=lerpW(SHAPE.lF,u)*BODY.leg;return S([p[0]+n[0]*k*q,p[1]+n[1]*k*q])},W=(t,k)=>k*((k>0?wF(t):wB(t))+.45),
+      K=a[1],kt=sp(.9).t,kn=[[2.4,3.9],[4.9,0],[2.4,-3.9]].map(([x,y])=>S([K[0]+kt[0]*x-kt[1]*y*d,K[1]+kt[1]*x+kt[0]*y*d])),
+      seat=[on(.37,W(.37,d)),on(.25,W(.25,d)),on(.12,W(.12,d)*.98),S([d*15.5,6.6]),e(.55,true),e(.75,true),e(.93,true),...kn,e(.9,false),e(.6,false),e(.34,false),S([d*2,-9.4]),S([-d*7,-9.2]),S([-d*12,-5.4]),on(.08,W(.08,-d)),on(.24,W(.24,-d)),on(.37,W(.37,-d))],
+      back=[-1,1].map(k=>ln('dt',[on(.8,k*5.6),on(.72,k*3.6),on(.66,k*5)])).join('')+ln('dt',[on(.66,0),on(.55,.5),on(.42,0)]);
+    return{g,svg:na+fl+body+delt(J.aN,xN,sw,1)+back+`<path class="lgN" d="${open(seat)}Z"/><path class="ed" d="${open(seat)}"/>`+ln('cr',[on(.375,W(.375,-1)),on(.35,0),on(.375,W(.375,1))])+ln('cr',[on(.31,W(.31,-1)),on(.285,0),on(.31,W(.31,1))])+ln('cr',[S([-d*2.4,-8.6]),S([-d*1.4,-4]),S([-d*2,1.5])])+fa+delt(J.aF,xF,-sw)+trim+head+leg(J.lF,v.slice(19,24),'lgN','skN',-sw,turnFoot(v)[1],1.2)}}
+  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
   return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
 }
 const thumbC={};
@@ -1011,6 +1019,7 @@ let[LV,AV,BN]=TB();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mmss=s=>{s=Math.max(0,Math.ceil(s));return(s/60|0)+':'+String(s%60).padStart(2,'0')};
 // Soi gương: thân quay về phía người xem thì trái/phải gọi theo người tập, ngược với người trong hình
 const FLIP=new Set(['marich','herotw','chairtw']),isR=s=>(s.side==='R')!==FLIP.has(s.id);
+const BK=id=>POSES[id].f.rear?tt('Nhìn từ sau lưng, cùng hướng với bạn','Seen from behind, facing the same way as you'):'';
 const LEG={marich:'vặn #',herotw:'vặn #',chairtw:'vặn #',sukhat:'vặn #',malatw:'vặn #',war3:'trụ chân #',war3a:'trụ chân #',ssplit:'trụ chân #',halfm:'trụ chân #',dog3:'nhấc chân #',plankl:'nhấc chân #',climb:'co chân #',crow1:'duỗi chân #',kte:'co chân #',ktx:'co chân #',pigeon:'chân # trước',pigeonz:'chân # trước',pigeonk:'chân # trước',skan:'gập chân #',godside:'bên #',halfmb:'trụ chân #',padang:'nhấc chân #',fleg:'nhấc chân #',flegt:'nhấc chân #',flegb:'nhấc chân #',bop:'nhấc chân #',dog3h:'nhấc chân #'},
  LGE={'trụ chân #':'standing on # leg','nhấc chân #':'# leg lifted','co chân #':'# knee in','duỗi chân #':'# leg extended','chân # trước':'# leg forward','gập chân #':'# knee bent','bên #':'# side','vặn #':'# side'},
  lg=id=>LEG[id]||(['LU','WD'].includes(POSES[id].base)?'chân # trước':'bên #'),
@@ -1049,8 +1058,8 @@ function draw(){
   F=faces(seq);T=timing(seq,F);
   const tot=sum(T),n=seq.length;$('ft').textContent=(title?ttl(title,seq)+': ':tt('Flow ','Your flow: '))+tt('khoảng ','about ')+Math.round(tot/60)+tt(' phút, ',' min, ')+n+tt(' tư thế',' poses');
   const two=new Set(seq.filter(s=>s.side).map(s=>s.id)).size;
-  $('fs').textContent=tt(`Từ ${nm(seq[0])} đến ${nm(seq[n-1])}.${two?` ${two} thế được tập đủ hai bên.`:''} Bạn thong thả vào thế và nghe hướng dẫn, lúc này chưa tính giờ. Vào xong thì giữ ${HOLD} giây, có đếm ngược${seq.some(s=>s.id==='savas')?', riêng Savasana giữ 1 phút':''}. Tập theo hình như soi gương: hình nghiêng hay nhấc chân về phía nào thì bạn làm về phía đó. Khi nhãn ghi chân phải hay chân trái thì làm theo nhãn. Bấm vào một thế để xem hoặc đổi.`,
-   `From ${nm(seq[0])} to ${nm(seq[n-1])}.${two?` ${two} pose${two>1?'s are':' is'} practiced on both sides.`:''} Take your time getting into each pose while you hear the instructions; the clock is off. Then hold for ${HOLD} seconds with a countdown${seq.some(s=>s.id==='savas')?' (1 minute for Savasana)':''}. Follow the figure like a mirror: whichever way it leans or lifts, you go that way too. When a label names the right or left leg, follow the label. Tap a pose to see it or swap it.`);
+  $('fs').textContent=tt(`Từ ${nm(seq[0])} đến ${nm(seq[n-1])}.${two?` ${two} thế được tập đủ hai bên.`:''} Bạn thong thả vào thế và nghe hướng dẫn, lúc này chưa tính giờ. Vào xong thì giữ ${HOLD} giây, có đếm ngược${seq.some(s=>s.id==='savas')?', riêng Savasana giữ 1 phút':''}. Tập theo hình như soi gương: hình nghiêng hay nhấc chân về phía nào thì bạn làm về phía đó. Khi nhãn ghi chân phải hay chân trái thì làm theo nhãn.${seq.some(s=>POSES[s.id].f.rear)?' Thế nào ghi “nhìn từ sau lưng” thì người mẫu quay cùng hướng với bạn, phải trái giống hệt bạn.':''} Bấm vào một thế để xem hoặc đổi.`,
+   `From ${nm(seq[0])} to ${nm(seq[n-1])}.${two?` ${two} pose${two>1?'s are':' is'} practiced on both sides.`:''} Take your time getting into each pose while you hear the instructions; the clock is off. Then hold for ${HOLD} seconds with a countdown${seq.some(s=>s.id==='savas')?' (1 minute for Savasana)':''}. Follow the figure like a mirror: whichever way it leans or lifts, you go that way too. When a label names the right or left leg, follow the label.${seq.some(s=>POSES[s.id].f.rear)?' When a pose says “seen from behind”, the figure faces the same way as you, so left and right match yours.':''} Tap a pose to see it or swap it.`);
   const nx=note();$('note').hidden=!nx;$('note').textContent=nx;$('te').textContent=mmss(tot);
   $('arc').innerHTML=seq.map((s,i)=>`<button data-i="${i}" style="flex-grow:${s.id==='savas'?3:1};height:${POSES[s.id].int*20}%" title="${esc(nm(s)+' '+sd(s))}" aria-label="${i+1}. ${esc(nm(s)+' '+sd(s))}"></button>`).join('');
   const cut=n<8?[[tt('Cả chuỗi','Whole flow'),'',0,n]]:tt([['Khởi động','Làm ấm khớp',0,.2],['Dựng sức','Chân, hông, trục thân',.2,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]],[['Warm up','Loosen the joints',0,.2],['Build','Legs, hips, core',.2,.5],['Peak','The hardest part',.5,.78],['Wind down','Slow the heart, rest',.78,1]]).map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
@@ -1058,7 +1067,7 @@ function draw(){
 }
 // Hình minh hoạ tĩnh: nhãn ghi chân trái thì vẽ quay trái, để thấy đúng chân
 const DF=(id,side,f)=>side==='L'&&POSES[id].base!=='SU'&&lg(id).includes('chân')?-1:f;
-const card=(id,side,i)=>{return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${holdOf(id)===HOLD?'':mmss(holdOf(id))}</span></span>`}${thumb(id,side,i===undefined?1:DF(id,side,F[i]))}<b>${esc(pn(id))}</b><small>${side&&i!==undefined?sd({id,side}):esc(ps(id))}</small>${i!==undefined&&fresh.includes(id)?`<em>${tt('Mới hôm nay','New today')}</em>`:''}</button>`};
+const card=(id,side,i)=>{return`<button class="card" ${i===undefined?`data-id="${id}"`:`data-i="${i}"`}>${i===undefined?'':`<span class="r">${i+1}<span>${holdOf(id)===HOLD?'':mmss(holdOf(id))}</span></span>`}${thumb(id,side,i===undefined?1:DF(id,side,F[i]))}<b>${esc(pn(id))}</b><small>${side&&i!==undefined?sd({id,side})+(POSES[id].f.rear?tt(', nhìn từ sau lưng',', seen from behind'):''):esc(ps(id))}</small>${i!==undefined&&fresh.includes(id)?`<em>${tt('Mới hôm nay','New today')}</em>`:''}</button>`};
 const clickI=e=>{const b=e.target.closest('[data-i]');if(b)detail(seq[+b.dataset.i].id,+b.dataset.i)};$('phs').onclick=clickI;$('arc').onclick=clickI;
 // ---- Hộp thoại
 const D=$('dlg'),open=(h,b)=>{$('dh').textContent=h;$('db').innerHTML=b;if(!D.open)D.showModal();D.scrollTop=0};
@@ -1076,7 +1085,7 @@ const guide=(id,side)=>{if(!STEPS[id])return'';const sd1=side||'R',b=view(id,sd1
     return`<li><svg viewBox="${cr?z.crop:x.lens?z.full:z.wide}" style="height:120px">${cr&&z.back?fromBack(g):g()}</svg>${k+1}. ${x.t}</li>`}).join('')}</ol><p class="sub">${st(z.note)}</p>`};
 function detail(id,i){
   const p=POSES[id],side=i===undefined?'':seq[i].side,sw=i===undefined?[]:swaps(i);
-  open(pn(id),`<div class="de">${thumb(id,side,i===undefined?undefined:F[i])}<div><h3>${esc(ps(id))}</h3><p>${esc(pc(id))}</p><p>${BN[p.base]}, ${LV[p.lvl].toLowerCase()}${p.s?tt(', tập đủ hai bên',', practiced on both sides'):''}.</p>${p.av?`<p><b>${tt('Cẩn thận nếu đau:','Take care if you have pain in:')}</b> ${[...p.av].map(c=>AV[c].toLowerCase()).join(', ')}.</p>`:''}${p.need?`<p><b>${tt('Cần làm ấm trước bằng:','Warm up first with:')}</b> ${p.need.slice(0,4).map(x=>esc(pn(x))).join(', ')}.</p>`:''}<div class="acts">${i===undefined?(starts().includes(id)?`<button class="line" data-as="start" data-id="${id}">${tt('Dùng làm thế đầu','Use as first pose')}</button>`:'')+`<button class="line" data-as="end" data-id="${id}">${tt('Dùng làm thế cuối','Use as last pose')}</button>`:''}</div></div></div>${guide(id,side)}${i===undefined?'':sw.length?`<h3 style="margin:22px 0 12px">${tt('Đổi sang thế khác vẫn nối mượt','Swap for a pose that still flows')}</h3><div class="cards">${sw.map(x=>`<button class="card" data-sw="${x}" data-at="${i}">${thumb(x,side,F[i])}<b>${esc(pn(x))}</b></button>`).join('')}</div>`:`<p class="sub" style="margin-top:18px">${tt('Không có thế nào khác thay vào đây mà vẫn giữ chuỗi an toàn.','No other pose fits here without breaking the safe sequence.')}</p>`}`)}
+  open(pn(id),`<div class="de">${thumb(id,side,i===undefined?undefined:F[i])}<div><h3>${esc(ps(id))}</h3><p>${esc(pc(id))}</p>${BK(id)?`<p><b>${BK(id)}.</b></p>`:''}<p>${BN[p.base]}, ${LV[p.lvl].toLowerCase()}${p.s?tt(', tập đủ hai bên',', practiced on both sides'):''}.</p>${p.av?`<p><b>${tt('Cẩn thận nếu đau:','Take care if you have pain in:')}</b> ${[...p.av].map(c=>AV[c].toLowerCase()).join(', ')}.</p>`:''}${p.need?`<p><b>${tt('Cần làm ấm trước bằng:','Warm up first with:')}</b> ${p.need.slice(0,4).map(x=>esc(pn(x))).join(', ')}.</p>`:''}<div class="acts">${i===undefined?(starts().includes(id)?`<button class="line" data-as="start" data-id="${id}">${tt('Dùng làm thế đầu','Use as first pose')}</button>`:'')+`<button class="line" data-as="end" data-id="${id}">${tt('Dùng làm thế cuối','Use as last pose')}</button>`:''}</div></div></div>${guide(id,side)}${i===undefined?'':sw.length?`<h3 style="margin:22px 0 12px">${tt('Đổi sang thế khác vẫn nối mượt','Swap for a pose that still flows')}</h3><div class="cards">${sw.map(x=>`<button class="card" data-sw="${x}" data-at="${i}">${thumb(x,side,F[i])}<b>${esc(pn(x))}</b></button>`).join('')}</div>`:`<p class="sub" style="margin-top:18px">${tt('Không có thế nào khác thay vào đây mà vẫn giữ chuỗi an toàn.','No other pose fits here without breaking the safe sequence.')}</p>`}`)}
 let pk='';
 function picker(which){pk=which;const l=which==='start'?starts():ids;
   open(which==='start'?tt('Chọn tư thế đầu','Choose the first pose'):tt('Chọn tư thế cuối','Choose the last pose'),(which==='start'?`<p class="sub" style="margin:0 0 14px">${tt('Chỉ gồm các thế nhẹ, an toàn khi cơ thể chưa ấm.','Only gentle poses that are safe before you are warm.')}</p>`:`<button class="line" data-none="1" style="margin-bottom:14px">${tt('Để app tự chọn','Let the app choose')}</button>`)+`<div class="cards">${l.map(id=>card(id)).join('')}</div>`)}
@@ -1141,8 +1150,8 @@ function play(fast){
 function quit(){P=null;memo();$('play').hidden=true;document.body.style.overflow='';hush();SES('auto');try{wl?.release()}catch{}wl=null;$(from).focus({preventScroll:true})}
 const label=s=>nm(s)+(s.side?', '+sd(s):'');
 function show(){const i=P.i,n=seq.length;ahead(i);const s=seq[Math.max(0,Math.min(i,n-1))],x=seq[i+1];P.ph='';P.rung=false;
-  if(i>=n){$('lens').setAttribute('visibility','hidden');$('pt').textContent=tt('Hoàn thành','Complete');$('pq').textContent=tt('Nằm yên thêm vài hơi thở trước khi đứng dậy.','Stay still for a few more breaths before you get up.');$('pn').textContent=tt(`Đã xong ${n} tư thế`,`${n} poses done`);$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML=`<button class="cfb" data-coffee>${tt('Thấy dễ chịu? Mời mình một ly cà phê ☕','Feeling good? Buy me a coffee ☕')}</button>`;$('cp').textContent=tt('Tập lại','Restart');P.run=false;P.done=true;bell(396,.22);say(tt('Hoàn thành. Cảm ơn bạn đã tập.','Complete. Thank you for practicing.'),[cG('Complete. Thank you for practicing')]);$('pg').innerHTML=between(0,V(n-1),1);return}
-  $('pt').textContent=label(s);$('pq').textContent=pc(s.id);$('pn').textContent=i<0?tt('Chuẩn bị','Get ready'):tt(`Thế ${i+1} trên ${n}`,`Pose ${i+1} of ${n}`);
+  if(i>=n){$('rv').textContent='';$('lens').setAttribute('visibility','hidden');$('pt').textContent=tt('Hoàn thành','Complete');$('pq').textContent=tt('Nằm yên thêm vài hơi thở trước khi đứng dậy.','Stay still for a few more breaths before you get up.');$('pn').textContent=tt(`Đã xong ${n} tư thế`,`${n} poses done`);$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML=`<button class="cfb" data-coffee>${tt('Thấy dễ chịu? Mời mình một ly cà phê ☕','Feeling good? Buy me a coffee ☕')}</button>`;$('cp').textContent=tt('Tập lại','Restart');P.run=false;P.done=true;bell(396,.22);say(tt('Hoàn thành. Cảm ơn bạn đã tập.','Complete. Thank you for practicing.'),[cG('Complete. Thank you for practicing')]);$('pg').innerHTML=between(0,V(n-1),1);return}
+  $('pt').textContent=label(s);$('pq').textContent=pc(s.id);$('rv').textContent=BK(s.id);$('pn').textContent=i<0?tt('Chuẩn bị','Get ready'):tt(`Thế ${i+1} trên ${n}`,`Pose ${i+1} of ${n}`);
   $('pnx').innerHTML=i<0?'':x?`${thumb(x.id,x.side,DF(x.id,x.side,F[i+1]))}<span>${tt('Tiếp theo','Up next')}<br><b>${esc(label(x))}</b></span>`:`<span>${tt('Đây là thế cuối','This is the last pose')}</span>`;
   if(i<0)say(tt('Chuẩn bị. ','Get ready. ')+label(s),[cG('Get ready'),cL(s)]);else{bell(528);speak()}}
 // Lần đầu gặp thế nào thì đọc cả hướng dẫn; lặp lại hoặc đổi bên thì chỉ đọc tên
