@@ -10,5 +10,6 @@ self.addEventListener('fetch',e=>{
   const o={ignoreVary:true,ignoreSearch:q.mode==='navigate'};
   if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){e.respondWith(caches.match(q.url,o).then(r=>r||fetch(q)));return}
   if(u.origin!==location.origin)return;
+  if(u.pathname.includes('/giong/')){e.respondWith(caches.match(q).then(async r=>{if(r)return r;r=await fetch(q);if(r.status===200){const c=await caches.open(C);await c.put(q,r.clone())}return r}));return}// giọng thu không đổi nên dùng bản đã lưu
   e.respondWith((async()=>{try{const r=await fetch(q,{cache:'no-cache'});if(r.ok){const c=await caches.open(C);await c.put(q.mode==='navigate'?'./':q,r.clone())}return r}catch(x){return await caches.match(q.mode==='navigate'?'./':q,o)||Response.error()}})());
 });
