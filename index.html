@@ -556,6 +556,56 @@ function ground(v,H,front){
 }
 const ht=v=>-joints(v).lo;
 const swap=(a,b,k)=>{const c=Math.max(.04,Math.abs(Math.cos(Math.PI*k)));return k<.5?drawn(a.v,a.f*c,a.px):drawn(b.v,b.f*c,b.px)};
+// ---- Chuyển động nhìn ngang: tay chân đang tì sàn thì đứng yên tại chỗ, muốn đổi chỗ thì nhấc lên bước, hông và lưng đi trước, tay theo sau
+const LB=[[4,'aN',-1],[9,'aF',-1],[14,'lN',1],[19,'lF',1]];
+const ik=(rt,p,v,o,sg)=>{const l1=(o<14?L.ua:L.t)*v[o+3],l2=(o<14?L.fa:L.s)*v[o+4],dx=p[0]-rt[0],dy=p[1]-rt[1],d=Math.max(Math.abs(l1-l2)+.01,Math.min(Math.hypot(dx,dy),l1+l2-.01)),ph=at(dy,dx),
+  u=ph+sg*Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))))/R2D;return[u,at(d*sn(ph)-l1*sn(u),d*cs(ph)-l1*cs(u))]};
+const side2=x=>!x.fr&&!x.seat&&!x.v[25]&&x.base!=='SU'&&Math.abs(x.v[24])<.5;
+function glide(a,b,k){
+  const A=joints(a.v),B=joints(b.v),Ha=-A.lo,Hb=-B.lo,M=LB.map(([o,n,sg])=>{
+    const e=(g,px,H)=>{const q=g.J[n];return[q[2][0]+px,q[2][1]+H,q[3][1]+H]},pa=e(A,a.px,Ha),pb=e(B,b.px,Hb),on=q=>q[1]<(o<14?9:20)&&Math.min(q[1],q[2])<8,
+      res=(g,x,q,px,H)=>{const i=ik(g.J[n][0],[q[0]-px,q[1]-H],x.v,o,sg);return[near(i[0]-x.v[o],0),near(i[1]-x.v[o+1],0)]},ra=res(A,a,pa,a.px,Ha),rb=res(B,b,pb,b.px,Hb);
+    return{o,n,sg,pa,pb,a:on(pa),b:on(pb),ra,rb,bad:[...ra,...rb].some(x=>Math.abs(x)>16)}});
+  const[h,,f,g]=M,off=m=>m.pa[0]-m.pb[0],two=m=>m.a&&m.b,still=m=>two(m)&&Math.abs(off(m))<8;
+  // điểm tựa đứng yên; phần chênh còn lại khung hình đi theo từ từ
+  let D=0;if(!still(f)&&!still(g)){if(two(h)&&!h.bad)D=off(h);else if(two(f)&&two(g))D=Math.abs(off(f))<Math.abs(off(g))?off(f):off(g)}if(Math.abs(D)<8)D=0;
+  const kx=Math.abs(D)>40?k+(a.base==='AR'?-1:1)*.35*k*(1-k):k,px=a.px+(b.px+D-a.px)*kx,no=h.a&&over(a.v)||h.b&&over(b.v),ov=!no&&(over(a.v)||over(b.v)),v=mix(a.v,b.v,k,no),arm=ov||h.a||h.b;
+  if(!arm){const w=mix(a.v,b.v,k**1.35,no);for(let i=4;i<14;i++)v[i]=w[i]}
+  const kn=[a,b].some(x=>['KN','PR','SI'].includes(x.base));let H=Ha+(Hb-Ha)*k;const J=joints(v).J,far=[f,g].every(m=>two(m)&&Math.abs(off(m)+D)>12),R=[];
+  for(const m of M){if(m.bad||(!m.a&&!m.b)||m.o<14&&!two(m)&&ov)continue;
+    const qb=[m.pb[0]+D,m.pb[1]],d=qb[0]-m.pa[0],ad=Math.abs(d),leg=m.o>=14;let x,y=m.pa[1]+(qb[1]-m.pa[1])*k,w=1;
+    if(two(m)){
+      if(ad<12||kn)x=m.pa[0]+d*k;
+      else{ // bước: xa thì chân gần bước hai nhịp ngắn, chân kia một nhịp
+        const lead=m===M[0]||m===f,W=ad>60&&far?(lead?[[.02,.34,.5],[.66,.97,1]]:[[.32,.68,1]]):far||!leg?(lead?[[.06,.52,1]]:[[.48,.94,1]]):[[.08,.88,1]];
+        let c=0,z=0;for(const[p,q,e]of W){const u=Math.max(0,Math.min(1,(k-p)/(q-p))),s=u*u*(3-2*u);x=c+(e-c)*s;if(u<1){z=Math.sin(Math.PI*u);break}c=e}
+        x=m.pa[0]+d*x;y+=z*Math.min(leg?13:8,ad*.2);m.sw=z>0}
+    }else if(m.a){x=m.pa[0];y=m.pa[1];w=1-smooth(.12,.7,k)}else{x=qb[0];y=qb[1];w=smooth(.3,.88,k)}
+    R.push({m,x,y,w})}
+  // chân trụ với không tới thì hạ hông một chút
+  for(const{m,x,y,w}of R)if(m.o>=14&&!m.sw&&w>.9){const l=.998*(L.t*v[m.o+3]+L.s*v[m.o+4]),dx=x-px-J[m.n][0][0];if(Math.abs(dx)<l){const top=y+Math.sqrt(l*l-dx*dx)-J[m.n][0][1];if(top<H)H=Math.max(top,H-20*k*(1-k))}}
+  const put=(m,x,y,w)=>{const{o,ra,rb}=m,i=ik(J[m.n][0],[x-px,y-H],v,o,m.sg);for(const j of[0,1]){const q=i[j]-(ra[j]*(1-k)+rb[j]*k);const df=near(q-v[o+j],0);v[o+j]+=df*(w>=1?1:w*Math.max(0,Math.min(1,(170-Math.abs(df))/60)))}};
+  for(const m of[M[0],M[1]])if(two(m)&&!m.bad)v[m.o+2]=a.v[m.o+2]+near(b.v[m.o+2]-a.v[m.o+2],0)*k;
+  for(const{m,x,y,w}of R)put(m,x,y,w);
+  // không cho bàn tay, bàn chân xuyên sàn
+  const J2=joints(v).J;for(const m of M){const o=m.o,q=J2[m.n][2],lim=Math.min(o<14?3:4.4,m.pa[1],m.pb[1]);if(!m.bad&&q[1]+H<lim-.4)put(m,q[0]+px,lim,1);
+    const tl=Math.min(1.2,m.pa[2],m.pb[2])-.3,toe=()=>joints(v).J[m.n];let T=toe();const x0=T[2][0]+px,y0=T[2][1]+H;
+for(let n=0,up=0;n<6&&o>=14&&!m.bad&&T[3][1]+H<tl-.1;n++){up+=tl-T[3][1]-H;put(m,x0,y0+up,1);T=toe()} // đổi từ đặt bàn chân sang duỗi mu chân: nhón gót, tì mũi chân rồi mới duỗi
+    for(let i=0;i<60&&T[3][1]+H<tl-.2;i++){v[o+2]+=cs(v[o+2])>=0?2:-2;T=toe()}}
+  return{v,px:px-D*k,H};
+}
+// Chặng giữa có thật khi tập: [thế đi qua, thời điểm]. Chống sàn ↔ gập nửa người: bước chân lên gần tay, gập người rồi mới kéo dài lưng.
+// Chống sàn ↔ chùng chân dựng người: bước chân lên giữa hai tay trước, rồi mới dựng thân và giơ tay
+const RISE=new Set(['hil','hilb','w1','w1b','lowl','lowls','lungetw','w2','revw','hiltw','humble']);
+function midway(a,b){
+  if(!a.id||!b.id||a.f!==b.f)return null;
+  for(const[x,y,c]of[[a,b,.56],[b,a,.44]]){
+    if(x.base==='AR'&&y.id==='half')return[view('fold','',a.f),x===a?.62:.38];
+    if((x.base==='AR'&&!x.fr||x.id==='fold'||x.id==='ragdoll')&&RISE.has(y.id)){const R=view('runner','R',a.f),Q=view('runner','L',a.f),g=(v,o)=>{const q=joints(v).J;return q.lN[2][0]>q.lF[2][0]};
+      return[g(y.v)===g(R.v)?R:Q,c]}
+    if((x.id==='child'||x.id==='childb')&&y.base==='PR')return[view('table','',a.f),.5]}
+  return null}
+const soft=x=>x*.45+.55*x*x*(3-2*x);
 function between(a,b,k){ // a → b, k từ 0 đến 1; thế nhìn thẳng thì soi gương, thế nhìn ngang thì xoay người
   if(k>=1)return drawn(b.v,b.f,b.px);
   if(a.id==='thread'&&b.id==='thread'&&a.f!==b.f){const m=view('table','',a.f),n=view('table','',b.f);return k<.4?between(a,m,k/.4):k<.6?between(m,n,(k-.4)/.2):between(n,b,(k-.6)/.4)} // về quỳ bốn điểm, quay người, rồi luồn tay kia
@@ -572,9 +622,10 @@ function between(a,b,k){ // a → b, k từ 0 đến 1; thế nhìn thẳng thì
   if(lo(a)&&sl(b)){const m={base:'ST',v:FF,f:b.f,px:0,fr:true};return k<.35?swap(a,m,k/.35):between(m,b,(k-.35)/.65)}
   if(sl(a)&&lo(b)){const m={base:'ST',v:FF,f:a.f,px:0,fr:true};return k<.65?between(a,m,k/.65):swap(m,b,(k-.65)/.35)}
   // đang đứng nhìn thẳng mà sắp gập người: xoay ngang trước rồi gập từ hông; đứng dậy thì ngược lại
-  const up=x=>x.base==='ST'&&x.fr&&['mount','prayer'].includes(x.id),low=x=>x.id&&!x.fr&&['ST','LU'].includes(x.base)&&sn(x.v[1])<.7;
+  const up=x=>x.base==='ST'&&x.fr&&['mount','prayer'].includes(x.id),low=x=>x.id&&!x.fr&&['ST','LU'].includes(x.base)&&(sn(x.v[1])<.7||x.id==='chair');
   if(up(a)&&low(b)){const m={base:'ST',v:PROF,f:b.f,px:0};return k<.3?between(a,m,k/.3):between(m,b,(k-.3)/.7)}
   if(low(a)&&up(b)){const m={base:'ST',v:PROF,f:a.f,px:0};return k<.7?between(a,m,k/.7):between(m,b,(k-.7)/.3)}
+  const md=midway(a,b);if(md){const[m,c]=md;return k<c?between(a,m,soft(k/c)):between(m,b,soft((k-c)/(1-c)))}
   const sq=x=>x.base==='SQ'&&x.fr,sit=!(sq(a)||sq(b)); // ngồi xổm ↔ khoanh chân: cùng nhìn thẳng
   if(sit&&b.seat&&!a.seat)return between(b,a,Math.min(.9999,1-k));
   if(sit&&a.seat&&!b.seat){const m={v:SEAT,f:b.f,px:0};if(k>=.4)return between(m,b,Math.min(.9999,(k-.4)/.6));
@@ -584,6 +635,7 @@ function between(a,b,k){ // a → b, k từ 0 đến 1; thế nhìn thẳng thì
   if(!a.fr!==!b.fr&&!a.seat&&!b.seat&&Math.abs(a.v[19]-b.v[19])>100)return swap(a,b,k); // thẳng ↔ ngang mà chân đổi phía: xoay tại chỗ
   if(a.f!==b.f){if(b.fr)b={...b,v:mirV(b.v),f:a.f,px:-b.px};else if(a.fr)a={...a,v:mirV(a.v),f:b.f,px:-a.px}}
   if(a.v[24]*b.v[24]<0){if(b.fr)b={...b,v:swapV(b.v)};else if(a.fr)a={...a,v:swapV(a.v)}}
+  if(a.f===b.f&&side2(a)&&side2(b)){const g=glide(a,b,k);return drawn(g.v,a.f,g.px,g.H)}
   const sx=a.f===b.f?a.f:a.f*Math.cos(Math.PI*Math.max(0,Math.min(1,(k-.25)/.5)));
   let v=mix(a.v,b.v,k);v[26]=(k<.5?a:b).v[26]; // thứ tự trước sau của tay: đổi một lần ở giữa
   const Ha=ht(a.v),Hb=ht(b.v),top=Math.max(Ha,Hb);
@@ -596,7 +648,7 @@ const WF2=solve({y:72,t:[-90,-90,-90],ts:.74,w:1,lN:['@',46,5,-20],aN:[-147,-128
 const FF=solve({y:83,t:[90,90,90],ts:-.74,bow:1,aN:[-78,-86,-84,.87,.87],lN:[-89,-90,-30],w:1}); // gập người nhìn từ trước
 const UP2={sideb:solve({y:83,t:[90,90,90],ts:1.06,aN:[83,89],lN:[-89,-90,-30],w:1}),sukhas:solve({...POSES.sukhau.f,ts:1.06,aN:[80,90]})};
 const upKey=(a,b)=>{const k=UP2[b.id]?b.id:UP2[a.id]?a.id:'';return k&&!['raise','sukhau'].includes(a.id)&&!['raise','sukhau'].includes(b.id)&&(k==='sideb'||a.seat&&b.seat)?k:''};
-const ease=t=>t<.5?4*t**3:1-(-2*t+2)**3/2;
+const ease=t=>t*t*t*(t*(6*t-15)+10)*.45+t*t*(3-2*t)*.55; // êm, không giật ở giữa
 // t chạy đều 0→1. Có chặng giữa thì mỗi nửa tự nhanh dần rồi chậm lại, dừng một nhịp ở chặng giữa
 // Thế khó: dạy từng bước. {o} = bên đối diện, {s} = bên đang tập
 const LEGS=[-89,-90,-30],EA=(aN,aF,bk=.3)=>solve({y:83,t:[90,90,90],aN,aF,bk,lN:LEGS,w:1});
@@ -640,10 +692,10 @@ const rel=v=>near(v[2]-v[1],0); // góc cổ so với lưng trên
 // Hai tay giơ thẳng sát tai (theo trục lưng), nhìn ngang
 const over=v=>!v[25]&&Math.abs(v[24])<.5&&[4,5,9,10].every(i=>Math.abs(near(v[i]-v[1],0))<25);
 // Giơ tay rồi gập người hoặc ngược lại: tay thẳng, áp mang tai, đi cùng lưng; chỉ rời ra ở đoạn cuối để chạm đích
-const mix=(a,b,t)=>{const v=mix0(a,b,t),A=over(a),B=over(b);
+const mix=(a,b,t,no)=>{const v=mix0(a,b,t),A=!no&&over(a),B=!no&&over(b);
   if((A||B)&&!a[25]&&!b[25]&&Math.abs(a[24])<.5&&Math.abs(b[24])<.5&&Math.abs(b[1]-a[1])>50){
-    const g=A&&B?t:A?smooth(.68,1,t):1-smooth(.68,1,1-t);
-    for(const i of[4,5,6,9,10,11]){const p=near(a[i]-a[1],0),q=near(b[i]-b[1],0);v[i]=v[1]+p+(q-p)*g}
+    const dn=(x,y)=>sn(x[1])>.7&&Math.abs(near(x[4]-x[1],0))>120?.2:.68,g=A&&B?t:A?smooth(dn(b,a),1,t):1-smooth(dn(a,b),1,1-t); // đứng dậy thả tay: hạ tay dần ra phía trước
+    for(const i of[4,5,6,9,10,11]){let p=near(a[i]-a[1],0),q=near(b[i]-b[1],0);if(A!==B){if(p>110)p-=360;if(q>110)q-=360}v[i]=v[1]+p+(q-p)*g}
     for(const i of[7,8,12,13])v[i]=a[i]+(b[i]-a[i])*g}
   return v};
 const mix0=(a,b,t)=>a.map((x,i)=>i===2?x+(b[1]-a[1]+rel(b)-rel(a))*t:x+((SHORT.has(i)?near(b[i],x):b[i])-x)*t);
@@ -1073,7 +1125,7 @@ const lessons=i=>i>0&&!P.fast&&!calm?steps(V(i-1),V(i)):null;
 function tick(dt){
   const n=seq.length;if(P.i>=n)return;if(P.run)P.t+=dt;const len=P.i<0?5:P.d[P.i];
   if(P.t>=len){P.t-=len;P.i++;show();if(P.i>=n){[...$('seg').children].forEach(e=>e.style.setProperty('--p','100%'));return}}
-  const i=P.i,t=P.t,D=i<0?5:P.d[i],left=D-t,s=seq[Math.max(0,i)],up=i>0&&upKey(V(i-1),V(i)),ls=lessons(i),mv=i>0?(ls?Math.min(ls.length*3.2,D-8):up&&!P.fast?7:P.mv):0;
+  const i=P.i,t=P.t,D=i<0?5:P.d[i],left=D-t,s=seq[Math.max(0,i)],up=i>0&&upKey(V(i-1),V(i)),mw=i>0&&!up&&!!midway(V(i-1),V(i)),ls=lessons(i),mv=i>0?(ls?Math.min(ls.length*3.2,D-8):(up||mw)&&!P.fast?7:P.mv):0;
   const GO2=tt('Vào thế','Move into the pose'),HD=tt('Giữ yên','Hold still');
   const k=mv&&!calm?Math.min(1,t/mv):1,ts=ls&&k<1?teach(V(i-1),ls,k):null,ph=i<0?tt('Vào vị trí','Get in place'):t<mv?(ts?ls[ts.i].t:up?(k<.6?tt('Vươn cao, kéo dài hai sườn','Reach up, lengthen both sides'):UP2[s.id]?tt('Nghiêng sang bên','Bend to the side'):GO2):GO2):left<=5?HD:'';
   const br=(t-mv)%8,tx=ph||(br<4?tt('Hít vào','Inhale'):tt('Thở ra','Exhale'));
