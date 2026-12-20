@@ -1032,6 +1032,7 @@ function validate(seq){
   return bad;
 }
 // ===== Tạo flow: beam search =====
+const WARM=.2,COLD=new Set(['chair','chairtw']); // phần Khởi động (20% đầu) không có Cái ghế
 const CLOSE=['savas','suptb','sukhap','childb','child'];
 const starts=()=>ids.filter(i=>{const p=POSES[i];return p.int<=2&&!p.s&&!p.need&&!p.pre&&p.win[0]<=.12});
 function dists(pool,ends){ // số bước tối thiểu từ mỗi thế đến đích
@@ -1069,6 +1070,7 @@ function build({start,end,n,lvl,avoid='',seen={}}){
   const layers=Array.from({length:n+1},()=>[]);layers[1].push({seq:[{id:start,u:0}],c:0});
   const push=(st,add,c)=>{const seq=st.seq.concat(add),m=seq.length,last=add[add.length-1].id;
     if(m>n||D[last]===undefined||m+D[last]>n)return;
+    if(add.some((x,j)=>COLD.has(x.id)&&st.seq.length+j<Math.round(WARM*n)))return;
     if(m<n&&CLOSE[0]===last)return; // nghỉ sâu chỉ ở cuối
     if(m===n&&!ends.includes(last))return;
     if(m===n&&!end)c+=CLOSE.indexOf(last)*1.5;
@@ -1166,7 +1168,7 @@ function draw(){
    `From ${nm(seq[0])} to ${nm(seq[n-1])}.${two?` ${two} pose${two>1?'s are':' is'} practiced on both sides.`:''} Take your time getting into each pose while you hear the instructions; the clock is off. Then hold for ${HOLD} seconds with a countdown${seq.some(s=>s.id==='savas')?' (1 minute for Savasana)':''}. Follow the figure like a mirror: whichever way it leans or lifts, you go that way too. When a label names the right or left leg, follow the label.${seq.some(s=>POSES[s.id].f.rear)?' When a pose says “seen from behind”, the figure faces the same way as you, so left and right match yours.':''} Tap a pose to see it or swap it.`);
   const nx=note();$('note').hidden=!nx;$('note').textContent=nx;$('te').textContent=mmss(tot);
   $('arc').innerHTML=seq.map((s,i)=>`<button data-i="${i}" style="flex-grow:${s.id==='savas'?3:1};height:${POSES[s.id].int*20}%" title="${esc(nm(s)+' '+sd(s))}" aria-label="${i+1}. ${esc(nm(s)+' '+sd(s))}"></button>`).join('');
-  const cut=n<8?[[tt('Cả chuỗi','Whole flow'),'',0,n]]:tt([['Khởi động','Làm ấm khớp',0,.2],['Dựng sức','Chân, hông, trục thân',.2,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]],[['Warm up','Loosen the joints',0,.2],['Build','Legs, hips, core',.2,.5],['Peak','The hardest part',.5,.78],['Wind down','Slow the heart, rest',.78,1]]).map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
+  const cut=n<8?[[tt('Cả chuỗi','Whole flow'),'',0,n]]:tt([['Khởi động','Làm ấm khớp',0,WARM],['Dựng sức','Chân, hông, trục thân',WARM,.5],['Cao điểm','Phần nặng nhất',.5,.78],['Thả lỏng','Hạ nhịp tim, nghỉ',.78,1]],[['Warm up','Loosen the joints',0,WARM],['Build','Legs, hips, core',WARM,.5],['Peak','The hardest part',.5,.78],['Wind down','Slow the heart, rest',.78,1]]).map(([a,b,x,y])=>[a,b,Math.round(x*n),Math.round(y*n)]);
   $('phs').innerHTML=cut.map(([a,b,x,y])=>`<div class="ph"><div><h3>${title&&n>=8?tt(`Thế ${x+1} đến ${y}`,`Poses ${x+1} to ${y}`):a}</h3><span>${title||!b?'':b+'<br>'}${mmss(T.slice(x,y).reduce((p,q)=>p+q,0))}</span></div><div class="cards">${seq.slice(x,y).map((s,k)=>card(s.id,s.side,x+k)).join('')}</div></div>`).join('');
 }
 // Hình minh hoạ tĩnh: nhãn ghi chân trái thì vẽ quay trái, để thấy đúng chân
