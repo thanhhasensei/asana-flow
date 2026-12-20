@@ -4,10 +4,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1c0a18);--ink:light-dark(#33102a,#f8e9e6);--soft:light-dark(#76596d,#c7a6b6);--line:light-dark(#e6d5dd,#4a2840);--card:light-dark(#f7ecef,#34162c);--field:#3a1230;--fink:#fbeee6;--sun:light-dark(#d9a2a6,#8d4463);--hot:light-dark(#8f2d52,#f0c9a4);--hotink:light-dark(#fff,#33102a);--mat:light-dark(#b98a9c,#a8718a);--gold:#e9c9a0;
---skn:#e5b291;--skf:#c98f6d;--lgn:light-dark(#8f2d52,#c65a7c);--lgf:light-dark(#651c3b,#8e3656);--top:light-dark(#df939a,#f3dcc8);--hair:light-dark(#2b1220,#5e2c36);--out:light-dark(#4a1530,#240a1c)}
-#flows,#play,#hero{--lgn:#f3e2cd;--lgf:#cdae9c;--top:#e08c98;--hair:#1f0a18;--out:#4a1530;--mat:#a8718a;--card:#5a2348}
-#flows .fl{--lgn:light-dark(#8f2d52,#c65a7c);--lgf:light-dark(#651c3b,#8e3656);--hair:light-dark(#2b1220,#5e2c36)}
-#hero{--lgn:#541a3d;--lgf:#3d102c;--top:#fdf0dd;--out:#2f0b22}
+--skn:#f0c5a6;--skf:#dba684;--top:#b26a86;--lgn:#fbefd5;--lgf:#e6cfae;--out:#47183a;--hair:#321a33}
+#flows,#play,#hero{--mat:#a8718a;--card:#5a2348}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
@@ -55,6 +53,10 @@ footer{font-size:14px;color:var(--soft);padding-bottom:36px}.cf{margin:14px 0 0}
 @media(max-width:820px){#pfig .floor{height:5px}#hero .w{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;min-height:0}#hero nav{justify-content:center;flex-wrap:wrap;gap:6px clamp(12px,4vw,24px);padding-block:10px}#arch{height:min(56svh,480px)}.ti{order:3;text-align:center;padding-block:26px 34px}.ti p{margin:18px auto 24px}#form{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr)}.pm{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:6px}.pi{gap:4px;text-align:center;align-items:center}#pc{font-size:58px}.de{grid-template-columns:minmax(0,1fr)}.de>svg{max-width:220px;margin:auto}}
 @media(max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}#form .go,#start,#start2{width:100%}#start,#start2{min-width:0}#arc{gap:1px}.ctl button{min-width:74px;padding-inline:10px}.ctl .go{min-width:116px}.nx svg{width:52px!important}}
 @media(max-width:350px){.ctl{gap:6px;flex-wrap:nowrap}.ctl button,.ctl .go{min-width:0;flex:1 1 auto;padding-inline:6px;font-size:15px}.pt{font-size:14px}.pt .acts{flex-wrap:nowrap}}@media(max-height:600px){#pc{font-size:44px}.pi{gap:4px}#pq{display:none}}
+/* người mẫu mới */
+.skU{fill:#d09c7c}.nk{fill:none;stroke:var(--out);stroke-width:.5;stroke-linecap:round}.ol2 *{stroke-width:1.05;stroke:var(--out)}.ed{stroke-width:.55}.st2{stroke-width:1.5}.st1{stroke:var(--out);stroke-width:2.55;fill:none;stroke-linecap:butt}.st2{stroke-linecap:butt}
+.sh{fill:#8f4a35;opacity:.26}.fg,.nl,.wisp,.ear{fill:none;stroke-linecap:round;stroke:var(--out)}.fg{stroke-width:.4}.nl{stroke-width:.28;opacity:.65}.wisp{stroke:var(--hair);stroke-width:.3}.ear{stroke-width:.5}.bro{fill:var(--hair)}
+.lip{fill:#bd6f70}.bl{fill:#e2785c;opacity:.28}.hl{stroke:#8d4a63;stroke-width:.35}.dt{stroke:#7c3f35;stroke-width:.42}.cr{stroke-width:.42;opacity:.75}.dl{stroke:#6d2c3d;stroke-width:.34}.ln2{stroke:#33152b;stroke-width:.55}
 </style><meta name="robots" content="noindex"><meta name="theme-color" content="#3a1230"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Asana Flow">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <script>if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
@@ -313,6 +315,8 @@ const FLOWS=[
 ['Thăng bằng','Tập trung và vững chân',12,'mount kneeup.R kneeup.L tree.R tree.L mount eagle.R eagle.L mount hil.R war3.R half hil.L war3.L half fold mala staff supine suptw.R suptw.L savas'],
 ];
 for(const p of Object.values(POSES))if(p.f.top)p.cue+=' (Hình nhìn từ trên xuống.)';
+// Chỉnh dáng cho người mẫu mới
+POSES.lowl.f.aN=[99,97];POSES.dancer.f={...POSES.dancer.f,aN:[-186,-186,-228]};POSES.bow.f={...POSES.bow.f,aN:[-187,-187,-228]};POSES.quad.f={...POSES.quad.f,aF:["@",-30,46,150]};POSES.pigeonk.f={...POSES.pigeonk.f,t:[100,112,130],aN:[122,252,268]};POSES.ragdoll.f={...POSES.ragdoll.f,aN:[-100,-6,-8,.85,.16],aF:[-73,186,186,.85,.16]};POSES.kneeup.f={...POSES.kneeup.f,aF:["@",12,91,8,-1],aN:["@",31,92,172,1]};POSES.tri.f={...POSES.tri.f,lN:["@",52,5,0]};POSES.revtri.f={...POSES.revtri.f,y:70,t:[4,-8,-8],lN:["@",46,2,0],lF:["@",-41,-2,-6],aN:["@",42,9.5,-88],fb:1};
 
 // ===== Song ngữ: tt(câu Việt, câu Anh) trả về câu theo ngôn ngữ đang chọn =====
 let LANG='vi';const tt=(v,e)=>LANG==='en'?e:v;
@@ -715,28 +719,28 @@ function joints(v){
   const lo=Math.min(...pts.map(p=>p[1]-p[2])),bun=pts.push([J.hd[0]+14.5*cs(n),J.hd[1]+14.5*sn(n),5]),x0=Math.min(...pts.map(p=>p[0]-p[2])),x1=Math.max(...pts.map(p=>p[0]+p[2])),hi=Math.max(...pts.map(p=>p[1]+p[2]));
   return{J,lo,x0,x1,h:hi-lo,cx:(x0+x1)/2};
 }
-const n1=x=>x.toFixed(1);
+const n1=x=>(+x).toFixed(2);
 // Đường cong khép kín đi qua các điểm
 const curve=P=>{const n=P.length,f=p=>n1(p[0])+' '+n1(p[1]);let d='M'+f(P[0]);for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n],k=.17;d+='C'+f([b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k])+' '+f([c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k])+' '+f(c)}return d+'Z'};
-const lerpW=(T,t)=>{for(let i=1;i<T.length;i++)if(t<=T[i][0]){const[a,x]=T[i-1],[b,y]=T[i],u=(t-a)/(b-a);return x+(y-x)*u*u*(3-2*u)}return T[T.length-1][1]};
+const lerpW=(T,t)=>{const n=T.length;if(t<=T[0][0])return T[0][1];if(t>=T[n-1][0])return T[n-1][1];let i=1;while(t>T[i][0])i++;const m=k=>{if(k<=0||k>=n-1)return k<=0?(T[1][1]-T[0][1])/(T[1][0]-T[0][0]):(T[n-1][1]-T[n-2][1])/(T[n-1][0]-T[n-2][0]);const a=(T[k][1]-T[k-1][1])/(T[k][0]-T[k-1][0]),b=(T[k+1][1]-T[k][1])/(T[k+1][0]-T[k][0]);return a*b<=0?0:2*a*b/(a+b)},h=T[i][0]-T[i-1][0],u=(t-T[i-1][0])/h,u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*T[i-1][1]+(u3-2*u2+u)*h*m(i-1)+(3*u2-2*u3)*T[i][1]+(u3-u2)*h*m(i)};
 let REAR=false; // true: vẽ nhìn từ sau lưng (cho kính lúp)
 // ===== Bộ vẽ nhân vật mới: cùng khung xương với figure(), khác phần da thịt =====
 const SHAPE={
- lF:[[0,8],[.35,8.5],[.8,6.1],[1,5.3],[1.12,4.7],[1.35,4.5],[1.7,3.1],[2,2.5]],
- lB:[[0,8.9],[.3,8.1],[.78,5.5],[1,4.6],[1.12,5],[1.32,6.3],[1.66,3.8],[1.9,2.5],[2,2.6]],
- lO:[[0,8.2],[.3,8.2],[.78,5.8],[1,4.9],[1.1,4.7],[1.33,5.6],[1.7,3.5],[2,2.5]],
- lI:[[0,6.8],[.22,7.2],[.75,5.4],[.97,4.9],[1.1,4.5],[1.36,5.2],[1.68,3.3],[2,2.5]],
- aF:[[0,4.2],[.2,4.7],[.45,4.1],[.88,3],[1,3],[1.25,3.4],[1.72,2.3],[2,1.9]],
- aB:[[0,4.2],[.2,4.6],[.45,4],[.85,3.1],[1,3.3],[1.25,3.1],[1.7,2.2],[2,1.9]],
- tF:[[0,8],[.2,7.8],[.42,6.3],[.7,9.1],[.86,7.3],[1,3]],tB:[[0,9.8],[.15,9.9],[.42,5.9],[.72,6.9],[.9,5.8],[1,3.2]],
- tW:[[0,14.4],[.1,13.9],[.43,8.5],[.7,10.1],[.88,11.6],[1,8.2]]};
+ lF:[[0,8.8],[.3,9.1],[.7,7.2],[.95,5.7],[1.06,5.2],[1.35,4.5],[1.7,3.3],[2,2.8]],
+ lB:[[0,10.2],[.28,8.9],[.7,6.1],[.97,4.7],[1.12,5.2],[1.34,6.6],[1.68,4],[1.9,2.8],[2,2.8]],
+ lO:[[0,8.9],[.28,9],[.72,6.9],[.98,5.3],[1.1,5.1],[1.33,6],[1.7,3.8],[2,2.8]],
+ lI:[[0,7.6],[.22,7.9],[.72,6],[.97,5.1],[1.1,4.6],[1.36,5.4],[1.68,3.4],[2,2.8]],
+ aF:[[0,4.7],[.2,5],[.5,4.3],[.9,3.3],[1.02,3.2],[1.25,3.6],[1.72,2.5],[2,2]],
+ aB:[[0,4.7],[.2,4.9],[.5,4.2],[.88,3.4],[1,3.5],[1.25,3.3],[1.7,2.3],[2,2]],
+ tF:[[0,8.4],[.18,8.2],[.42,6.7],[.56,7.6],[.68,10.6],[.76,10.4],[.88,7.2],[1,3.2]],tB:[[0,10.6],[.14,10.7],[.42,6],[.72,7],[.9,6],[1,3.4]],
+ tW:[[0,15],[.1,14.6],[.28,11.2],[.44,8.7],[.6,10],[.74,10.9],[.88,11.6],[1,8.4]]};
 // hai mép cong mềm, hai đầu thẳng (gấu quần, viền áo) hoặc bo tròn khi có điểm chóp
 const edges=(A,Z,c0,c1)=>{const f=p=>n1(p[0])+' '+n1(p[1]),run=P=>{let d='';for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=.17;d+='C'+f([b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k])+' '+f([c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k])+' '+f(c)}return d};
   const cap=(a,m,b)=>{if(!m)return'L'+f(b);const x=(a[0]+b[0])/2,y=(a[1]+b[1])/2,dx=(m[0]-x)*1.33,dy=(m[1]-y)*1.33;return'C'+f([a[0]+dx,a[1]+dy])+' '+f([b[0]+dx,b[1]+dy])+' '+f(b)};
   return'M'+f(A[0])+run(A)+cap(A[A.length-1],c1,Z[0])+run(Z)+cap(Z[Z.length-1],c0,A[0])+'Z'};
 const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 // Dáng người: tỉ lệ bề rộng của chân, tay, thân, đầu và khoảng cách vai, hông
-const BODY={leg:.85,arm:.82,trunk:.88,waist:.84,head:.94,sh:.91,hip:.88,foot:.88};
+const BODY={leg:.87,arm:.86,trunk:.93,waist:.9,head:.95,sh:.98,hip:.92,foot:.92};
 function figure(v,px,H){
   const AR=BODY.arm,g=joints(v),{J}=g;if(H!==undefined)g.lo=Math.min(g.lo,-H);
   if(Math.abs(v[24])>=.5){const pull=(q,o,k)=>[o[0]+(q[0]-o[0])*k,o[1]+(q[1]-o[1])*k];for(const k of['aN','aF'])J[k]=[pull(J[k][0],J.s,BODY.sh),...J[k].slice(1)];for(const k of['lN','lF'])J[k]=[pull(J[k][0],[0,0],BODY.hip),...J[k].slice(1)]}
@@ -748,7 +752,7 @@ function figure(v,px,H){
   const ln=(c,[a,b,d])=>`<path class="${c}" d="M${f2(a)}Q${f2(b)} ${f2(d)}"/>`;
   const G=s=>`<g class="ol2">${s}</g>${s}`,OF=(s,d)=>Object.assign(new String(G(s)+d),{o:`<g class="ol2">${s}</g>`,f:s,d}); // OF: tách viền, phần tô, chi tiết để ghép liền hông
   // đường giữa có khớp bo tròn; trả về điểm, pháp tuyến theo u 0..2
-  const spine=(A,B,C)=>{const l1=Math.hypot(B[0]-A[0],B[1]-A[1])||.01,l2=Math.hypot(C[0]-B[0],C[1]-B[1])||.01,r1=Math.min(.16,4.5/l1),r2=Math.min(.16,4.5/l2);
+  const spine=(A,B,C)=>{const l1=Math.hypot(B[0]-A[0],B[1]-A[1])||.01,l2=Math.hypot(C[0]-B[0],C[1]-B[1])||.01,r1=Math.min(.12,3.4/l1),r2=Math.min(.12,3.4/l2);
     const mixp=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],P=mixp(A,B,1-r1),Q=mixp(B,C,r2);
     const at0=u=>{if(u<=1-r1)return mixp(A,B,u);if(u>=1+r2)return mixp(B,C,u-1);const t=(u-1+r1)/(r1+r2);return mixp(mixp(P,B,t),mixp(B,Q,t),t)};
     return u=>{const p=at0(u),a=at0(Math.max(0,u-.02)),b=at0(Math.min(2,u+.02)),d=Math.hypot(b[0]-a[0],b[1]-a[1])||.01;return{p,t:[(b[0]-a[0])/d,(b[1]-a[1])/d]}}};
@@ -761,17 +765,22 @@ function figure(v,px,H){
     const c0=cap0?S([a0.p[0]-a0.t[0]*cap0,a0.p[1]-a0.t[1]*cap0]):0,c1=cap1?S([a1.p[0]+a1.t[0]*cap1,a1.p[1]+a1.t[1]*cap1]):0;
     return{d:edges(A,Z,c0,c1),s:edges(sA,sZ,0,0)}};
   const avg=(a,b,m)=>{const z=a[0]==='l'?BODY.leg:BODY.arm,e=a[0]==='l'?.96:.94;return u=>(lerpW(SHAPE[a],u)*(1-m)+lerpW(SHAPE[b],u)*m)*(z+(e-z)*smooth(1.6,2,u))};
-  const hand=(a,e,c,th)=>{const b=smooth(.2,.75,Math.abs(sn(e))),dn=cs(e)>=0?-1:1,eg=(1-b);
-    const lo=y=>y*(.45+.55*b),P=[[-.5,1.9],[3,lo(2.7)],[7,lo(3)],[10.6,lo(2.6)],[12.7,lo(1.4)],[13.4,0],[12.8,lo(-1.4)],[10.6,lo(-2.7)],[6.6,lo(-3)],[3,lo(-2.6)],[-.5,-1.9]].map(([x,y])=>[x*.94,y+dn*eg*.8]);
-    const tm=th*(.35+.65*b),t=path(c,loc(a,e,[[.8,.4],[3.2,3],[6.6,5],[8.1,5],[8.2,3.9],[6.2,2.5],[4.6,.6]],tm));
-    const fl=b>.25?`<g opacity="${n1(b*.8)}">${[[-1.35,11],[.1,11.8],[1.5,11.2]].map(([y,x])=>ln('dt',loc(a,e,[[6.9,y*1.02],[9,y],[x,y*.8]]))).join('')}</g>`:'';
-    return{s:path(c,loc(a,e,P))+t,o:fl}};
+  const cap=(x0,y0,x1,y1,r0,r1)=>{const d=Math.hypot(x1-x0,y1-y0),t=[(x1-x0)/d,(y1-y0)/d],n=[-t[1],t[0]],p=(x,y,k,m)=>[x+n[0]*k+t[0]*m,y+n[1]*k+t[1]*m];
+    return[p(x0,y0,r0,0),p((x0+x1)/2,(y0+y1)/2,(r0+r1)/2,0),p(x1,y1,r1,-.2),p(x1,y1,r1*.72,r1*.72),p(x1,y1,0,r1),p(x1,y1,-r1*.72,r1*.72),p(x1,y1,-r1,-.2),p((x0+x1)/2,(y0+y1)/2,-(r0+r1)/2,0),p(x0,y0,-r0,0)]};
+  const hand=(a,e,c,th)=>{const ax=near(v[1],90),q9=[a[0]-E[0],a[1]-E[1]];if(front&&onChest&&Math.abs(th)<=.101&&cs(e-ax)>.6){const pr9=q=>(q[2][0]-E[0])*cs(ax)+(q[2][1]-E[1])*sn(ax),up9=(pr9(J.aN)+pr9(J.aF))/2,o=a===J.aN[2]?(w<0?-1:1):-(w<0?-1:1),z=P=>loc([E[0]+cs(ax)*up9+sn(ax)*o*1.75,E[1]+sn(ax)*up9-cs(ax)*o*1.75],ax,P.map(([x,y])=>[x*.95,-y*o]));
+      return{s:path(c,z([[-3,2.6],[0,2.1],[4,2],[8,1.75],[12,1.3],[15,.5],[15.6,-.7],[14.6,-1.5],[8,-1.7],[0,-1.7],[-3,-1]]))+path(c,z(cap(1,1,7.4,1.5,1.15,.75))),o:ln('fg',z([[8.4,-.2],[11,-.3],[14,-.4]]))}}
+    const b=smooth(.2,.75,Math.abs(sn(e))),dn=cs(e)>=0?-1:1,eg=1-b,k=.5+.5*b,L=P=>loc(a,e,P.map(([x,y])=>[x*.93,y*k+dn*eg*.7])),T=P=>loc(a,e,P.map(([x,y])=>[x*.93,y+dn*eg*.5]),th*(.4+.6*b));
+    const gr=(a[1]-g.lo>13?[J.lN[2],J.lF[2],...[[J.lN,v[17]],[J.lF,v[22]]].filter(([,k])=>front&&!tp&&k<.7).map(([q])=>[q[1][0]*.75+q[2][0]*.25,q[1][1]*.75+q[2][1]*.25])]:[]).some(q=>Math.hypot(q[0]-a[0],q[1]-a[1])<10.5)||!front&&cs(v[0])*1>.3&&[J.aN,J.aF].some(q=>q[2]!==a&&Math.hypot(q[1][0]-a[0],q[1][1]-a[1])<9&&Math.hypot(q[2][0]-a[0],q[2][1]-a[1])>1),F=gr?[[1.95,9.6,.95],[.66,10.3,1],[-.66,10,.95],[-1.9,8.9,.85]]:[[1.95,14.2,.74],[.66,15.6,.77],[-.66,14.8,.74],[-1.9,12.4,.64]];
+    const palm=path(c,L([[-2.4,1.75],[.4,1.85],[3.6,2.6],[6.8,2.75],[7.8,0],[6.6,-2.6],[3.6,-2.4],[.4,-1.85],[-2.4,-1.75]]));
+    const fg=F.map(([y,x,q])=>path(c,L(cap(6,y*.98,x,y*(b>.5?1.06:.8),q+.1,q*.72)))).join(''),tb=path(c,T(cap(1.6,1.2,7.6,4.5,1.25,.68)));
+    const ln3=(gr?[[1.31,7,10.2],[0,7,10.6],[-1.28,7,9.8]]:[[1.31,7.4,13.6],[0,7.2,14.2],[-1.28,7.2,12.2]]).slice(0,b>.35?3:2).map(([y,p,q])=>ln('fg',L([[p,y],[(p+q)/2,y*1.01],[q,y*(b>.5?1.03:.8)]]))).join('');
+    return{s:palm+fg+tb,o:ln3+(b>.5?ln('dt',L([[1.6,.9],[3.6,.7],[5,2.2]])):'')}};
   const arm=(a,x,c,th,yk,half)=>{const sp=spine(a[0],a[1],a[2]),aw=avg('aF','aB',w/2),bw2=avg('aB','aF',w/2),q=strip(sp,yk?.24:0,2,aw,bw2,22,yk?0:4.2*AR,1),qs=yk?strip(sp,.4,2,aw,bw2,20):q,h=hand(a[2],x[2],c,th);
     if(half){const u=strip(sp,yk?.24:0,1.12,aw,bw2,16,yk?0:4.2*AR,0);return G(path(c,u.d))+path('sh',strip(sp,.3,1.12,aw,bw2,14).s)}
     return G(h.s+path(c,q.d)+(tight(x)>.05?dotS(a[1],n1(3.2*BODY.arm*tight(x)),c):''))+path('sh',qs.s)+h.o};
   const dotS=(q,rr,c)=>{const z=S(q);return`<circle class="${c}" cx="${n1(z[0])}" cy="${n1(Math.min(z[1],.4-rr))}" r="${rr}"/>`},tight=x=>smooth(70,115,Math.abs(near(x[0],x[1])-x[1]));
-  const FT=[[-4.2,-.4],[-4,-3.3],[-1.4,-4.4],[2.6,-3.8],[6.4,-3.4],[10.4,-4.3],[14.2,-4.1],[15.7,-2.9],[14.9,-1.5],[11,-.1],[6.6,1.9],[3,3.6],[-2.7,3.2]];
-  const FF=[[-2.7,1.5],[-2.9,-2],[-3.6,-6],[-4,-8.4],[-2.2,-9.8],[1,-10.1],[4.4,-9.9],[6.6,-9],[6.7,-7.4],[5.3,-5],[3.8,-2],[2.8,.6],[2.5,2.4]];
+  const FT=[[-3.6,-.6],[-3.9,-2.8],[-2.6,-4.5],[2.8,-4],[7,-4.2],[11,-4.5],[14.6,-4.3],[15.9,-3.4],[14.6,-2.3],[10.4,-1],[6,.7],[3,2.8],[-2.5,3]];
+  const FF=[[-2.7,1.5],[-2.8,-1.6],[-3.1,-4.6],[-3.6,-7.2],[-3.4,-8.8],[-1,-9.2],[2,-9],[4.4,-8],[5.2,-6.4],[4.5,-4.4],[3.3,-1.8],[2.8,.6],[2.6,2.2]];
   const leg=(a,x,c,k,o,tf,u0=0)=>{const s=x[1],
       // chân duỗi ra sau, mu bàn chân trên sàn: xoay bàn chân cho mu áp sát sàn, mũi chân không vểnh
       dn=(cs(s)<0?(front?smooth(.4,.1,cs(x[0])):1)*smooth(.9,.97,-cs(s))*(1-smooth(12,26,Math.abs(near(x[2],s)-s)))*(1-smooth(7.5,12,a[2][1]-g.lo)):0)*(1-tp),e=x[2]+(near(-160,x[2])-x[2])*dn,fl=cs(e-90-s)<-.3?-1:1,ff=smooth(.5,.9,w)*smooth(.12,.42,-sn(e))*smooth(.75,.95,-sn(s)),q=loc(a[2],e,FT.map(p=>[p[0]*(1+(BODY.foot-1)*.5)*(1-.28*tf),p[1]]),fl),ky=(14*Math.abs(sn(e))+3)/10.1;
@@ -782,32 +791,38 @@ function figure(v,px,H){
       const ft=FT.map(p=>[p[0]*.72-1,p[1]*.8]),an=[a[2][0],a[2][1]+1];
       return OF(path(k,loc(an,e,ft,fl))+path(c,q1.d),path('sh',q1.s)+ln('cr',[[K[0]-2.6,K[1]+3.6],[K[0],K[1]+4.9],[K[0]+2.6,K[1]+3.6]].map(S))+ln('cr',[[K[0]-2.2,K[1]-2.4],[K[0],K[1]-3.4],[K[0]+2.2,K[1]-2.4]].map(S)))}
     const sp=spine(a[0],a[1],a[2]),mF=avg('lF',o>0?'lO':'lI',w),mB=avg('lB',o>0?'lI':'lO',w),skin=strip(sp,1.6,2,mF,mB,6,0,2),q1=strip(sp,u0,1.86,u=>mF(u)+.25,u=>mB(u)+.25,24,u0?0:6);
-    const toes=ff>.6?[-1.6,.6,2.6,4.5].map(X=>ln('dt',[[X,-8.3],[X+.15,-9],[X+.1,-9.6]].map(([m,n])=>S([a[2][0]+o*m*BODY.foot,a[2][1]+n*ky])))).join(''):ff<.3?(tf>.1?'':ln('dt',loc(a[2],e,[[12.2,-1.5],[13,-2.1],[14.6,-2.2]],fl)))+ln('dt',loc(a[2],e,[[-1.2,-.4],[.2,-1.2],[1.2,-.2]],fl)):'';
+    const TO=[[-2.3,-9.2,1.45],[-.2,-9.5,1.05],[1.6,-9.2,1],[3.2,-8.6,.95],[4.6,-7.8,.85]],tc=ff>.6?TO.map(([X,Y,q])=>{const z=S([a[2][0]+o*X*BODY.foot,a[2][1]+Y*ky]);return`<ellipse class="${k}" cx="${n1(z[0])}" cy="${n1(z[1])}" rx="${q}" ry="${n1(q*1.05)}"/>`}).join(''):'';
+    const toes=ff>.6?TO.slice(0,4).map(([X,Y,q],m)=>ln('fg',[[X+q*1.02,Y+.75],[X+q*1.06,Y],[X+q*1.02,Y-.5]].map(([m2,n])=>S([a[2][0]+o*m2*BODY.foot,a[2][1]+n*ky])))).join('')+TO.map(([X,Y,q])=>ln('nl',[[X-q*.45,Y-.25],[X,Y-.02],[X+q*.45,Y-.25]].map(([m2,n])=>S([a[2][0]+o*m2*BODY.foot,a[2][1]+n*ky])))).join('')
+      :ff<.3?(tf>.1?'':[[10.6,-2.6],[12,-2.7],[13.3,-2.8]].map(([X,Y])=>ln('fg',loc(a[2],e,[[X,Y],[X+.75,Y-.5],[X+.75,Y-1.6]],fl))).join('')+ln('nl',loc(a[2],e,[[14,-2.65],[14.9,-2.75],[15.3,-3.2]],fl)))+ln('dt',loc(a[2],e,[[-1.1,1.2],[-.9,-1.1],[.5,-1.3]],fl)):'';
     // nếp vải ở gối khi gập
     const bend=Math.abs(near(x[0],x[1])-x[1]),sgn=near(x[0],x[1])-x[1]>0?-1:1;let cr='';
     if(bend>35&&x[3]>.6&&x[4]>.6){const{p,t}=sp(1),N=[-t[1]*sgn,t[0]*sgn],m=bend>35?Math.min(1,(bend-35)/40):0;
       cr=`<g opacity="${n1(m*.7)}">`+[[0,0]].map(([i,j])=>ln('cr',[[4.6,.6],[2.6,-.6],[.6,-.2]].map(([n0,t0])=>S([p[0]+N[0]*n0+t[0]*t0,p[1]+N[1]*n0+t[1]*t0])))).join('')+'</g>'}
-    const{p,t}=sp(1.84),W=mF(1.84),Wb=mB(1.84),cuff=ln('cr',[S([p[0]-t[1]*W,p[1]+t[0]*W]),S([p[0]+t[0]*.9,p[1]+t[1]*.9]),S([p[0]+t[1]*Wb,p[1]-t[0]*Wb])]);
+    const{p,t}=sp(1.84),W=mF(1.84),Wb=mB(1.84),cuff=bend>160&&!u0?'':ln('cr',[S([p[0]-t[1]*W,p[1]+t[0]*W]),S([p[0]+t[0]*.9,p[1]+t[1]*.9]),S([p[0]+t[1]*Wb,p[1]-t[0]*Wb])]);
     if(u0){const ed=m=>`<path class="ed" d="${open([0,.2,.4,.6,.8,1].map(i=>{const u=u0-.06+(1.86-u0+.06)*i,{p,t}=sp(u),q=m>0?mF(u)+.25:-mB(u)-.25;return S([p[0]-t[1]*q,p[1]+t[0]*q])}))}"/>`;
       return G(path(k,P)+path(k,skin.d))+path(c,q1.d)+path('sh',q1.s)+path(c,strip(sp,u0-(u0<1.15?.3:.2),u0+.16,u=>mF(u)-.2,u=>mB(u)-.2,6).d)+ed(1)+ed(-1)+toes+cuff} // chỉ cẳng chân, mép trên để hở
-    return OF(path(k,P)+path(k,skin.d)+path(c,q1.d)+(tight(x)>.05?dotS(a[1],n1(4.9*BODY.leg*tight(x)),c):''),path('sh',q1.s)+toes+cuff+cr)};
+    return OF(path(k,P)+tc+path(k,skin.d)+path(c,q1.d)+(bend>160&&x[3]>.6?dotS((()=>{const K=a[1],d=Math.hypot(a[0][0]-K[0],a[0][1]-K[1])||1;return[K[0]+(a[0][0]-K[0])/d*1.9,K[1]+(a[0][1]-K[1])/d*1.9]})(),n1(5.35),c):'')+(tight(x)>.05?dotS((()=>{const K=a[1],u=q=>{const d=Math.hypot(q[0]-K[0],q[1]-K[1])||1;return[(q[0]-K[0])/d,(q[1]-K[1])/d]},h=u(a[0]),f=u(a[2]),m=[h[0]+f[0],h[1]+f[1]],d=Math.hypot(...m)||1;return[K[0]+m[0]/d*1.9,K[1]+m[1]/d*1.9]})(),n1(4.75*BODY.leg*tight(x)),c):''),path('sh',q1.s)+toes+cuff+cr)};
   // thân
   const M=J.m,E=J.s,C=[2*M[0]-E[0]/2,2*M[1]-E[1]/2],tsp=t=>{const x=2*(1-2*t)*C[0]+2*t*E[0],y=2*(1-2*t)*C[1]+2*t*E[1],d=Math.hypot(x,y)||1;return{p:[2*t*(1-t)*C[0]+t*t*E[0],2*t*(1-t)*C[1]+t*t*E[1]],t:[x/d,y/d]}};
-  const bent=v[27]>.4,SK=rr?4.6:3.2,SR=bent||rr?3.7*AR:2.2; // bent: gập người nhìn thẳng, vai nhìn từ trên xuống
+  const bent=v[27]>.4,SK=3.2,SR=bent?3.7*AR:rr?2.4:2.2; // bent: gập người nhìn thẳng, vai nhìn từ trên xuống
   const tk=t=>BODY.trunk+(BODY.waist-BODY.trunk)*Math.max(0,1-Math.abs(t-.43)/.3),wB=t=>(lerpW(SHAPE.tB,t)*(1-w)+lerpW(SHAPE.tW,t)*w)*tk(t),wF=t=>(lerpW(SHAPE.tF,t)*(1-w)+lerpW(SHAPE.tW,t)*w)*tk(t); // F = bên phải hướng lên = phía trước
   const tr=(a,b,ex,c0,c1)=>strip(tsp,a,b,t=>wB(t)+ex,t=>wF(t)+ex,12,c0,c1);
   const on=(t,x,y=0)=>{const q=tsp(t);return S([q.p[0]+q.t[1]*x+q.t[0]*y,q.p[1]-q.t[0]*x+q.t[1]*y])};
-  const lean=front&&!bent&&!tp?smooth(15,45,Math.abs(near(v[0],90)-90)):0,sk=tr(.2*lean,1,0,5-4.9*lean,1.5),tp1=tr(.3,.86,.3,0,-2.6),dw=near(v[0],90)<90?1:-1,lw=(t,k)=>1-(k===dw?.62*lean*(1-smooth(.02,.26,t)):.1*lean*(1-smooth(0,.2,t))), // thân nghiêng: thu mép hông phía dưới để không thò ra dưới háng
+  const lean=front&&!bent&&!tp?smooth(15,45,Math.abs(near(v[0],90)-90)):0,sk=tr(.2*lean,1,0,5-4.9*lean,1.5),tp1=tr(.565,front?.82:.87,.3,-.5,front?-4:-2.2),dw=near(v[0],90)<90?1:-1,lw=(t,k)=>1-(k===dw?.62*lean*(1-smooth(.02,.26,t)):.1*lean*(1-smooth(0,.2,t))), // thân nghiêng: thu mép hông phía dưới để không thò ra dưới háng
     hs=(a,b,ex,c0,c1)=>strip(tsp,a,b,t=>(wB(t)+ex)*lw(t,-1),t=>(wF(t)+ex)*lw(t,1),12,c0,c1),pant=hs(0,.38,.45,front?5-2*lean:7,.8);
   const nsp=u=>{const t=u,d=Math.hypot(J.hd[0]-E[0],J.hd[1]-E[1])||.01,q=[(J.hd[0]-E[0])/d,(J.hd[1]-E[1])/d];return{p:[E[0]+(J.hd[0]-E[0])*t,E[1]+(J.hd[1]-E[1])*t],t:q}};
-  const nw=u=>lerpW([[0,front?3.9:5.6],[.16,front?3.8:4.6],[.34,3.8],[.6,3.5],[1,3.6]],u),nk=strip(nsp,0,.9,nw,nw,6);
-  const strap=x=>`<path class="st2" d="M${f2(on(.83,x*1.02))}L${f2(on(.985,x*.8,.6))}"/>`;
+  const nw=u=>lerpW([[0,front?3.9:4.8],[.16,front?3.8:4.2],[.34,3.8],[.6,3.5],[1,3.6]],u),nk=strip(nsp,0,.9,nw,nw,6);
+  const stp=d=>`<path class="st1" d="${d}"/><path class="st2" d="${d}"/>`,strap=x=>stp(`M${f2(on(front?.825:.835,x*1.02))}L${f2(on(1.03,x*.84,.9))}`);
+  const neckAt=x=>.872-.028*(1-Math.min(1,(x/9.6)**2)),neck=front&&!rr&&!bent?ln('nk',[-9.9,-7,-3.6,0,3.6,7,9.9].map(x=>on(neckAt(x),x))):'',strapUp=[-7,7].map(x=>`<path class="st1" d="M${f2(on(neckAt(7)+.004,x*1.02))}L${f2(on(1.085,x*.8,.9))}"/><path class="st2" d="M${f2(on(neckAt(7)-.014,x*1.02))}L${f2(on(1.085,x*.8,.9))}"/>`).join('');
   const sig=front?sw:1;
   let body=G((bent?'':path('skN',nk.d))+(bent?dotS(J.aN[0],n1(SR),'skN')+dotS(J.aF[0],n1(SR),'skN'):front?path('skN',(()=>{const q=nsp(.4),[x,y]=q.t,P=d=>[[q.p[0]+y*3.4*d,q.p[1]-x*3.4*d],[E[0]+(J.aN[0][0]-E[0])*.5*d*sw+x*SK,E[1]+(J.aN[0][1]-E[1])*.5*d*sw+y*SK]];const a=P(1),b=P(-1),N=J.aN[0],F=J.aF[0],R1=sw>0?N:F,L1=sw>0?F:N,lo=tsp(.8).p;return[a[0],a[1],[R1[0]+x*SR,R1[1]+y*SR],lo,[L1[0]+x*SR,L1[1]+y*SR],b[1],b[0]].map(S)})())+dotS(J.aN[0],n1(SR),'skN')+dotS(J.aF[0],n1(SR),'skN'):dotS(tsp(.97).p,5.2,'skN'))+path('skN',sk.d)+path('top',tp1.d)+path('lgN',pant.d));
   const chin=nsp(.52);if(!bent)body+=path('sh',strip(nsp,.42,.86,nw,nw,4).d);
-  const trim=bent?'':front?(rr?`<path class="st2" d="M${f2(on(.82,-7.4))}L${f2(on(.985,5.6,.6))}"/><path class="st2" d="M${f2(on(.82,7.4))}L${f2(on(.985,-5.6,.6))}"/>`:strap(7.6)+strap(-7.6)):strap(2.6)+(front&&!rr?ln('dt',[on(.955,1.6),on(.94,4),on(.965,6.8)])+ln('dt',[on(.955,-1.6),on(.94,-4),on(.965,-6.8)]):'');body+=trim;
-  body+=path('sh',tp1.s)+path('sh',pant.s)+ln('cr',[on(.375,-wB(.375)-.2),on(.35,0),on(.375,wF(.375)+.2)])+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
-  if(!front)body+=ln('cr',[on(.56,wF(.56)-.4),on(.55,4),on(.6,1.5)]);
+  const open=P=>{let d='M'+f2(P[0]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=.18;d+='C'+f2([b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k])+' '+f2([c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k])+' '+f2(c)}return d};
+  const bust=front&&!rr&&!bent?(()=>{const bt9=.8-4.2/(Math.hypot(E[0]-tsp(0).p[0],E[1]-tsp(0).p[1])||50),W=wF(.82)+.25,lg9=[J.lN,J.lF].some(q=>[0,1].some(i=>[.25,.5,.75,1].some(m=>{const x=q[i][0]+(q[i+1][0]-q[i][0])*m,y=q[i][1]+(q[i+1][1]-q[i][1])*m,z=S([x,y]);return[-1,1].some(k=>{const b=on(.72,k*wF(.72));return Math.hypot(z[0]-b[0],z[1]-b[1])<11})}))),nk9=open([[-W,.825],[-8.6,.84],[-6.6,.832],[-4,.803],[0,.788],[4,.803],[6.6,.832],[8.6,.84],[W,.825]].map(([x,t])=>on(t,x))),e=k=>on(1.03,k*5.9,.9);
+    return[-1,1].map(k=>`<path class="st1" d="M${f2(on(.837,k*7.6))}L${f2(e(k))}"/>`).join('')+path('top',nk9+(lg9?[[.79,.98],[bt9-.02,.6],[bt9-.02,-.6],[.79,-.98]].map(([t,k])=>'L'+f2(on(t,k*wF(t)))).join(''):'L'+f2(on(bt9,wF(bt9)-.1))+'L'+f2(on(bt9,-wF(bt9)+.1)))+'Z')+(lg9||Math.abs(bk)>.15?'':path('sh',tr(bt9-.005,.812,.2,0,0).s))+`<path class="nk" d="${nk9}"/>`+[-1,1].map(k=>`<path class="st2" d="M${f2(on(.815,k*7.65))}L${f2(e(k))}"/>`).join('')})():'';
+  const trim=bent?'':front?(rr?`<path class="st2" d="M${f2(on(.82,-7.4))}L${f2(on(.985,5.6,.6))}"/><path class="st2" d="M${f2(on(.82,7.4))}L${f2(on(.985,-5.6,.6))}"/>`:bust):strap(2.6)+(front&&!rr?ln('dt',[on(.955,1.6),on(.94,4),on(.965,6.8)])+ln('dt',[on(.955,-1.6),on(.94,-4),on(.965,-6.8)]):'');if(!rr)body+=trim;
+  const deep=!front&&Math.abs(near(v[14],v[0]+180)-v[0]-180)>145;body+=path('sh',tp1.s)+(deep?'':path('sh',pant.s))+ln('cr',[on(.375,-wB(.375)-.2),on(.35,0),on(.375,wF(.375)+.2)])+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
+  body+=ln('cr',[on(.615,-wB(.615)-.1),on(.6,0),on(.615,wF(.615)+.1)]);
   const hp=hs(0,.36-.08*lean,-.35,3.2-1.2*lean,0),hip=path('lgN',hp.d)+path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
   // đầu
   const h=J.hd,R=v[2]-90,tu=front?v[29]||0:0,side=!front||Math.abs(tu)>.55,mx=side&&tu<0?-1:1,hk=P=>P.map(q=>[q[0]*BODY.head*mx,q[1]*BODY.head]),HP=(c,P)=>path(c,loc(h,R,hk(P))),HL=(c,P)=>ln(c,loc(h,R,hk(P))),mirr=P=>P.map(p=>[-p[0],p[1]]);let head;
@@ -820,27 +835,27 @@ function figure(v,px,H){
       +HL('hl',[[4.6,7.2],[-1,8.6],[-4.6,10.4]])+HL('hl',[[-1.2,-7.6],[-4.6,0],[-4.8,9]])+HL('hl',[[-5.6,-7],[-8,0],[-6.6,7.6]])+HL('hl',[[1.6,2.6],[-.6,6],[-3.6,9.6]])+spot(5.2,-5.2,1.3,'bl');
   }else if(side){ // nhìn ngang, hoặc thân mở mà mặt xoay hẳn sang bên
     // búi tóc chạm sàn thì trượt quanh đầu, không lún xuống thảm
-    let bx=-8.4,by=9.8;const br=12.9*BODY.head,wa=R+at(by,bx),need=(g.lo+4.7-h[1])/br;
+    let bx=-10.2,by=9.6;const br=12.9*BODY.head,wa=R+at(by,bx),need=(g.lo+4.7-h[1])/br;
     if(!front&&sn(wa)<need&&need<.5){const q=Math.asin(Math.max(-1,need))/R2D,na=cs(wa)>=0?q:180-q;bx=12.9*cs(na-R);by=12.9*sn(na-R)}
     const b=bunAt(bx,by);
-    head=G(b.s+HP('skN',[[.2,-8.4],[4.2,-10.6],[6.5,-10],[7.2,-8.6],[7.2,-7.3],[7.9,-6.4],[7.5,-5.5],[7.9,-4.3],[9.5,-3.4],[8.5,-1],[7.6,1.4],[8.2,4.4],[6.4,8.6],[0,10.6],[-7,7],[-8.4,0],[-5.4,-6]])
-      +HP('hair',[[7.4,7],[5.2,10.4],[-1,11.8],[-7.4,9],[-10,2.4],[-8.8,-3.8],[-6.2,-7],[-4.4,-5],[-3.4,-.8],[-1,1.2],[1.6,-1.6],[2.4,1.4],[4.6,4.8]]))+b.o
-      +HP('skN',[[-2.6,-.4],[-1,.7],[.3,-.6],[-.2,-3],[-1.6,-4.2],[-2.4,-2.8]])+HL('dt',[[-1.8,-.6],[-.2,-.6],[-1.2,-2.8]])
-      +HL('hl',[[5.6,7.6],[-1,7.6],[-6.8,8.6]])+HL('hl',[[3.4,4.6],[-2.6,3.4],[-8.2,6.6]])+HL('hl',[[-4.8,-5.4],[-7.4,-.4],[-8,5]])
-      +spot(4.5,-4.5,1.6,'bl')+HL('ln2',[[4.5,-.7],[5.6,-1.9],[7,-1.1]])+HL('ln2',[[4.5,-.7],[4.2,-.8],[3.9,-.4]])+HL('br',[[4.2,2],[5.8,3.1],[7.3,2.2]])+HP('lip',[[6.2,-6.8],[7.2,-6.2],[7.9,-6.4],[7.4,-6.9],[7.5,-7.4],[6.9,-7.6]]);
+    head=G(b.s+HP('skN',[[-1.6,-9.4],[2.6,-10.9],[6,-11.5],[8.1,-11],[8.9,-9.8],[9,-8.9],[9.1,-8],[9.5,-7.1],[9.3,-6.1],[10.4,-4.9],[9.4,-2.6],[8.6,-.6],[8.5,1.8],[7.8,5.4],[2,9.6],[-6,6],[-6,-5]])
+      +HP('hair',[[7.6,6.2],[5.4,9.4],[0,11.2],[-6,10],[-9.9,6],[-10.9,.8],[-9.8,-4.2],[-7.4,-7.8],[-4.9,-8.6],[-4.2,-6],[-4.6,-3.4],[-3.6,-1],[-1,-1.2],[.2,-1.8],[1.4,1.8],[4.6,4.4]]))+b.o
+      +HP('skN',[[-4.3,-2],[-3.6,-.6],[-2,-.5],[-1.2,-1.9],[-1.7,-4],[-2.8,-5.5],[-3.7,-4.6]])+HL('ear',[[-4.3,-2],[-3.4,.4],[-1.3,-1.6]])+HL('ear',[[-4.2,-2.2],[-4.2,-4.6],[-2.8,-5.4]])+HL('dt',[[-3.4,-1.8],[-2.2,-1],[-2.2,-3.6]])
+      +HL('wisp',[[5.6,9.2],[9,7.6],[9.9,3.4]])+HL('wisp',[[-3.6,11],[1.6,13],[6,9.6]])+HL('wisp',[[bx-4.9,by+2],[bx-4.4,by+6.6],[bx+.6,by+5.7]])+HL('hl',[[bx+4,by-2.6],[bx+4.6,by+.6],[bx+3,by+3.6]])
+      +spot(4.4,-4.9,2,'bl')+HL('ln2',[[5.2,-1.6],[6.7,-2.9],[8.3,-1.9]])+HL('ln2',[[5.2,-1.6],[4.8,-1.7],[4.4,-1.4]])+HP('bro',[[4.6,.9],[6.2,2.1],[8.1,1.5],[8,1],[6.2,1.4]])+HP('lip',[[6.9,-7.9],[8.2,-7.2],[9.3,-7.2],[8.8,-7.9],[9,-8.6],[8,-8.7]])+HL('dl',[[6.9,-7.9],[8,-7.8],[8.9,-7.9]])+HL('dt',[[8.6,-5.7],[8.1,-5.2],[8.3,-4.5]]);
   }else{const sh=P=>P.map(p=>[p[0]+tu*4,p[1]]),bw=v[27],dn=rr||sn(v[2])<-.4&&tp<.5&&Math.abs(tu)<.2||bw>.8,dy=-9*bw,b=bunAt(0,14.8-13*bw),lw=y=>y+(-10-y)*bw,D=P=>P.map(p=>[p[0]+tu*4,p[1]+dy]);
     const face=[[0,-11.2],[2.3,-10.4],[5,-7],[6.9,-1.8],[7.3,4],[5,9.4],[0,10.8]],oval=[...face,...mirr(face.slice(1,-1)).reverse()];
     const ear=s=>HP('skN',[[s*6.8,.6],[s*8.3,.8],[s*8.5,-1.2],[s*7.4,-3.4],[s*6.6,-2.6]]);
     if(dn)head=G((bw>.3?'':b.s)+ear(1)+ear(-1)+HP('hair',[[0,-9.4],[4,-7.6],[7,-2.4],[8.4,4.4],[5.4,10.2],[0,11.9],[-5.4,10.2],[-8.4,4.4],[-7,-2.4],[-4,-7.6]])+(bw>.3?b.s:''))+[-6.4,-3.4,0,3.4,6.4].map(x=>HL('hl',[[x*.62,-8+Math.abs(x)*.5],[x*1.05,2],[x*.35,10.6]])).join('')+b.o;
-    else{const half=[[7.5,-3],[8.5,1.6],[7.6,7.4],[4,11.2],[0,12]],inn=[[-.2,lw(8.2)],[2.6,lw(7)],[5.4,lw(3.8)],[6.7,lw(.4)]];
-      head=G((bw>.3?'':b.s)+ear(1)+ear(-1)+HP('skN',oval)+HP('hair',[...half,...mirr(half.slice(0,-1)).reverse(),...mirr(inn).reverse().slice(0,3),...inn])+(bw>.3?b.s:''))+b.o
-       +[1,-1].map(s=>HL('hl',[[s*.4,9.6],[s*4.8,8.8],[s*7.2,3.4]])+HL('hl',[[s*.6,11],[s*6,10],[s*8,4]])).join('')
-       +(bw>.45?'':[1,-1].map(s=>spot(s*4.2+tu*4,-4.5+dy,1.6,'bl')+HL('ln2',D([[s*1.7,-1.2],[s*3.2,-2.5],[s*4.9,-1]]))+HL('ln2',D([[s*4.9,-1],[s*5.2,-.95],[s*5.5,-.5]]))+HL('br',D([[s*1.7,1.7],[s*3.7,3],[s*5.5,1.7]]))).join('')
-        +(bw>.2?'':HL('dt',sh([[-.6,-4.4],[0,-4.9],[.6,-4.4]]))+HP('lip',sh([[-1.75,-7],[-.6,-6.55],[0,-6.75],[.6,-6.55],[1.75,-7],[.75,-7.8],[-.75,-7.8]]))+HL('dl',sh([[-1.5,-7.05],[0,-7.25],[1.5,-7.05]]))))}}
+    else{const FC=[[0,-11.3],[2.2,-10.7],[4.6,-8.2],[6.2,-4.4],[6.8,0],[6.6,5],[4,9]],hf=[[7.2,-3.6],[8.3,.4],[8.2,4.8],[6.2,9],[3,10.9],[0,11.3]],inn=[[0,6],[2.6,5.9],[4.8,4.9],[6,2.2],[6.3,-1.2]],er=s=>HP('skN',[[s*6.6,-.4],[s*8.4,-.2],[s*8.6,-2.4],[s*7.6,-4.9],[s*6.2,-4.4]]);
+      const bb=`${spot(0,14.2,5.1,'hair')}`;
+      head=G(bb+er(1)+er(-1)+HP('skN',[...FC,...mirr(FC.slice(1)).reverse()])+HP('hair',[...hf,...mirr(hf.slice(0,-1)).reverse(),...mirr(inn).reverse().slice(0,4),...inn]))
+       +[1,-1].map(q=>HL('wisp',[[q*7,-3.6],[q*9,-7],[q*7.6,-11.4]])+HL('wisp',[[q*1.2,6.1],[q*4.6,5],[q*5.8,.6]])).join('')+HL('wisp',[[-5.4,15],[-3.6,20],[2,19.2]])+HL('hl',[[-3.6,10.6],[0,9.5],[3.6,10.6]])
+       +[1,-1].map(q=>spot(q*4.1,-5.2,1.9,'bl')+HL('ln2',[[q*1.5,-2],[q*3.3,-3.2],[q*5.2,-2]])+HL('ln2',[[q*5.2,-2],[q*5.7,-1.9],[q*6,-1.5]])+HP('bro',[[q*1.3,.5],[q*3.4,1.5],[q*5.6,.5],[q*3.5,.9]])).join('')
+       +HL('dt',[[-1,-5.3],[0,-5.9],[1,-5.3]])+HP('lip',[[-2.3,-7.9],[-.8,-7.2],[0,-7.45],[.8,-7.2],[2.3,-7.9],[.9,-8.8],[-.9,-8.8]])+HL('dl',[[-2.2,-7.9],[0,-8.1],[2.2,-7.9]])}}
   // Cầu vai: một đường liền từ cổ, qua vai, vào mép trên cánh tay; và từ mép dưới cánh tay vòng qua nách xuống sườn
-  const open=P=>{let d='M'+f2(P[0]);for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],e=P[i+2]||c,k=.18;d+='C'+f2([b[0]+(c[0]-a[0])*k,b[1]+(c[1]-a[1])*k])+' '+f2([c[0]-(e[0]-b[0])*k,c[1]-(e[1]-b[1])*k])+' '+f2(c)}return d};
   const tq=v[1]-90; // luôn đo góc tay theo trục thân, kể cả khi thân nghiêng
-  const delt=(a,x,s,behind)=>{const q=a[0];
+  const delt=(a,x,s,behind,raw)=>{const q=a[0];
     if(!front){const d=x[0];return dotS([q[0]-cs(d)*.9,q[1]-sn(d)*.9],n1(4.1*AR),'skN')}
     if(bent)return'';const cr=cross(x,s);
     const th=near(s>0?x[0]-tq:180-x[0]+tq,0),[X,Y]=tsp(1).t,U=[X,Y],O=[Y*s,-X*s],sp=spine(a[0],a[1],a[2]),wd=avg('aF','aB',w/2),
@@ -849,24 +864,34 @@ function figure(v,px,H){
     const R=3.9*AR,top=[nk0,nk1,at2(-3.9+up*.4,R+.75+up*1.3),...(up>.6?[]:[at2(-.9,R+.15)]),...(dn>.5?[at2(R*.72,R*.66)]:[]),...(cr?[at2(R*1.02,-R*.15)]:[]),ed(.24+up*.12,1),ed(.4+up*.1,1)].map(S);
     if(behind){const c=[nk0,nk1,at2(-3.9,R+.75),at2(-.9,R+.15),at2(R*.72,R*.62),at2(R*.95,-R*.3)].map(S).concat([on(.87,s*wF(.87)),on(.8,s*(wF(.8)+.05))]),o=open(c);
       return`<path class="skN" d="${open(c.slice(0,7))}L${f2(on(.9,s*5))}L${f2(on(.97,s*2.4))}Z"/><path class="ed" d="${o}"/>`}
-    const lo=cr?0:1-smooth(20,62,-th),uR=.1+.28*lo,side=on(.79,s*(wF(.79)+.62)),pit=at2(R*.35+lo*1.2,-R-2.2-lo*1.2);
-    const bot=lo>.5?[ed(.42,-1),ed(.3,-1),pit,on(.87,s*(wF(.87)+.62)),side].map((z,i)=>i<3?S(z):z):[S(ed(.4,-1)),S(ed(.26,-1)),S(ed(uR,-1))];
-    const inner=[on(.9,s*5),on(.93,0),S(nsp(.34).p)];
+    const lo=cr?0:1-smooth(20,62,-th),uR=.1+.28*lo,side=on(.79,s*(wF(.79)+.5)),pit=at2(R*.35+lo*1.2,-R-2.2-lo*1.2);
+    const bot=!cr&&!rr&&lo<.5?[S(ed(.95,-1)),S(ed(.75,-1)),S(ed(.58,-1)),S(ed(.46,-.9))]:lo>.5&&up>.6?[S(ed(.5,-1)),S(ed(.36,-1)),on(.865,s*(wF(.865)+1.5)),on(.78,s*(wF(.78)+.45)),on(.68,s*(wF(.68)+.3))]:lo>.5?[S(ed(.6,-1)),S(ed(.45,-1)),on(.82,s*(wF(.82)+.25)),on(.8,s*(wF(.8)+.25))]:[S(ed(.4,-1)),S(ed(.26,-1)),S(ed(uR,-1))];
+    const inner=[on(front&&!rr&&behind===undefined?.83:.9,s*5),on(.93,0),S(nsp(.34).p)];if(raw)top[0]=S((()=>{const q=nsp(.36);return[q.p[0]+q.t[1]*s*nw(.36),q.p[1]-q.t[0]*s*nw(.36)]})());if(behind===undefined&&raw)raw.up=up>.6&&!cr;
     // phần tô, rồi đến hai nét viền liền
     const fill='M'+f2(top[0])+open(top).slice(open(top).indexOf('C'))+'L'+f2(bot[0])+(bot.length>1?open(bot.slice(0,4)).slice(open(bot.slice(0,4)).indexOf('C')):'')+inner.map(z=>'L'+f2(z)).join('')+'Z';
+    if(raw&&raw.up){const us=[.62,.76,.9,1,1.1,1.24,1.4,1.58,1.76,1.9,1.99],P=[...top,...us.map(u=>S(ed(u,1))),(()=>{const{p,t}=sp(1.99);return S([p[0]+t[0]*5,p[1]+t[1]*5])})(),...us.slice(1).reverse().map(u=>S(ed(u,-1))),(()=>{const a=S(ed(.76,-1)),b=on(.85,s*(wF(.85)+1.1));return[a[0]+(b[0]-a[0])*.45+s*.75,a[1]+(b[1]-a[1])*.45]})(),on(.85,s*(wF(.85)+1.1)),on(.77,s*(wF(.77)+.5)),on(.68,s*(wF(.68)+.3)),on(.62,s*(wF(.62)+.3)),on(.57,s*(wF(.57)+.3))],o=open(P);raw.d=o+`L${f2(on(.57,0))}L${f2(on(.95,0))}Z`}
     return`<path class="skN" d="${fill}"/><path class="ed" d="${open(top)}"/>`+(bot.length>1?`<path class="ed" d="${open(bot)}"/>`:'')};
   const onChest=[J.aN,J.aF].some(a=>a.slice(1).some(q=>{const d=[q[0]-E[0],q[1]-E[1]],z=tsp(1).t;return Math.abs(d[0]*z[1]-d[1]*z[0])<10&&Math.abs(d[0]*z[0]+d[1]*z[1]+3)<14}));
+  const overT=a=>{const z=tsp(.5).t,L=Math.hypot(E[0]-tsp(0).p[0],E[1]-tsp(0).p[1]);for(let u=.5;u<=2;u+=.1){const i=u<1?0:1,m=u-i,q=[a[i][0]+(a[i+1][0]-a[i][0])*m,a[i][1]+(a[i+1][1]-a[i][1])*m],d=[q[0]-E[0],q[1]-E[1]];if(Math.abs(d[0]*z[1]-d[1]*z[0])<9&&d[0]*z[0]+d[1]*z[1]<6&&d[0]*z[0]+d[1]*z[1]>-L*.75)return 1}return 0};
+  const str9=k=>`<path class="st1" d="M${f2(on(.8,k*7.6))}L${f2(on(1.03,k*5.9,.9))}"/><path class="st2" d="M${f2(on(.785,k*7.65))}L${f2(on(1.03,k*5.9,.9))}"/>`;
+  const over=(a,x,th,s)=>{if(!front||bent||rr)return'';const hang=s*cs(x[0]-tq)<.6&&sn(x[0]-tq)<-.5,sp=spine(a[0],a[1],a[2]),aw=avg('aF','aB',w/2),b2=avg('aB','aF',w/2),cx9=overT(a),xx=s*cs(x[0]-tq)<-.2,z0=xx?.24:hang?.38:.95;if(!cx9&&!hang)return'';const h=hand(a[2],x[2],'skN',th),
+      e9=(m,us)=>`<path class="ed" d="${open(us.map(u=>{const{p,t}=sp(u),k=(aw(u)+.27)*m*s;return S([p[0]-t[1]*k,p[1]+t[0]*k])}))}"/>`;
+    return G(h.s+path('skN',strip(sp,z0,2,aw,b2,20,0,1).d)+(tight(x)>.05?dotS(a[1],n1(3.2*BODY.arm*tight(x)),'skN'):''))+path('skN',strip(sp,z0-.08,z0+.08,u=>aw(u)+.75,u=>b2(u)+.75,4).d)+e9(1,[z0-.1,z0,z0+.12])+(xx?'':e9(-1,hang?[.44,.5,.56]:[z0-.1,z0,z0+.12]))+(hang&&s*cs(x[0]-tq)>-.2?str9(s):'')+path('sh',strip(sp,.45,2,aw,b2,20).s)+h.o};
   // xếp lớp như bộ cũ
   const ob=v[26],hd=Math.abs(v[28])>.5?Math.sign(v[28]):0,xF=v.slice(9,14),xN=v.slice(4,9),joined=q=>front&&Math.abs((q[0]-E[0])*tsp(1).t[1]-(q[1]-E[1])*tsp(1).t[0])<4.5?.1:1, // chắp tay: ngón cái quay về phía người xem
     thN=front?sw*sn(xN[2])*joined(J.aN[2]):1,thF=front?-sw*sn(xF[2])*joined(J.aF[2]):1;
   const cross=(x,s)=>{const a=near(s>0?x[0]-tq:180-x[0]+tq,0);return cs(a)<-.35||a<-140};
   const ov=Math.abs(bk)>.15&&Math.abs(bk)<.5?Math.sign(bk):0,bF=!front||bk>.5,bN=bk<-.5;
   const fa=arm(J.aF,xF,hd>0||ob<-.15&&ob>-.5?'skU':front?'skN':'skF',thF,front&&!bent&&!rr&&!(hd>0)&&!bF&&ov>=0&&!(ov&&cross(xF,-sw))),na=arm(J.aN,xN,hd<0||ob>.15&&ob<.5?'skU':'skN',thN,front&&!bent&&!rr&&!(hd<0)&&!bN&&ov<=0&&!(ov&&cross(xN,sw)));
-  const fl=leg(J.lF,v.slice(19,24),front&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front?'skN':'skF',front?-sw:1,turnFoot(v)[1]),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN',front?sw:1,turnFoot(v)[0]);
+  const fl=leg(J.lF,v.slice(19,24),front&&(w>.75||sn(v[0])>.93)&&!(ob>.15&&ob<.5)&&hd>=0?'lgN':'lgF',front&&(w>.75||sn(v[0])>.93)?'skN':'skF',front?-sw:1,turnFoot(v)[1]),nl=leg(J.lN,v.slice(14,19),hd>0||ob<-.15&&ob>-.5?'lgF':'lgN','skN',front?sw:1,turnFoot(v)[0]);
+  const hipC=(a,x,s)=>{if(!front||tp||bent||rr||sn(v[0])<.85||sn(x[0])>-.75||s*cs(x[0])<-.35)return'';const sp=spine(a[0],a[1],a[2]),Fa=avg('lO','lO',0),Fb=avg('lF','lF',0),F=u=>Math.max(Fa(u),Fb(u))+.45*(1-smooth(.5,.72,u)),ed=u=>{const{p,t}=sp(u),n=[-t[1],t[0]],k=n[0]*s>0?1:-1,q=F(u)+.1;return S([p[0]+n[0]*k*q,p[1]+n[1]*k*q])};
+    const c=[on(.37,s*((s>0?wF:wB)(.37)+.3)),on(.27,s*((s>0?wF:wB)(.27)+.3)),on(.17,s*((s>0?wF:wB)(.17)+.95)),ed(.22),ed(.42),ed(.6),ed(.74)],o=open(c);
+    return`<path class="lgN" d="${o}L${f2(S(sp(.7).p))}L${f2(on(.1,0))}L${f2(on(.36,0))}Z"/><path class="ed" d="${o}"/>`};
+  const pv=path('lgN',hs(0,.36,-.4,3,0).d)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]);
   const wr=Math.abs(v[33]||0)>.5?v[33]:0; // tay vòng dưới đùi: cánh tay trước đùi, cẳng tay khuất sau lưng
-  if(wr){const n=wr>0,[q,x,t]=n?[J.aN,xN,thN]:[J.aF,xF,thF],u=arm(q,x,'skN',t,1,1);return{g,svg:fa+na+body+delt(n?J.aF:J.aN,n?xF:xN,n?-sw:sw,1)+head+fl+nl+u+delt(q,x,n?sw:-sw)+trim}}
-  if(hd){const L=hd>0?nl+fl:fl+nl;const yF=delt(J.aF,xF,-sw,hd>0),yN=delt(J.aN,xN,sw,hd<0);return{g,svg:rr?L+body+head+(hd>0?fa+na:na+fa):fa+na+body+yF+yN+trim+head+L}}
-  if(ov)return{g,svg:body+head+(ov>0?fl+nl+delt(J.aN,xN,sw,1)+na+(cross(xF,-sw)?fa:fa+delt(J.aF,xF,-sw)):nl+fl+delt(J.aF,xF,-sw,1)+fa+(cross(xN,sw)?na:na+delt(J.aN,xN,sw)))};
+  if(wr){const n=wr>0,[q,x,t]=n?[J.aN,xN,thN]:[J.aF,xF,thF],u=arm(q,x,'skN',t,1,1);return{g,svg:fa+na+body+delt(n?J.aF:J.aN,n?xF:xN,n?-sw:sw,1)+head+(hipC(J.lN,v.slice(14,19),sw)?nl+pv+hipC(J.lN,v.slice(14,19),sw)+fl:fl+(hipC(J.lF,v.slice(19,24),-sw)?pv+hipC(J.lF,v.slice(19,24),-sw):'')+nl)+u+delt(q,x,n?sw:-sw)+trim}}
+  if(hd){const n9=hipC(J.lN,v.slice(14,19),sw),f9=hipC(J.lF,v.slice(19,24),-sw),L=hd>0?nl+(n9?pv+n9:'')+fl:fl+(f9?pv+f9:'')+nl;const yF=delt(J.aF,xF,-sw,hd>0),yN=delt(J.aN,xN,sw,hd<0);return{g,svg:rr?L+body+head+(hd>0?fa+na:na+fa):fa+na+body+yF+yN+trim+head+L}}
+  if(ov)return{g,svg:body+head+(ov>0?fl+pv+hipC(J.lF,v.slice(19,24),-sw)+nl+delt(J.aN,xN,sw,1)+na+(cross(xF,-sw)?fa:fa+delt(J.aF,xF,-sw)):nl+pv+hipC(J.lN,v.slice(14,19),sw)+fl+delt(J.aF,xF,-sw,1)+fa+(cross(xN,sw)?na:na+delt(J.aN,xN,sw)))+trim+(ov>0?over(J.aF,xF,thF,-sw):over(J.aN,xN,thN,sw))};
   if(front&&v[27]>.4&&!tp)return{g,svg:fl+nl+body+head+fa+delt(J.aF,xF,-sw)+na+delt(J.aN,xN,sw)}; // gập về phía người xem: lưng, đầu, tay ở trước chân
   const mat=tp>.02?`<rect class="plan" x="-92" y="${n1(-g.h/2-36-up)}" width="184" height="72" rx="5" opacity="${n1(tp)}"/>`:'';
   // hai đùi tách nhau và cùng màu: vẽ viền trước, tô sau để đùi liền với hông ở mọi độ nghiêng
@@ -876,12 +901,38 @@ function figure(v,px,H){
     const a=J.lN,d=sw,sp=spine(a[0],a[1],a[2]),F=avg('lF','lO',0),e=(u,top)=>{const{p,t}=sp(u),n=[-t[1],t[0]],k=(n[1]>0)===top?1:-1,q=lerpW(SHAPE.lF,u)*BODY.leg;return S([p[0]+n[0]*k*q,p[1]+n[1]*k*q])},W=(t,k)=>k*((k>0?wF(t):wB(t))+.45),
       K=a[1],kt=sp(.9).t,kn=[[2.4,3.9],[4.9,0],[2.4,-3.9]].map(([x,y])=>S([K[0]+kt[0]*x-kt[1]*y*d,K[1]+kt[1]*x+kt[0]*y*d])),
       seat=[on(.37,W(.37,d)),on(.25,W(.25,d)),on(.12,W(.12,d)*.98),S([d*15.5,6.6]),e(.55,true),e(.75,true),e(.93,true),...kn,e(.9,false),e(.6,false),e(.34,false),S([d*2,-9.4]),S([-d*7,-9.2]),S([-d*12,-5.4]),on(.08,W(.08,-d)),on(.24,W(.24,-d)),on(.37,W(.37,-d))],
-      back=[-1,1].map(k=>ln('dt',[on(.8,k*5.6),on(.72,k*3.6),on(.66,k*5)])).join('')+ln('dt',[on(.66,0),on(.55,.5),on(.42,0)]);
-    return{g,svg:na+fl+body+delt(J.aN,xN,sw,1)+back+`<path class="lgN" d="${open(seat)}Z"/><path class="ed" d="${open(seat)}"/>`+ln('cr',[on(.375,W(.375,-1)),on(.35,0),on(.375,W(.375,1))])+ln('cr',[on(.31,W(.31,-1)),on(.285,0),on(.31,W(.31,1))])+ln('cr',[S([-d*2.4,-8.6]),S([-d*1.4,-4]),S([-d*2,1.5])])+fa+delt(J.aF,xF,-sw)+trim+head+leg(J.lF,v.slice(19,24),'lgN','skN',-sw,turnFoot(v)[1],1.2)}}
+      back=ln('dt',[on(.53,0),on(.48,.4),on(.42,0)]),
+      bra=(()=>{const W9=wF(.83)+.2,nk9=open([[-W9,.845],[-7,.835],[-3.5,.818],[0,.812],[3.5,.818],[7,.835],[W9,.845]].map(([x,t])=>on(t,x))),sd=k=>[.8,.74,.68,.62,.565].map(t=>on(t,k*(wF(t)+.3))),hem=open([-1,-.5,0,.5,1].map(k=>on(.565-.006*(1-k*k),k*(wF(.565)+.3)))),
+        sg=[[-8.2,6.2],[8.2,-6.2]].map(([a,b])=>[`M${f2(on(.836,a))}L${f2(on(1.03,b,.4))}`,`M${f2(on(.822,a*1.04))}L${f2(on(1.03,b,.4))}`]);
+        return sg.map(([a,b])=>`<path class="st1" d="${a}"/><path class="st2" d="${b}"/>`).join('')+path('top',nk9+sd(1).map(z=>'L'+f2(z)).join('')+sd(-1).reverse().map(z=>'L'+f2(z)).join('')+'Z')+path('sh',tr(.575,.82,.25,0,0).s)+`<path class="nk" d="${nk9}"/><path class="nk" d="${hem}"/><path class="nk" d="${open([on(.845,W9),...sd(1)])}"/><path class="nk" d="${open([on(.845,-W9),...sd(-1)])}"/>`+ln('cr',[on(.612,-wB(.612)-.1),on(.598,0),on(.612,wF(.612)+.1)])+sg.map(([,b])=>`<path class="st2" d="${b}"/>`).join('')})();
+    return{g,svg:na+fl+body+delt(J.aN,xN,sw,1)+back+`<path class="lgN" d="${open(seat)}Z"/><path class="ed" d="${open(seat)}"/>`+ln('cr',[on(.375,W(.375,-1)),on(.35,0),on(.375,W(.375,1))])+ln('cr',[on(.31,W(.31,-1)),on(.285,0),on(.31,W(.31,1))])+ln('cr',[S([-d*2.4,-8.6]),S([-d*1.4,-4]),S([-d*2,1.5])])+arm(J.aF,xF,'skN',thF,1)+delt(J.aF,xF,-sw)+bra+head+leg(J.lF,v.slice(19,24),'lgN','skN',-sw,turnFoot(v)[1],1.2)}}
   // ngồi xếp một chân: cẳng chân vòng ra trước, nằm trên đùi, thấy trọn bàn chân
   const fold=i=>cs(v[i])*cs(v[i+1])<-.85&&v[i+3]>.8,shin=front&&!tp&&!rr&&!bent&&fold(19)!==fold(14)&&sn(v[0])>.4?(fold(19)?leg(J.lF,v.slice(19,24),'lgN','skN',-sw,turnFoot(v)[1],1.14):leg(J.lN,v.slice(14,19),'lgN','skN',sw,turnFoot(v)[0],1.14)):'';
-  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',hp.d)+(lean<.5?path('sh',hp.s)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):(front?fl:'')+nl+(front&&v[0]>60&&v[0]<120?hip:'');
-  return{g,svg:mat+(bF?fa:'')+(bN?na:'')+(front?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+shin+(v[27]>.4?head:'')+(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front&&!onChest?trim:'')};
+  const HIP=f=>{const z=S(J.lN[0]);return dotS(J.lN[0],n1(9.5*f),'lgN')};
+  const bk9=v[0]+180,fx=front?0:smooth(118,146,Math.abs(near(v[14],bk9)-bk9)),ol1=f=>f; // gập sâu
+  let joinUp='';
+  if(front&&!tp&&!bent&&!rr&&!bF&&!bN&&!onChest){const A={},B={};delt(J.aF,xF,-sw,undefined,A);delt(J.aN,xN,sw,undefined,B);
+    if(A.up&&B.up){const one1=(z,q,x,t)=>{const h=hand(q[2],x[2],'skN',t);return G(h.s+path('skN',z.d))+h.o},W=wF(.83)+.8,
+        nkl=[[-W,.838],[-8.6,.848],[-6.6,.838],[-4,.806],[0,.79],[4,.806],[6.6,.838],[8.6,.848],[W,.838]].map(([x,t])=>on(t,x)),sd=k=>[.8,.74,.68,.62,.565].map(t=>on(t,k*(wF(t)+.3+(t>.7?(t-.7)*4.5:0)))),
+        hem=open([-1,-.5,0,.5,1].map(k=>on(.565-.006*(1-k*k),k*(wF(.565)+.3)))),ws=(a,b)=>open([-1,-.5,0,.5,1].map(k=>on(a-.018*(1-k*k),k*(wF(a)+b)))),nl9=open(nkl),
+        shirt=nl9+sd(1).map(z=>'L'+f2(z)).join('')+sd(-1).reverse().map(z=>'L'+f2(z)).join('')+'Z',st=[-7.6,7.6].map(x=>{const d=`M${f2(on(.842,x))}L${f2(on(1.085,x*.76,.6))}`;return`<path class="st1" d="${d}"/>`}).join(''),st2=[-7.6,7.6].map(x=>`<path class="st2" d="M${f2(on(.825,x))}L${f2(on(1.085,x*.76,.6))}"/>`).join('');
+      joinUp=one1(A,J.aF,xF,thF)+one1(B,J.aN,xN,thN)+path('skN',tr(.6,1,-3,0,2).d)+path('skN',strip(nsp,0,.395,u=>nw(u)-.05,u=>nw(u)-.05,4).d)+st+path('top',shirt)+path('sh',tr(.575,.82,.25,0,0).s)+`<path class="nk" d="${nl9}"/><path class="nk" d="${hem}"/>`+st2+`<path class="cr" d="${ws(.612,.1)}"/>`}}
+  const rnd=P=>{const D=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1])||.01,n=P.length,T=P.map((q,i)=>{if(!i||i===n-1)return i?[(q[0]-P[i-1][0])/D(P[i-1],q),(q[1]-P[i-1][1])/D(P[i-1],q)]:[(P[1][0]-q[0])/D(q,P[1]),(P[1][1]-q[1])/D(q,P[1])];const l=D(P[i-1],q),m=D(q,P[i+1]),v=[0,1].map(k=>((q[k]-P[i-1][k])/l*m+(P[i+1][k]-q[k])/m*l)/(l+m));return v});let d='M'+f2(P[0]);for(let i=0;i<n-1;i++){const h=D(P[i],P[i+1])*.36;d+='C'+f2([P[i][0]+T[i][0]*h,P[i][1]+T[i][1]*h])+' '+f2([P[i+1][0]-T[i+1][0]*h,P[i+1][1]-T[i+1][1]*h])+' '+f2(P[i+1])}return d};
+  const glute=(()=>{if(front||tp)return'';const a=J.lN,a9=a,H9=a[0],sp=spine(a[0],a[1],a[2]),F=avg('lF','lB',w/2),Fb=avg('lB','lF',w/2),q=tsp(.12).t,tb=Math.atan2(q[0],-q[1])/Math.PI*180,d=sp(.3).t;
+    const n0=Math.atan2(q[0],-q[1]),n1a=Math.atan2(-d[0],d[1]);let df=n1a-n0;while(df<-Math.PI*.6)df+=2*Math.PI;while(df>Math.PI*1.4)df-=2*Math.PI;
+    const ed=u=>{const{p,t}=sp(u),z=1-smooth(.5,.79,u),k=Math.max(F(u),Fb(u))*z+Fb(u)*(1-z)+.27+.6*z;return S([p[0]+t[1]*k,p[1]-t[0]*k])},b=u=>on(u,-(wB(u)+.45+.65*smooth(.37,.24,u))),r9=10.9+.4*smooth(.3,1.4,df);
+    const arc=df>.35?(df<1.15?[.55]:[.16,.5,.84]).map(m=>{const z=n0+df*m,r=r9-.9*m+.7*Math.sin(Math.PI*m);return S([H9[0]+Math.cos(z)*r,H9[1]+Math.sin(z)*r])}):[];
+    let c9=[b(.38),b(.31),...(df>1.9?[on(.22,-(wB(.22)+1.25))]:df>.35?[]:df>-.5?[b(.2),b(.1)]:[b(.23)]),...arc,...(df>.35?[ed(.46)]:df>-.5?[ed(.22),ed(.42)]:[ed(.46)]),ed(.64),ed(.8)];if(v[17]<.6&&cs(v[14])<-.8&&df<.35){const K=a[1],n=[d[1],-d[0]],q=(x,y)=>S([K[0]+d[0]*x+n[0]*y,K[1]+d[1]*x+n[1]*y]);c9=[b(.38),b(.3),b(.13),q(-5,6.6),q(2,5.2),q(5.6,.4),q(3,-4),q(-4,-5.6),q(-12,-6.2)]}const c=c9.filter((z,i)=>{if(i>1||df<1.5)return 1;const A=S(a[0]),B=S(a[1]),L=[B[0]-A[0],B[1]-A[1]],m=((z[0]-A[0])*L[0]+(z[1]-A[1])*L[1])/(L[0]*L[0]+L[1]*L[1]);return m<.2||m>1||Math.hypot(z[0]-A[0]-L[0]*m,z[1]-A[1]-L[1]*m)>F(m)-.2}),o=rnd(c);
+    return`<path class="lgN" d="${o}L${f2(S(sp(.75).p))}L${f2(S(sp(.3).p))}L${f2(S(H9))}L${f2(on(.2,0))}L${f2(on(.37,0))}Z"/><path class="ed" d="${o}"/>`+[[.31,.285],[.375,.35]].map(([a,b])=>{const x0=-wB(a)-.2,x1=wF(a)+.2,P=[];for(let i=0;i<=16;i++){const u=i/16,x=x0+(x1-x0)*u,z=on(a+(b-a)*4*u*(1-u)*.5,x),A9=S(a9[0]),B9=S(a9[1]),L=[B9[0]-A9[0],B9[1]-A9[1]],l2=L[0]*L[0]+L[1]*L[1],m=Math.max(0,Math.min(1,((z[0]-A9[0])*L[0]+(z[1]-A9[1])*L[1])/l2)),d=Math.hypot(z[0]-A9[0]-L[0]*m,z[1]-A9[1]-L[1]*m);if(m>.12&&d<F(m)+.3&&df>1)break;P.push(z)}return P.length>4?`<path class="cr" d="${open(P)}"/>`:''}).join('')})();
+  const tilt=(()=>{const c0=cs(v[0]);if(!front||tp||bent||rr||hd||sn(v[0])>.8||sn(v[0])<-.5||sn(v[19])>-.35||cs(v[19])*c0>.05||Math.abs(c0)<.5)return'';const k=-Math.sign(c0),a=J.lF,sp=spine(a[0],a[1],a[2]),F=avg('lO','lF',0),W=u=>k*((k>0?wF:wB)(u)+.6),
+      ed=u=>{const{p,t}=sp(u),n=[-t[1],t[0]],m=n[1]*1+n[0]*-Math.sign(c0)*.6>0?1:-1,q=F(u)+.27+.5*(1-smooth(.5,.8,u));return S([p[0]+n[0]*m*q,p[1]+n[1]*m*q])},
+      A=on(.2,W(.2)),B=on(.2,0),C=ed(.3),D=S(sp(.3).p),g0=Math.atan2(A[1]-B[1],A[0]-B[0]),g1=Math.atan2(C[1]-D[1],C[0]-D[0]),dg=((g1-g0+3*Math.PI)%(2*Math.PI))-Math.PI,HR=S(a[0]),ar=Math.abs(dg)>.5,
+      c=[on(.39,W(.39)),on(.3,W(.3)),...(ar?[on(.16,W(.16)*1.04),...[.3,.75].map(m=>[HR[0]+Math.cos(g0+dg*m)*10,HR[1]+Math.sin(g0+dg*m)*10])]:[on(.17,W(.17))]),ed(.42),ed(.6),ed(.8)],o=rnd(c),cl=front&&(w>.75||sn(v[0])>.93)?'lgN':'lgF';
+    return`<path class="${cl}" d="${o}L${f2(S(sp(.75).p))}L${f2(S(a[0]))}L${f2(on(.1,0))}L${f2(on(.38,0))}Z"/>`+path('lgN',hs(.02,.38,.1,4,0).d)+(one?'':nl.f+nl.d)+`<path class="ed" d="${o}"/>`})();
+  const legs=one?fl.o+nl.o+fl.f+fl.d+nl.f+nl.d+path('lgN',pant.d)+(lean<.5?path('sh',hs(.14,.37,.1,0,0).s)+ln('cr',[on(.375,-wB(.375)-.2),on(.35,0),on(.375,wF(.375)+.2)])+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):front?fl+nl+(v[0]>60&&v[0]<120?hip:''):G(path('lgN',hs(0,.3,.45,7,0).d)+(fx>.02?HIP(fx):'')+nl.f)+path('lgN',hs(.1,.372-.15*fx,-.45,0,0).d)+(fx>.5?'':nl.d)+ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)])+ln('cr',[on(.375,-wB(.375)-.2),on(.35,0),on(.375,wF(.375)+.2)])+(fx>.5?ol1(nl.f):'')+(fx>.5?nl.d:'');
+  const gF=!front&&Math.hypot(J.aF[2][0]-J.lF[2][0],J.aF[2][1]-J.lF[2][1])<10.5&&J.aF[2][1]-g.lo>13;return{g,svg:mat+(gF?fl:'')+(bF?fa:'')+(bN?na:'')+(front||gF?'':fl)+body+(front&&bF?delt(J.aF,xF,-sw,1):'')+(front&&bN?delt(J.aN,xN,sw,1):'')+(v[27]>.4?'':head)+legs+(front&&!(ob>.15&&ob<.5)?hipC(J.lF,v.slice(19,24),-sw)+hipC(J.lN,v.slice(14,19),sw)+(sn(v[0])>.85?ln('cr',[on(.31,-wB(.31)-.2),on(.285,0),on(.31,wF(.31)+.2)]):''):'')+glute+tilt+(()=>{const c0=cs(v[0]);if(!front||tp||bent||rr||hd||Math.abs(c0)<.5||cs(v[14]-v[0])>-.85)return'';const k=Math.sign(c0),a=J.lN,sp=spine(a[0],a[1],a[2]),F=avg('lO','lF',0),W=u=>k*((k>0?wF:wB)(u)+.6),
+    ed=u=>{const{p,t}=sp(u),n=[-t[1],t[0]],m=n[0]*sn(v[0])*k-n[1]*c0*k>0?1:-1,q=F(u)+.27+.5*(1-smooth(.5,.8,u));return S([p[0]+n[0]*m*q,p[1]+n[1]*m*q])},c=[on(.38,W(.38)),on(.29,W(.29)),on(.17,W(.17)),ed(.3),ed(.5),ed(.75)],o=rnd(c);
+    return`<path class="lgN" d="${o}L${f2(S(sp(.7).p))}L${f2(S(a[0]))}L${f2(on(.1,0))}L${f2(on(.37,0))}Z"/><path class="ed" d="${o}"/>`})()+shin+(v[27]>.4?head:'')+(joinUp?joinUp:(bF?'':fa+(front?delt(J.aF,xF,-sw):''))+(bN?'':na+delt(J.aN,xN,sw))+(front?trim+(bF?'':over(J.aF,xF,thF,-sw))+(bN?'':over(J.aN,xN,thN,sw)):''))};
 }
 const thumbC={};
 function thumb(id,side,f){
