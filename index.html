@@ -1032,7 +1032,8 @@ function validate(seq){
   return bad;
 }
 // ===== Tạo flow: beam search =====
-const WARM=.2,COLD=new Set(['chair','chairtw']); // phần Khởi động (20% đầu) không có Cái ghế
+// Phần Khởi động (20% đầu) chỉ gồm các thế khởi động: win bắt đầu trước 20%, trừ Cái ghế. Thế mở đầu và thế kết do người tập chọn thì được giữ
+const WARM=.2,COLD=new Set(['chair','chairtw']),warmOK=id=>POSES[id].win[0]<WARM&&!COLD.has(id);
 const CLOSE=['savas','suptb','sukhap','childb','child'];
 const starts=()=>ids.filter(i=>{const p=POSES[i];return p.int<=2&&!p.s&&!p.need&&!p.pre&&p.win[0]<=.12});
 function dists(pool,ends){ // số bước tối thiểu từ mỗi thế đến đích
@@ -1070,7 +1071,7 @@ function build({start,end,n,lvl,avoid='',seen={}}){
   const layers=Array.from({length:n+1},()=>[]);layers[1].push({seq:[{id:start,u:0}],c:0});
   const push=(st,add,c)=>{const seq=st.seq.concat(add),m=seq.length,last=add[add.length-1].id;
     if(m>n||D[last]===undefined||m+D[last]>n)return;
-    if(add.some((x,j)=>COLD.has(x.id)&&st.seq.length+j<Math.round(WARM*n)))return;
+    if(add.some((x,j)=>x.id!==end&&!warmOK(x.id)&&st.seq.length+j<Math.round(WARM*n)))return;
     if(m<n&&CLOSE[0]===last)return; // nghỉ sâu chỉ ở cuối
     if(m===n&&!ends.includes(last))return;
     if(m===n&&!end)c+=CLOSE.indexOf(last)*1.5;
