@@ -1234,6 +1234,15 @@ const MOVE=5,HOLD=5,holdOf=id=>id==='savas'?60:HOLD;
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('asana-'+k));localStorage.setItem('asana-'+k,JSON.stringify(v))}catch{return null}};
+// Đếm người quay lại: ngày ghé chỉ nằm trên máy người dùng {f: ngày đầu, l: ngày gần nhất, o: đã dùng app trước khi có bộ đếm, w: đã báo quay lại trong 7 ngày}
+const HAD=(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('asana-'))}catch{return false}})();
+const visitEvents=(v,today,had)=>{const e=[];
+  if(!v)return[had?[]:[['nguoi-moi','Người mới, lần đầu mở app']],{f:today,l:today,o:had?1:0,w:0}];
+  v={...v};if(today>v.l){e.push(['quay-lai','Quay lại vào một ngày khác']);if(!v.o&&!v.w&&today-v.f<=7){e.push(['quay-lai-7-ngay','Quay lại trong 7 ngày đầu (mỗi người một lần)']);v.w=1}v.l=today}return[e,v]};
+const countVisit=()=>{const d=new Date(),today=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),v=store('ghe'),[e,nv]=visitEvents(v,today,HAD);
+  if(v&&v.l>=today)return;store('ghe',nv);if(store('ghe')?.l!==today)return;// máy chặn lưu thì không đếm, kẻo lần nào cũng thành người mới
+  e.forEach(([p,t],i)=>setTimeout(()=>hit(p,t),400*(i+1)))};
+addEventListener('load',()=>{let n=0;const w=()=>window.goatcounter?.count?countVisit():n++<20&&setTimeout(w,500);w()});
 const TB=()=>tt([['','Nhẹ nhàng','Vừa sức','Nâng cao'],{w:'Cổ tay',k:'Đầu gối',b:'Lưng dưới',n:'Cổ'},{ST:'Đứng',WD:'Chân mở rộng',LU:'Chùng chân',AR:'Chống tay',SQ:'Ngồi xổm',KN:'Quỳ',PR:'Nằm sấp',SI:'Ngồi',SU:'Nằm ngửa',IN:'Đảo ngược'}],
  [['','Gentle','Moderate','Advanced'],{w:'Wrists',k:'Knees',b:'Lower back',n:'Neck'},{ST:'Standing',WD:'Wide stance',LU:'Lunges',AR:'Arm support',SQ:'Squats',KN:'Kneeling',PR:'On the belly',SI:'Seated',SU:'On the back',IN:'Inversions'}]);
 let[LV,AV,BN]=TB();
@@ -1372,7 +1381,7 @@ function play(fast){
 function quit(){P=null;memo();$('play').hidden=true;document.body.style.overflow='';hush();SES('auto');try{wl?.release()}catch{}wl=null;$(from).focus({preventScroll:true})}
 const label=s=>nm(s)+(s.side?', '+sd(s):'');
 function show(){const i=P.i,n=seq.length;ahead(i);const s=seq[Math.max(0,Math.min(i,n-1))],x=seq[i+1];P.ph='';P.rung=false;
-  if(i>=n){$('rv').textContent='';$('lens').setAttribute('visibility','hidden');$('pt').textContent=tt('Hoàn thành','Complete');$('psk').textContent='';$('pq').textContent=tt('Nằm yên thêm vài hơi thở trước khi đứng dậy.','Stay still for a few more breaths before you get up.');$('pn').textContent=tt(`Đã xong ${n} tư thế`,`${n} poses done`);$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML=`<button class="cfb" data-coffee>${tt('Thấy dễ chịu? Mời mình một ly cà phê ☕','Feeling good? Buy me a coffee ☕')}</button>`;$('cp').textContent=tt('Tập lại','Restart');P.run=false;P.done=true;bell(396,.22);say(tt('Hoàn thành. Cảm ơn bạn đã tập.','Complete. Thank you for practicing.'),[cG('Complete. Thank you for practicing')]);$('pg').innerHTML=between(0,V(n-1),1);return}
+  if(i>=n){$('rv').textContent='';$('lens').setAttribute('visibility','hidden');$('pt').textContent=tt('Hoàn thành','Complete');$('psk').textContent='';$('pq').textContent=tt('Nằm yên thêm vài hơi thở trước khi đứng dậy.','Stay still for a few more breaths before you get up.');$('pn').textContent=tt(`Đã xong ${n} tư thế`,`${n} poses done`);$('pc').textContent='';$('ps').textContent='';$('pnx').innerHTML=`<button class="cfb" data-coffee>${tt('Thấy dễ chịu? Mời mình một ly cà phê ☕','Feeling good? Buy me a coffee ☕')}</button>`;$('cp').textContent=tt('Tập lại','Restart');P.run=false;P.done=true;if(!P.fast&&(P.held?.size||0)>=n*.8)hit('tap-het-buoi'+(TOPIC&&'-'+TOPIC),'Tập hết buổi'+(TOPIC&&' ('+TOPIC+')'));bell(396,.22);say(tt('Hoàn thành. Cảm ơn bạn đã tập.','Complete. Thank you for practicing.'),[cG('Complete. Thank you for practicing')]);$('pg').innerHTML=between(0,V(n-1),1);return}
   $('pt').textContent=label(s);$('psk').textContent=ps(s.id);$('pq').textContent=pc(s.id);$('rv').textContent=BK(s.id);$('pn').textContent=i<0?tt('Chuẩn bị','Get ready'):tt(`Thế ${i+1} trên ${n}`,`Pose ${i+1} of ${n}`);
   $('pnx').innerHTML=i<0?'':x?`${thumb(x.id,x.side,DF(x.id,x.side,F[i+1]))}<span>${tt('Tiếp theo','Up next')}<br><b>${esc(label(x))}</b></span>`:`<span>${tt('Đây là thế cuối','This is the last pose')}</span>`;
   if(i<0)say(tt('Chuẩn bị. ','Get ready. ')+label(s),[cG('Get ready'),cL(s)]);else{bell(528);speak()}}
@@ -1390,7 +1399,7 @@ const lessons=i=>i>0&&!P.fast&&!calm?steps(V(i-1),V(i)):null;
 function tick(dt){
   const n=seq.length;if(P.i>=n)return;if(P.run){if(P.h<0)P.t+=dt;else P.h+=dt}
   const H=()=>P.fast?5:holdOf(seq[Math.max(0,P.i)].id);
-  if(P.i<0?P.t>=5:P.h>=H()){P.t=0;P.h=-1;P.i++;show();if(P.i>=n){[...$('seg').children].forEach(e=>e.style.setProperty('--p','100%'));return}}
+  if(P.i<0?P.t>=5:P.h>=H()){if(P.i>=0)(P.held??=new Set).add(P.i);P.t=0;P.h=-1;P.i++;show();if(P.i>=n){[...$('seg').children].forEach(e=>e.style.setProperty('--p','100%'));return}}
   const i=P.i,t=P.t,s=seq[Math.max(0,i)],up=i>0&&upKey(V(i-1),V(i)),ls=lessons(i),mv=i<0?5:!i?0:P.fast?3:enter(seq,i,F);
   if(i>=0&&P.h<0&&P.run&&t>=mv&&(P.fast||!talking()))P.h=0;
   const hold=P.h>=0,left=i<0?5-t:hold?H()-P.h:H();
@@ -1408,7 +1417,7 @@ function tick(dt){
   [...$('seg').children].forEach((e,j)=>e.style.setProperty('--p',j<i?'100%':j===i?done*100+'%':'0%'));
 }
 const jump=d=>{if(!P)return;P.i=Math.max(0,Math.min(seq.length,P.i+d));P.t=0;P.h=-1;if(P.i<seq.length&&P.done){P.done=false;P.run=true;$('cp').textContent=PA()}show();tick(0)};
-const toggle=()=>{if(P.i>=seq.length){P.i=-1;P.t=0;P.h=-1;P.run=true;P.done=false;$('cp').textContent=PA();show();return}P.run=!P.run;$('cp').textContent=P.run?PA():tt('Tiếp tục','Resume');if(!P.run)hush();else if(P.i>=0&&P.h<0)speak()};
+const toggle=()=>{if(P.i>=seq.length){P.held=null;P.i=-1;P.t=0;P.h=-1;P.run=true;P.done=false;$('cp').textContent=PA();show();return}P.run=!P.run;$('cp').textContent=P.run?PA():tt('Tiếp tục','Resume');if(!P.run)hush();else if(P.i>=0&&P.h<0)speak()};
 let from='start';for(const i of['start','start2'])$(i).onclick=()=>{from=i;hit('bat-dau-tap'+(TOPIC&&'-'+TOPIC),'Bấm Bắt đầu tập'+(TOPIC&&' ('+TOPIC+')'));play(false)};$('quick').onclick=()=>{from='quick';play(true)};$('px').onclick=quit;$('cp').onclick=toggle;$('cb').onclick=()=>jump(-1);$('cn').onclick=()=>jump(1);
 addEventListener('keydown',e=>{if(!P)return;if(e.key==='Escape')quit();else if(e.key==='ArrowRight')jump(1);else if(e.key==='ArrowLeft')jump(-1);else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(e.key==='Tab'){const f=[...$('play').querySelectorAll('button')],a=f.indexOf(document.activeElement);e.preventDefault();f[(a+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 let last=performance.now();
